@@ -39,16 +39,28 @@ Batch partially separates batch I (blue dots) on pc1 and pc2 but I cannot really
 Compare your PCA with Figure 3 of the paper. The same or not, and why: 
 
 In the paper, it was not clear how did they performed the PCA, if they filtered and selected top 2000 features and how did they normalize the data. We understand implicitly that neither filter was applied nor feature selection was implemented. We can see this reflecting on the scores and percentage of variance explained by PC1 and PC2 (in relation to the noise diluting every distance, correlation between genes and the curse of dimensionality). In the paper PC1 explains 38% of variance whereas PC2 14% ; 
-However, the separation between controls and the 4 FSHD subgroups based on RNA seq is more or less similar. With 2 similar outliers representing sample 320016 and sample 01-0037 of group 1 FSHD patients (as detected by their scores on pca_scores.csv). Groups 1, 2, 3, 4 separate progressively from the control group as seen in figure 3 of the paper where group 4 is the most separated group on both PC1 and PC2. 
+However, the separation between controls and the 4 FSHD subgroups based on RNA seq is more or less similar. With 2 similar outliers representing sample 32-0016 and sample 01-0037 of group 1 FSHD patients (as detected by their scores on pca_scores.csv). Groups 1, 2, 3, 4 separate progressively from the control group as seen in figure 3 of the paper where group 4 is the most separated group on both PC1 and PC2. 
 
 ## Samples I excluded, and why
-Based on the PCA results, I exclude the 2 outliers: sample 320016 and sample 01-0037 
-They showed very high score on pc1 and very low score on pc2, unlike all other samples. 
--
+Based on the PCA results, sample 32-0016 and sample 01-0037 (rnaseq-rank 1) showed very high score on pc1 and very low score on pc2, unlike all other samples. 
+Small Comparison made between outliers and Group 1:
+Variable | Group 1 FSHD | 32-0016 | 01-0037
+Batch    | III or IV    | IV      | II
+Active   | 0            | No-value| 0
+Fat-fraction| <0.1      | >0.4    |<0.1
+Inflam   |0             |No-value|  0
+Path.score|  2-4        |No-value| 0
+Stir     |0             |2       | 0
+T1        | 0           |3       |0
+
+This comparison shows that 32-0016 should be exluded (high stir, t1, fat-fraction...). 
+However, it doesn't show why 01-0037 should be excluded or not. Further evidence is needed.
+
+
 
 ## Decisions I made
 
--Remove 2 outliers from raw counts or metadata and filtered counts? 
--Decide on how to remove them and what steps should I rerun
+-Remove outlier 32-0016 from counts and metadata 
+
 -Slight Batch effect which is recoverable
 

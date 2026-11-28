@@ -44,6 +44,17 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
               f"{list(counts.columns[missing])}")
     return counts, meta
 
+# Load counts and metadata
+counts, meta = load_counts()
+#define outliers
+outliers = ["32-0016"]
+# remove outliers
+counts = counts.drop (columns= outliers)
+inliers = [s for s in counts.columns if s not in outliers]
+meta = meta.loc[inliers]
+# Verify alignment
+print(counts.columns.equals(meta.index))
+
 
 def scatter_by(pcs: pd.DataFrame, values: pd.Series, var: str, ratio, title: str, path) -> None:
     """PC1 against PC2, coloured by one variable (colour scale if numeric with many values)."""
@@ -138,9 +149,21 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
+#verify outliers exclusion before step 3
+print(counts.shape)
+print(meta.shape)
+
+for s in outliers:
+    print(s, s in counts.columns, s in meta.index)
+
+#save files without outliers
+counts.to_csv(config.PROCESSED / "counts_no_outliers.csv")
+meta.to_csv(config.PROCESSED / "metadata_no_outliers.csv")
+
 
 #Compute loadings of genes on PC1 and PC2?
-#Remove outliers and repeat analysis? sample 320016 and sample 01-0037
+#Screeplot
+
 
 
 
