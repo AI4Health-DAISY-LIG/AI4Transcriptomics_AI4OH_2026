@@ -36,8 +36,12 @@ Variables that have a value for one condition only (see `missing_values.csv`): S
 
 
 ## Do the counts match the sample table?
+There are 43 samples in both files
 
 What `counts_header_check.txt` shows, and what you decided: 
+The only difference is `01-0022-1` in the counts file and `01-0022` in GEO.
+
+I decided to use `title` to keep all 43 samples.
 
 ## Cross-tabulations: condition against the other variables
 
@@ -47,6 +51,18 @@ whether it is technical (batch, instrument, tissue of sampling) or biological
 (sex, age). A technical variable that is unbalanced across conditions is a
 confounder: name it as such.
 
+
+- `char:batch` (technical): Not balanced, batches I and II only contain FSHD samples. This could affect the analysis (confounder).
+
+- `instrument_model` (technical): All samples were sequenced with Illumina HiSeq 2500, so no difference between groups.
+
+- `char:tissue` (technical): All samples are labelled "muscle biopsy" in GEO. However, the paper shows that different muscles were used, which could affect gene expression.
+
+- `char:gender` (biological): 12 female and 22 male in FSHD. Missing for all controls, so we cannot compare the groups.
+
+- `char:age` (biological): Available for all FSHD samples but missing for controls. We cannot check if the groups are balanced.
+
+
 ## What the paper says about the samples and GEO does not
 
 Read the paper's description of the cohort and of the controls. List the
@@ -54,10 +70,21 @@ variables the paper describes that you cannot find in the GEO record.
 
 -
 
+- The paper gives more information about the controls (6 females, 3 males, mean age 35), but these values are missing in GEO.
+- The exact muscle type is not available in `char:tissue`. All controls were quadriceps biopsies, while FSHD biopsies came from different muscles.
+- The paper included 36 FSHD patients, but RNA-seq was performed on 34 samples.
+- The individual FSHD subtype (FSHD1 or FSHD2) is not available in `sample_table.csv`.
+
+
 ## FAIR score
 
 Total: /30 (see `fair_score.md`). The two weakest criteria and why:
 
 ## Decisions I made
 
--
+
+- I kept all 43 samples using `title` to match the counts and metadata.
+- I used raw counts instead of FPKM for the analysis.
+- `char:batch` might influence the results, so I will check this in the PCA and differential expression analysis.
+- Some information is missing for controls, especially `char:age` and `char:gender`. This is a limitation of the dataset.
+
