@@ -1,0 +1,23 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C1,Fig 1 / Results,FSHD (groups 2-4) vs Control,,LEUTX,up,4-gene biomarker,Elevated in 24/34 FSHD biopsies (groups 2-4); ~0 in controls,True,4.718,0.00061156,True,up,True
+C2,Fig 1 / Results,FSHD (groups 2-4) vs Control,,KHDC1L,up,4-gene biomarker,Elevated in 24/34 FSHD biopsies (groups 2-4); ~0 in controls,True,6.272,5.5055e-10,True,up,True
+C3,Fig 1 / Results,FSHD (groups 2-4) vs Control,,PRAMEF2,up,4-gene biomarker,Elevated in 24/34 FSHD biopsies (groups 2-4); ~0 in controls,True,7.158,5.2642e-06,True,up,True
+C4,Fig 1 / Results,FSHD (groups 2-4) vs Control,,TRIM43,up,4-gene biomarker,Elevated in 24/34 FSHD biopsies (groups 2-4); ~0 in controls,True,5.941,7.877e-06,True,up,True
+C5,Fig 4 / Results,FSHD groups 1-4 vs Control,,C1QA,up,log10 RPKM boxplot,Complement gene elevated in G1 outliers and progressively across G1-G4,True,2.201,0.00012055,True,up,True
+C6,Fig 4 / Results,FSHD groups 1-4 vs Control,,C1QB,up,log10 RPKM boxplot,Complement gene elevated in G1 outliers and progressively across G1-G4,True,2.544,0.00010291,True,up,True
+C7,Fig 4 / Results,FSHD groups 1-4 vs Control,,C2,up,log10 RPKM boxplot,Complement gene elevated in G1 outliers and progressively across G1-G4,True,2.529,0.00030786,True,up,True
+C8,Fig 4 / Results,FSHD groups 1-4 vs Control,,C3,up,log10 RPKM boxplot,Complement gene elevated in G1 outliers and progressively across G1-G4,True,1.947,0.0006286,True,up,True
+C9,Fig 4 / Results,FSHD groups 1-4 vs Control,,C7,up,log10 RPKM boxplot,Complement gene elevated in G1 outliers and progressively across G1-G4,True,2.001,0.071289,False,up,True
+C10,Fig 4 / Results,FSHD groups 1-4 vs Control,,CCL18,up,log10 RPKM boxplot,Immune/chemokine gene elevated in G1 outliers and progressively across G1-G4,True,5.462,1.847e-06,True,up,True
+C11,Fig 4 / Results,FSHD groups 1-4 vs Control,,CD44,up,log10 RPKM boxplot,Immune/inflammation gene elevated in G1 outliers and progressively across G1-G4,True,1.259,0.019554,True,up,True
+C12,Fig 4 / Results,FSHD groups 1-4 vs Control,,CTLA4,up,log10 RPKM boxplot,Immune/T-cell checkpoint gene elevated in G1 outliers and progressively across G1-G4,True,3.362,0.00041744,True,up,True
+C13,Fig 4 / Results,FSHD groups 1-4 vs Control,,TIMP1,up,log10 RPKM boxplot,Inflammation/ECM inhibitor gene elevated in G1 outliers and progressively across G1-G4,True,1.888,0.00056467,True,up,True
+C14,Fig 5 / Results,FSHD groups 1-4 vs Control,,CDKN1A,up,log10 RPKM boxplot,Cell-cycle/senescence gene elevated in G1 outliers and progressively across G1-G4,True,3.684,1.5239e-11,True,up,True
+C15,Fig 5 / Results,FSHD groups 1-4 vs Control,,CIDEC,up,log10 RPKM boxplot,Adipocyte/lipid droplet gene elevated in G1 outliers (esp. 32-0016) and G2-G4,True,4.218,0.0017632,True,up,True
+C16,Fig 5 / Results,FSHD groups 1-4 vs Control,,COL1A1,up,log10 RPKM boxplot,Extracellular matrix collagen gene elevated progressively across G1-G4,True,1.826,0.023635,True,up,True
+C17,Fig 5 / Results,FSHD groups 1-4 vs Control,,COL1A2,up,log10 RPKM boxplot,Extracellular matrix collagen gene elevated progressively across G1-G4,True,1.264,0.061016,False,up,True
+C18,Fig 5 / Results,FSHD groups 1-4 vs Control,,COL3A1,up,log10 RPKM boxplot,Extracellular matrix collagen gene elevated progressively across G1-G4,True,1.185,0.0842,False,up,True
+C19,Fig 5 / Results,FSHD groups 1-4 vs Control,,COMP,up,log10 RPKM boxplot,Extracellular matrix gene elevated in G1 outliers and progressively across G1-G4,True,6.283,1.847e-06,True,up,True
+C20,Fig 5 / Results,FSHD groups 1-4 vs Control,,PLA2G2A,up,log10 RPKM boxplot,Inflammatory phospholipase gene elevated in G1 outliers and progressively across G1-G4,True,5.994,1.7419e-07,True,up,True
+C21,Fig 5 / Results,FSHD groups 1-4 vs Control,,SAA1,up,log10 RPKM boxplot,Acute-phase inflammation gene elevated progressively across G1-G4,True,5.61,1.741e-05,True,up,True
+C22,Fig 5 / Results,FSHD groups 1-4 vs Control,,SFRP2,up,log10 RPKM boxplot,ECM/Wnt-pathway gene elevated in G1 outliers and progressively across G1-G4,True,3.236,0.0019651,True,up,True

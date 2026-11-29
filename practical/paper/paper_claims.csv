@@ -1,1 +1,25 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+C1,Fig 1 / Results,FSHD (groups 2-4) vs Control,,LEUTX,up,4-gene biomarker,Elevated in 24/34 FSHD biopsies (groups 2-4); ~0 in controls
+C2,Fig 1 / Results,FSHD (groups 2-4) vs Control,,KHDC1L,up,4-gene biomarker,Elevated in 24/34 FSHD biopsies (groups 2-4); ~0 in controls
+C3,Fig 1 / Results,FSHD (groups 2-4) vs Control,,PRAMEF2,up,4-gene biomarker,Elevated in 24/34 FSHD biopsies (groups 2-4); ~0 in controls
+C4,Fig 1 / Results,FSHD (groups 2-4) vs Control,,TRIM43,up,4-gene biomarker,Elevated in 24/34 FSHD biopsies (groups 2-4); ~0 in controls
+C5,Fig 4 / Results,FSHD groups 1-4 vs Control,,C1QA,up,log10 RPKM boxplot,Complement gene elevated in G1 outliers and progressively across G1-G4
+C6,Fig 4 / Results,FSHD groups 1-4 vs Control,,C1QB,up,log10 RPKM boxplot,Complement gene elevated in G1 outliers and progressively across G1-G4
+C7,Fig 4 / Results,FSHD groups 1-4 vs Control,,C2,up,log10 RPKM boxplot,Complement gene elevated in G1 outliers and progressively across G1-G4
+C8,Fig 4 / Results,FSHD groups 1-4 vs Control,,C3,up,log10 RPKM boxplot,Complement gene elevated in G1 outliers and progressively across G1-G4
+C9,Fig 4 / Results,FSHD groups 1-4 vs Control,,C7,up,log10 RPKM boxplot,Complement gene elevated in G1 outliers and progressively across G1-G4
+C10,Fig 4 / Results,FSHD groups 1-4 vs Control,,CCL18,up,log10 RPKM boxplot,Immune/chemokine gene elevated in G1 outliers and progressively across G1-G4
+C11,Fig 4 / Results,FSHD groups 1-4 vs Control,,CD44,up,log10 RPKM boxplot,Immune/inflammation gene elevated in G1 outliers and progressively across G1-G4
+C12,Fig 4 / Results,FSHD groups 1-4 vs Control,,CTLA4,up,log10 RPKM boxplot,Immune/T-cell checkpoint gene elevated in G1 outliers and progressively across G1-G4
+C13,Fig 4 / Results,FSHD groups 1-4 vs Control,,TIMP1,up,log10 RPKM boxplot,Inflammation/ECM inhibitor gene elevated in G1 outliers and progressively across G1-G4
+C14,Fig 5 / Results,FSHD groups 1-4 vs Control,,CDKN1A,up,log10 RPKM boxplot,Cell-cycle/senescence gene elevated in G1 outliers and progressively across G1-G4
+C15,Fig 5 / Results,FSHD groups 1-4 vs Control,,CIDEC,up,log10 RPKM boxplot,Adipocyte/lipid droplet gene elevated in G1 outliers (esp. 32-0016) and G2-G4
+C16,Fig 5 / Results,FSHD groups 1-4 vs Control,,COL1A1,up,log10 RPKM boxplot,Extracellular matrix collagen gene elevated progressively across G1-G4
+C17,Fig 5 / Results,FSHD groups 1-4 vs Control,,COL1A2,up,log10 RPKM boxplot,Extracellular matrix collagen gene elevated progressively across G1-G4
+C18,Fig 5 / Results,FSHD groups 1-4 vs Control,,COL3A1,up,log10 RPKM boxplot,Extracellular matrix collagen gene elevated progressively across G1-G4
+C19,Fig 5 / Results,FSHD groups 1-4 vs Control,,COMP,up,log10 RPKM boxplot,Extracellular matrix gene elevated in G1 outliers and progressively across G1-G4
+C20,Fig 5 / Results,FSHD groups 1-4 vs Control,,PLA2G2A,up,log10 RPKM boxplot,Inflammatory phospholipase gene elevated in G1 outliers and progressively across G1-G4
+C21,Fig 5 / Results,FSHD groups 1-4 vs Control,,SAA1,up,log10 RPKM boxplot,Acute-phase inflammation gene elevated progressively across G1-G4
+C22,Fig 5 / Results,FSHD groups 1-4 vs Control,,SFRP2,up,log10 RPKM boxplot,ECM/Wnt-pathway gene elevated in G1 outliers and progressively across G1-G4
+C23,Results / Table S4,Group 1 outliers (01-0037 & 32-0016) vs Control,G1_vs_Control,MYF5,down,Text claim,Reported decreased in G1 outlier samples vs controls (tested across all G1 here)
+C24,Results / Table S4,Group 1 outliers (01-0037 & 32-0016) vs Control,G1_vs_Control,MYOD1,down,Text claim,Reported decreased in G1 outlier samples vs controls (tested across all G1 here)

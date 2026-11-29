@@ -1,0 +1,20 @@
+samples: 43  genes: 20455
+
+design: ~ batch + condition
+samples per level: Control=9, FSHD=34
+[FSHD_vs_Control] genes tested: 20455  padj < 0.05: 3602  up: 2895  down: 707
+
+design: ~ batch + group
+samples per level: Control=9, G1=10, G2=5, G3=13, G4=6
+[G1_vs_Control] genes tested: 20455  padj < 0.05: 771  up: 723  down: 48
+[G2_vs_Control] genes tested: 20455  padj < 0.05: 207  up: 192  down: 15
+[G3_vs_Control] genes tested: 20455  padj < 0.05: 1899  up: 1529  down: 370
+[G4_vs_Control] genes tested: 20455  padj < 0.05: 6240  up: 3822  down: 2418
+
+Design comparison (~ factor vs ~ batch + factor):
+       contrast  sig_no_batch  sig_with_batch  sig_both  sig_no_batch_only  sig_with_batch_only  jaccard  lfc_spearman
+FSHD_vs_Control          6763            3602      3553               3210                   49   0.5216        0.9739
+  G1_vs_Control          3166             771       757               2409                   14   0.2381        0.9621
+  G2_vs_Control           371             207       179                192                   28   0.4486        0.9559
+  G3_vs_Control          3878            1899      1870               2008                   29   0.4786        0.9778
+  G4_vs_Control          9951            6240      6049               3902                  191   0.5964        0.9629
