@@ -37,7 +37,7 @@ Variables that have a value for one condition only (see `missing_values.csv`): S
 
 ## Do the counts match the sample table?
 There are 43 samples in both files
-
+All 43 samples match with `title`, but only 42 match with `char:sample_id`
 What `counts_header_check.txt` shows, and what you decided: 
 The only difference is `01-0022-1` in the counts file and `01-0022` in GEO.
 
@@ -45,8 +45,15 @@ I decided to use `title` to keep all 43 samples.
 
 ## Cross-tabulations: condition against the other variables
 
-Paste or link the tables from `results/step1_audit/crosstab_*.csv`. For each
-variable say in one sentence whether it is balanced across conditions and
+Paste or link the tables from `results/step1_audit/crosstab_*.csv`. 
+
+- [char:batch](../results/step1_audit/crosstab_batch.csv)
+- [instrument_model](../results/step1_audit/crosstab_instrument_model.csv)
+- [char:tissue](../results/step1_audit/crosstab_tissue.csv)
+- [char:gender](../results/step1_audit/crosstab_gender.csv)
+- [char:age](../results/step1_audit/crosstab_age.csv)
+
+For each variable say in one sentence whether it is balanced across conditions and
 whether it is technical (batch, instrument, tissue of sampling) or biological
 (sex, age). A technical variable that is unbalanced across conditions is a
 confounder: name it as such.
@@ -78,8 +85,9 @@ variables the paper describes that you cannot find in the GEO record.
 
 ## FAIR score
 
-Total: /30 (see `fair_score.md`). The two weakest criteria and why:
-
+Total: 23/30 (see `fair_score.md`). The two weakest criteria and why:
+- R1 (0/2): I couldn't find a clear licence for data reuse
+- F2 (1/2): Some metadata are missing, especially `char:age` and `char:gender` for controls
 ## Decisions I made
 
 
