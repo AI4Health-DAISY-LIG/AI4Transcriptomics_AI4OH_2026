@@ -1,0 +1,20 @@
+metric,value,scale,notes
+geo_metadata_completeness_controls,0.2857,0 to 1,Fraction of non-missing char:* entries across 14 GEO fields in Controls (vs 0.987 in FSHD)
+geo_metadata_completeness_fshd,0.9874,0 to 1,Fraction of non-missing char:* entries across 14 GEO fields in FSHD
+biomarker_score_spearman_vs_geo,0.9953,-1 to 1,Spearman correlation between recomputed DESeq2-norm log2(x+1) score and GEO rnaseq.score (n=34 FSHD)
+biomarker_group_boundary_separation,1.0,0 to 1,"Fraction of adjacent group boundaries (G1<G2, G2<G3, G3<G4) with zero score overlap"
+design_jaccard_FSHD_vs_Control,0.5216,0 to 1,Jaccard overlap of padj<0.05 genes between ~factor and ~batch+factor (LFC Spearman=0.974)
+design_jaccard_G1_vs_Control,0.2381,0 to 1,Jaccard overlap of padj<0.05 genes between ~factor and ~batch+factor (LFC Spearman=0.962)
+design_jaccard_G2_vs_Control,0.4486,0 to 1,Jaccard overlap of padj<0.05 genes between ~factor and ~batch+factor (LFC Spearman=0.956)
+design_jaccard_G3_vs_Control,0.4786,0 to 1,Jaccard overlap of padj<0.05 genes between ~factor and ~batch+factor (LFC Spearman=0.978)
+design_jaccard_G4_vs_Control,0.5964,0 to 1,Jaccard overlap of padj<0.05 genes between ~factor and ~batch+factor (LFC Spearman=0.963)
+claims_direction_agreement_FSHD_vs_Control,1.0,0 to 1,22/22 claimed genes match direction in FSHD_vs_Control
+claims_sig_and_direction_FSHD_vs_Control,1.0,0 to 1,22/22 claimed genes are padj<0.05 with matching direction in FSHD_vs_Control
+claims_direction_agreement_G1_vs_Control,0.875,0 to 1,21/24 claimed genes match direction in G1_vs_Control
+claims_sig_and_direction_G1_vs_Control,0.5417,0 to 1,13/24 claimed genes are padj<0.05 with matching direction in G1_vs_Control
+claims_direction_agreement_G2_vs_Control,0.9545,0 to 1,21/22 claimed genes match direction in G2_vs_Control
+claims_sig_and_direction_G2_vs_Control,0.2273,0 to 1,5/22 claimed genes are padj<0.05 with matching direction in G2_vs_Control
+claims_direction_agreement_G3_vs_Control,1.0,0 to 1,22/22 claimed genes match direction in G3_vs_Control
+claims_sig_and_direction_G3_vs_Control,0.8636,0 to 1,19/22 claimed genes are padj<0.05 with matching direction in G3_vs_Control
+claims_direction_agreement_G4_vs_Control,1.0,0 to 1,22/22 claimed genes match direction in G4_vs_Control
+claims_sig_and_direction_G4_vs_Control,1.0,0 to 1,22/22 claimed genes are padj<0.05 with matching direction in G4_vs_Control
