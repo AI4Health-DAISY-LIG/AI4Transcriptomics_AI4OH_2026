@@ -46,8 +46,31 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     for config.BIOMARKERS. The paper names a DESeq2 transformation that PyDESeq2 does not
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
+
+    Paper (Methods, RNA-Seq analysis): rlog on the biomarkers, then "the sum of the four
+    biomarkers' log2 difference from the control average".
+    Substitute for rlog: PyDESeq2's variance stabilizing transformation (VST), the other
+    DESeq2 transformation of the same family. Decision recorded in worksheets/step4_comparison.md.
     """
-    return None
+    from pydeseq2.dds import DeseqDataSet
+
+    # 1. VST needs the mean-dispersion trend, so fit it on all genes with at least one read,
+    #    not on the four biomarkers alone. Blind to the design, as rlog is by default in DESeq2.
+    expressed = counts.loc[counts.sum(axis=1) > 0]
+    x = expressed.T.round().astype(int)  # PyDESeq2 wants samples in rows
+    dds = DeseqDataSet(counts=x, metadata=meta[["condition"]], design="~ condition", quiet=True)
+    dds.vst(use_design=False)
+    vst = pd.DataFrame(dds.layers["vst_counts"], index=x.index, columns=x.columns)
+
+    # 2. Find the GENCODE ids of the four biomarkers (counts use versioned ids).
+    name_to_id = dict(zip(gene_names["gene_name"], gene_names["gene_id"]))
+    ids = [name_to_id[g] for g in config.BIOMARKERS]
+    bio = vst[ids]  # samples x 4 genes, log2-like scale
+
+    # 3. For each gene, subtract the control average, then sum the four differences.
+    controls = meta.index[meta["condition"] == config.REFERENCE_LEVEL]
+    diff = bio - bio.loc[controls].mean(axis=0)
+    return diff.sum(axis=1).reindex(counts.columns)
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
