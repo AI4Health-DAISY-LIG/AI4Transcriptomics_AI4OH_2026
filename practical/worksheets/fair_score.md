@@ -9,15 +9,15 @@ evidence, so do not round up.
 
 | Principle | Criterion | Score (0 to 2) | Evidence |
 |-----------|-----------|----------------|----------|
-| F1 | The dataset has a persistent identifier (GEO accession, DOI of the paper) | | |
-| F2 | Sample metadata are rich: condition, donor, sex, age, tissue, batch are present for every sample | | |
-| F3 | The metadata point to the data files and the paper, and the paper points back to the accession | | |
-| F4 | The series is indexed and searchable (GEO search, PubMed link) | | |
-| A1 | The files can be retrieved by a standard protocol (HTTPS or FTP) without a login | | |
-| A2 | The metadata stay available even if the files were withdrawn (GEO keeps the record) | | |
-| I1 | The data use an open, documented format (CSV or TSV, not a binary from one tool) | | |
-| I2 | Gene identifiers follow a named reference (which genome build, which annotation release?) | | |
-| I3 | The metadata use controlled vocabularies, or at least consistent spelling, for condition and tissue | | |
+| F1 | The dataset has a persistent identifier (GEO accession, DOI of the paper) | 2 | GEO accession GSE115650; paper DOI 10.1093/hmg/ddy364 |
+| F2 | Sample metadata are rich: condition, donor, sex, age, tissue, batch are present for every sample | 1 | condition, tissue, batch for all 43; sex and age missing for all 9 controls (missing_values.csv) |
+| F3 | The metadata point to the data files and the paper, and the paper points back to the accession | 2 | GEO record has pubmed_id 30312408 and links the 4 files; the paper cites GSE115650 |
+| F4 | The series is indexed and searchable (GEO search, PubMed link) | 2 | found by GEO search; linked from PubMed 30312408 |
+| A1 | The files can be retrieved by a standard protocol (HTTPS or FTP) without a login | 2 | step 1 downloaded all files over HTTPS/FTP from NCBI, no login |
+| A2 | The metadata stay available even if the files were withdrawn (GEO keeps the record) | 2 | GEO series record GSE115650, public since Sep 2018, last updated Mar 2019 |
+| I1 | The data use an open, documented format (CSV or TSV, not a binary from one tool) | 2 | counts, FPKM and normalised counts are CSV; only the extra DESeqDataSet is an R binary (.rda) |
+| I2 | Gene identifiers follow a named reference (which genome build, which annotation release?) | 2 | data_processing states hg38 and GENCODE v24 |
+| I3 | The metadata use controlled vocabularies, or at least consistent spelling, for condition and tissue | 1 | controls labelled "Group1_Control" next to "Group1_FSHD"; file name "biosy_normalized" misspelt; title 01-0022-1 vs sample_id 01-0022 |
 | R1 | A licence or usage terms are stated | | |
 | R2 | The processing provenance is stated: aligner, annotation, counting method, software versions | | |
 | R3 | Raw counts are deposited, not only normalised values | | |
