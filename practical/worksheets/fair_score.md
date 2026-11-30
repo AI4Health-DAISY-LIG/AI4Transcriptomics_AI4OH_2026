@@ -32,4 +32,6 @@ List here what you could not find in GEO or in the paper and needed to decide
 for yourself (thresholds, covariates, versions, sample exclusions). This list
 feeds Part 2 of your report.
 
--
+1. **Sample matching ambiguity:** Sample 01-0022-1 has inconsistent identifiers between `title` and `sample_id` (same GEO record GSM3186680; 43/43 matches with title vs 42/43 with sample_id). The researcher must decide which identifier to trust. I chose to match samples using `title`.
+
+2. **Software version uncertainty:** TopHat version given as "21.0" (likely 2.1.0); no R or Bioconductor version, so the counts cannot be regenerated with certainty.
