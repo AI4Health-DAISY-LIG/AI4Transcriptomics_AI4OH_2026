@@ -75,6 +75,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     config.PROCESSED.mkdir(parents=True, exist_ok=True)
     counts, meta = load_counts()
+    
     counts = counts.loc[:, ~meta["condition"].isna()]
     meta = meta.loc[counts.columns]
     print(f"counts: {counts.shape[0]} genes x {counts.shape[1]} samples")
@@ -102,6 +103,27 @@ def main() -> None:
     min_samples = int(meta["condition"].value_counts().min())
     keep = (counts >= min_count).sum(axis=1) >= min_samples
     filtered = counts.loc[keep]
+
+    # ma vérif des 4 biomarqueurs
+    biomarkers = {
+    "LEUTX": "ENSG00000213921",
+    "KHDC1L": "ENSG00000256980",
+    "PRAMEF2": "ENSG00000120952",
+    "TRIM43": "ENSG00000144015"
+}
+
+    for gene, gene_id in biomarkers.items():
+        matches = counts.index[counts.index.str.startswith(gene_id + ".")]
+
+        if len(matches) == 0:
+            print(gene, "not found")
+        else:
+            if keep.loc[matches[0]]:
+                print(gene, "kept")
+            else:
+                print(gene, "removed")
+
+
     (OUT / "gene_filter.txt").write_text(
         f"rule: >= {min_count} counts in >= {min_samples} samples\n"
         f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n",
