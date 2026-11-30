@@ -18,13 +18,13 @@ evidence, so do not round up.
 | I1 | The data use an open, documented format (CSV or TSV, not a binary from one tool) | 2 | counts, FPKM and normalised counts are CSV; only the extra DESeqDataSet is an R binary (.rda) |
 | I2 | Gene identifiers follow a named reference (which genome build, which annotation release?) | 2 | data_processing states hg38 and GENCODE v24 |
 | I3 | The metadata use controlled vocabularies, or at least consistent spelling, for condition and tissue | 1 | controls labelled "Group1_Control" next to "Group1_FSHD"; file name "biosy_normalized" misspelt; title 01-0022-1 vs sample_id 01-0022 |
-| R1 | A licence or usage terms are stated | | |
-| R2 | The processing provenance is stated: aligner, annotation, counting method, software versions | | |
-| R3 | Raw counts are deposited, not only normalised values | | |
-| R4 | The sample table lets you rebuild the groups compared in the paper without guessing | | |
-| R5 | The deposited files and the paper agree on the number of samples | | |
-| R6 | A reader can tell which deposited file feeds which figure of the paper | | |
-| **Total** | | **/30** | |
+| R1 | A licence or usage terms are stated | 0 | no licence or terms of use in the GEO series record (series_record.txt) |
+| R2 | The processing provenance is stated: aligner, annotation, counting method, software versions | 1 | data_processing names Trimmomatic 0.32, Bowtie2 2.2.6, GENCODE v24, summarizeOverlaps IntersectionStrict; TopHat version written "21.0" (likely 2.1.0); no R/Bioconductor versions |
+| R3 | Raw counts are deposited, not only normalised values | 2 | raw counts deposited: GSE115650_biopsy_genecounts.csv.gz |
+| R4 | The sample table lets you rebuild the groups compared in the paper without guessing | 2 | source_name_ch1 encodes the groups (Group1_FSHD to Group4_FSHD, Group1_Control); no dedicated group column |
+| R5 | The deposited files and the paper agree on the number of samples | 2 | paper: RNA-Seq on "34 of the 36 FSHD subjects and on nine control quadriceps muscle biopsies"; counts file has 43 columns (34 FSHD + 9 controls) |
+| R6 | A reader can tell which deposited file feeds which figure of the paper | 0 | GEO describes the content of each file but not which file feeds which figure |
+| **Total** | | **23/30** | F 7/8, A 4/4, I 5/6, R 7/12 |
 
 ## What blocks the reproduction
 
