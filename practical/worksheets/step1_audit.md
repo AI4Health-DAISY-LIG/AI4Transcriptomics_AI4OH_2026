@@ -49,10 +49,12 @@ variables the paper describes that you cannot find in the GEO record.
 
 ## FAIR score
 
-Total: /30 (see `fair_score.md`). The two weakest criteria and why:
+Total: 22/30 (see `fair_score.md`). The two weakest criteria and why:
+- R1 (0): No explicit data license or terms of use are provided in GEO, so the conditions for reusing the data are unclear.
+- R6 (0): No mapping between supplementary data files and individual figures is provided, so I must guess which file (raw counts, FPKM, normalised counts or the R object) the authors used for each figure.
 
 ## Decisions I made
 
 - Join counts to the sample table on `title`, not `sample_id`: 43/43 vs 42/43 matches; the mismatch (01-0022-1 vs 01-0022) is the same sample, GSM3186680.
 - Treat batch as a confounder to examine in step 2 (PCA coloured by batch) and step 3 (design with and without batch).
--
+
