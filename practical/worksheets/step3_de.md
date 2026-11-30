@@ -48,7 +48,7 @@ All up in FSHD; mostly extracellular matrix, fibrosis and inflammation genes, wh
   A spike near 0 and a roughly flat rest (`pvalue_histogram_FSHD_vs_Control.png`): many true differences, no sign of a badly calibrated test.
 - Run the analysis with and without batch in the design. Report how many genes
   are significant in both, and in one only.
-  Without batch (`results/step3_de/summary_no_batch.txt`, same script with `ADJUST_FOR_BATCH = False`):
+  Without batch (`results/step3_de/summary_no_batch.txt`, same script with `ADJUST_FOR_BATCH = False`). Overlap computed by `scripts/step3_checks.py`, saved in `results/step3_de/design_comparison.csv`:
 
   | Comparison | without batch | with batch | in both | without batch only | with batch only |
   |---|---|---|---|---|---|
@@ -63,7 +63,7 @@ All up in FSHD; mostly extracellular matrix, fibrosis and inflammation genes, wh
   that differ between group 1 and the controls, and list the explanations you can
   think of other than the disease.
   786 genes with batch (3 146 without). The four biomarkers do not differ in group 1 (padj > 0.7). Other explanations:
-  - The two outliers 01-0037 and 32-0016: fitting group 1 and the controls alone (`~ group`, no batch), 2 046 genes differ with them (10 vs 9 samples) and only 264 without them (8 vs 9), so most of the group 1 signal comes from these two samples (extracellular matrix and inflammation genes).
+  - The two outliers 01-0037 and 32-0016: fitting group 1 and the controls alone (`~ group`, no batch), 2 046 genes differ with them (10 vs 9 samples) and only 264 without them (8 vs 9) (`scripts/step3_checks.py`, `results/step3_de/outlier_check.txt`), so most of the group 1 signal comes from these two samples (extracellular matrix and inflammation genes).
   - Muscle type: controls are all quadriceps, group 1 FSHD is mostly gastrocnemius and tibialis anterior.
   - Batch, and age and sex differences that I cannot model (missing for controls).
   - Controls are relatives of patients, recruited at one site only.
