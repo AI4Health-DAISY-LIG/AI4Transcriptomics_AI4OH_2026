@@ -96,6 +96,8 @@ def main() -> None:
     # TODO(student): choose and justify the rule. The default keeps a gene when at least
     # `min_samples` samples have `min_count` counts or more, with min_samples = smallest group.
     # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
+    
+    # Because one sample has a different ID (01-0022-1 vs 01-0022) I used the title column to match the counts and GEO metadata
     min_count = 10
     min_samples = int(meta["condition"].value_counts().min())
     keep = (counts >= min_count).sum(axis=1) >= min_samples
