@@ -9,7 +9,7 @@ evidence, so do not round up.
 
 | Principle | Criterion | Score (0 to 2) | Evidence |
 |-----------|-----------|----------------|----------|
-| F1 | The dataset has a persistent identifier (GEO accession, DOI of the paper) | | |
+| F1 | The dataset has a persistent identifier (GEO accession, DOI of the paper) | 2 | Both the GEO data series and the DOI are available and working |
 | F2 | Sample metadata are rich: condition, donor, sex, age, tissue, batch are present for every sample | | |
 | F3 | The metadata point to the data files and the paper, and the paper points back to the accession | | |
 | F4 | The series is indexed and searchable (GEO search, PubMed link) | | |
