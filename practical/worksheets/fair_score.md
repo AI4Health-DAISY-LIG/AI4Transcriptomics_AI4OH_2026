@@ -35,3 +35,5 @@ feeds Part 2 of your report.
 1. **Sample matching ambiguity:** Sample 01-0022-1 has inconsistent identifiers between `title` and `sample_id` (same GEO record GSM3186680; 43/43 matches with title vs 42/43 with sample_id). The researcher must decide which identifier to trust. I chose to match samples using `title`.
 
 2. **Software version uncertainty:** TopHat version given as "21.0" (likely 2.1.0); GEO gives no R or Bioconductor version (the paper states only R 3.4 and Bioconductor 3.5, without package versions), so the counts cannot be regenerated with certainty.
+
+3. **Gene filtering and PCA settings:** the paper gives no gene filtering rule and does not say which values, transformation or genes its PCA (Figure 3) used. I kept >= 10 counts in >= 9 samples and log2 CPM of the 2000 most variable genes (see `step2_qc.md`).
