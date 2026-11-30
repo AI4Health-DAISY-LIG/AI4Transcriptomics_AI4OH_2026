@@ -35,7 +35,7 @@ confounder: name it as such.
 See results/step1_audit/crosstabs.md for the tables.
 
 - instrument_model (technical): constant, all 43 samples on Illumina HiSeq 2500, so it cannot confound.
-- tissue (technical, sampling): constant, all 43 are muscle biopsies, so it cannot confound.
+- tissue (technical, sampling): GEO labels all 43 "muscle biopsy", but the paper says the 9 controls are all quadriceps while only 6 of 34 FSHD samples are quadriceps (14 gastrocnemius, 13 tibialis anterior, 1 hamstring). The muscle biopsied is unbalanced across conditions and not recorded per sample in GEO: it is a confounder of condition, which the authors acknowledge ("might reflect differences in the type of muscle").
 - batch (technical): unbalanced. Controls are only in batches III (6) and IV (3); batches I and II hold 10 FSHD samples and no control. Batch is a confounder of condition.
 - gender (biological): recorded for FSHD only (12 female, 22 male), missing for all 9 controls. Balance cannot be checked, and sex cannot be used as a covariate.
 - age (biological): recorded for FSHD only (mostly 45 and over), missing for all 9 controls. Balance cannot be checked, and age cannot be used as a covariate.
@@ -45,7 +45,11 @@ See results/step1_audit/crosstabs.md for the tables.
 Read the paper's description of the cohort and of the controls. List the
 variables the paper describes that you cannot find in the GEO record.
 
--
+- Muscle biopsied: paper gives quadriceps 6, gastrocnemius 14, tibialis anterior 13, hamstring 1 for the 34 FSHD RNA-seq samples, and quadriceps for all 9 controls (per subject in Supplementary Table S1). GEO labels all 43 samples "muscle biopsy"; only the series overall_design says the controls are quadriceps.
+- Controls' sex and age: paper gives 6 females and 3 males, mean age 35 (range 19-56), as a summary only. GEO has no sex or age for any control.
+- Controls' origin: unaffected spouses, parents or siblings of FSHD participants, evaluated at the University of Rochester, genetically confirmed unaffected. Not in GEO.
+- Genotype: 34 FSHD1 and 2 FSHD2, per subject in Supplementary Table S1. GEO gives the totals only, not which sample is FSHD2.
+- Clinical Severity Score (CSS): mean 5 (range 0-9), per subject in Supplementary Table S1. Not in GEO.
 
 ## FAIR score
 
@@ -57,4 +61,3 @@ Total: 22/30 (see `fair_score.md`). The two weakest criteria and why:
 
 - Join counts to the sample table on `title`, not `sample_id`: 43/43 vs 42/43 matches; the mismatch (01-0022-1 vs 01-0022) is the same sample, GSM3186680.
 - Treat batch as a confounder to examine in step 2 (PCA coloured by batch) and step 3 (design with and without batch).
-
