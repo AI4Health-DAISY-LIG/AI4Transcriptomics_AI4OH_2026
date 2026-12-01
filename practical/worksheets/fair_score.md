@@ -32,10 +32,15 @@ List here what you could not find in GEO or in the paper and needed to decide
 for yourself (thresholds, covariates, versions, sample exclusions). This list
 feeds Part 2 of your report.
 
--No information about why there's a sample for which title and sample_ID don't match (01-0022-1 and 01-0022). Consequence : I had to decide to join on "title" and keep the sample.
+-No information about why there's a sample for which title and sample_ID don't match (01-0022-1 and 01-0022). Consequence : They are most likely the same so I decided to join on "title" and keep the sample.
 -No information about the controls age, sex. Consequence : they cannot be used as covariates in any design that includes controls and I cannot check if the groups are balanced for these variables.
 -GEO accession code is not explicitly mentioned in the article,"The RNA-seq data and gene counts have been deposited to GEO series GSExxxxx." They forgot to replace. No consequence for me but that could prevent the reader from finding the files. 
 -No information about the two sites where the study was conducted. The sample IDs start with either -01 or -32. Consequence : if this is the site, I cannot separate a site effect from a batch effect or from the condition and the site cannot be put in the design.
 -No information about which muscles the samples come from. Consequence : I know from the article that every control comes from a quadriceps but FSHD come from several muscles, the muscle is linked to the condition and the variance could be explained by the muscle source rather than the condition --> confounder
--No information about which donor the samples come from. Consequence : I coudn't decide if 01-0022 and 01-0022-1 are the same sample. 
+-No information about which donor the samples come from. Consequence : I coudn't decide if 01-0022 and 01-0022-1 are the same sample, I had to guess based on clues. 
 -No information about which samples are FSHD1 or FSHD2. Consequence : I know from the article that only two samples are FSHD2, but I can't know which ones. 
+
+-No information about the tresholds for gene filtering in the article. Consequence : I had to choose my own rule (>= 10 counts in >= 5 samples) based on DESeq2 rule.
+-No information about the number of most variable genes used for the PCA analysis in the article. Consequence : I had to choose the threshold myself, I did the test for 500, 1000 and 2000 genes and it didn't change much so I kept 2000 most variable genes for the analysis.
+-No information about how the groups were made : we know from the article (results : DUX4 candidate biomarkers elevated in FSHD samples) that the groups were made by hierarchical clustering based on the expression levels of the subset of 4 candidate biomarkers, but we don't have the details. Consequence : I have to rely on the groups deposited on GEO as they are. 
+
