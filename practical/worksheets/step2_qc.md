@@ -36,12 +36,28 @@ These results show some associations, but no variable completely explains the se
 
 Compare your PCA with Figure 3 of the paper. The same or not, and why:
 
+my PCA is not  the same as figure 3 of the paper but the general results are similar. Controls are mostly on the left while FSHD samples are more spread out. We can see that the RNAseq groups are progressively separated and we can see the same two outliers (01-0037 and 32-0016).
 
+The position of some samples is different especially on PC2. PC1 explains 63.9% of the variance compared to 38% in the paper, and PC2 explains 11.2% compared to 14% in the paper.
+
+These differences could be due to my preprocessing choices (the log2 CPM normalization and the selection of the 2000 most variable genes)
 
 ## Samples I excluded, and why
 
--
+I didn't exclude any samples ( kept all 43 samples)
+Two samples (01-0037 and 32-0016) are outliers in my PCA, but they are also described in the paper and kept by the authors. I decided to keep them because their differences may be biological rather than technical.
 
 ## Decisions I made
 
--
+I used the title column to match the counts with the GEO metadata and keep all 43 samples.
+
+I chose to keep genes with at least 10 counts in 9 samples to remove genes with very low expression. All thet four biomarkers passed the filter
+
+For the PCA, I kept the default log2 CPM normalization and the 2000 most variable genes used in the script, I also tried the PCA with 1000 genes instead of 2000 but the results were  similar so I kept 2000 genes 
+![alt text](image.png)
+![alt text](image-3.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+I kept the two outliers because they may represent biological differences
+
+I observed a possible batch effect on PC1 (R² = 0.31)
