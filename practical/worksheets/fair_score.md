@@ -32,7 +32,7 @@ List here what you could not find in GEO or in the paper and needed to decide
 for yourself (thresholds, covariates, versions, sample exclusions). This list
 feeds Part 2 of your report.
 
-- Thresholds -
-- Covariates -
-- Versions -
-- Sample Exclusions -
+- Thresholds - RNA group missing (estimation with the Figure 1) - Grades are not specified for the T1 and STIR score, no % limits (we keep the STIR=0 and T1=0 vs >0 as it is in the [sample_table.csv](../results/step1_audit/sample_table.csv))
+- Covariates - No individual GENDER and AGE for the 9 controls (We have to exclude it) - How did they handle the natch cofounding since controls are only in batch3 and batch4
+- Versions - Difference inside the protocol, R version is 3.4 in the paper and 3.5 in the code 
+- Sample Exclusions - No details about the 2 excluded ID's who failed the RNA extraction - Missmatch between the paper and the data for the 01-0022-1 subject (I choose to manually remove the ...-1 to keep 01-0022)
