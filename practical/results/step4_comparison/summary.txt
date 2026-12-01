@@ -1,0 +1,46 @@
+[score] Spearman of my score with the deposited variables:
+    variable  n  spearman
+rnaseq.score 34     0.995
+        stir 34     0.577
+      active 32     0.681
+      inflam 32     0.658
+  path.score 32     0.564
+ rnaseq.rank 34     0.955
+fat.fraction 34     0.238
+          t1 34     0.393
+[score] my score by authors' group (0 = control): min, median, max
+                 count    min  median    max
+deposited_group                             
+0                    9  -0.29   -0.29   1.05
+1                   10  -0.29    0.33   0.95
+2                    5   1.25    2.27   2.89
+3                   13   5.26    8.50  12.74
+4                    6  15.34   18.31  22.41
+[cluster] FSHD biopsies only (n=34), controls excluded
+[cluster] ward linkage, euclidean distance, 4 groups
+[cluster] my group (rows) vs deposited group (columns, 0 = none deposited)
+deposited_group   1  2   3  4
+my_group                     
+1                10  1   0  0
+2                 0  4   3  0
+3                 0  0  10  0
+4                 0  0   0  6
+[cluster] same group number: 30/34  adjusted Rand index: 0.736
+[FSHD_vs_Control] claimed genes: 18  found in my results: 18
+[FSHD_vs_Control] significant in my results (padj < 0.05): 14
+[FSHD_vs_Control] same direction as the paper: 18
+[G1_vs_Control] claimed genes: 18  found in my results: 18
+[G1_vs_Control] significant in my results (padj < 0.05): 1
+[G1_vs_Control] same direction as the paper: 18
+[G2_vs_Control] claimed genes: 22  found in my results: 22
+[G2_vs_Control] significant in my results (padj < 0.05): 8
+[G2_vs_Control] same direction as the paper: 21
+[G3_vs_Control] claimed genes: 22  found in my results: 22
+[G3_vs_Control] significant in my results (padj < 0.05): 22
+[G3_vs_Control] same direction as the paper: 22
+[G4_vs_Control] claimed genes: 22  found in my results: 22
+[G4_vs_Control] significant in my results (padj < 0.05): 21
+[G4_vs_Control] same direction as the paper: 22
+[targets G3] listed: 54  in results: 34  tested (padj not NaN): 34  differ (padj < 0.05): 33  up: 33  down: 0
+[targets G4] listed: 54  in results: 34  tested (padj not NaN): 34  differ (padj < 0.05): 34  up: 34  down: 0
+[targets] differ in both G3 and G4: 33  only G3: 0  only G4: 1

@@ -16,6 +16,7 @@ Outputs (results/step4_comparison/):
   score_mine_vs_deposited.png
   score_correlations.csv              Spearman of your score with the deposited variables
   claims_vs_results_<contrast>.csv    each claimed gene with your padj, log2FC, direction check
+  dux4_targets_G3_G4.csv              DUX4 target genes in the G3 and G4 contrasts
   summary.txt
 
 Run:  uv run python scripts/step4_compare_with_paper.py
@@ -33,6 +34,7 @@ import config  # noqa: E402
 from pydeseq2.dds import DeseqDataSet
 import seaborn as sns
 from scipy.stats import mannwhitneyu
+from step4_fshd_clustering import biomarker_vst, compare_clusters
 
 OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
@@ -52,50 +54,10 @@ def biomarker_score(
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    all_samples = counts.columns
-    outliers = ["01-0037", "32-0016"]
-    inliers = [s for s in all_samples if s not in outliers]
-
-    # Fit VST parameters ONLY on clean inlier samples
-    meta_inliers = meta.loc[inliers].copy()
-    counts_inliers_T = counts[inliers].T.round().astype(int)
-
-    dds_fit = DeseqDataSet(
-        counts=counts_inliers_T,
-        metadata=meta_inliers,
-        design="~1",
-        quiet=True,
-    )
-    dds_fit.vst()  # Learns size factors & dispersion trend from inliers
-
-    # Apply the learned transformation to ALL samples (including outliers)
-    counts_all_T = counts[all_samples].T.round().astype(int)
-    vst_all_T = dds_fit.vst_transform(counts_all_T)
-
-    vst_df = pd.DataFrame(
-        vst_all_T.T,
-        index=counts.index,
-        columns=all_samples,
-    )
-
-    # Filter to the 4 biomarker genes
-    gene_filtered = gene_names.loc[gene_names["gene_name"].isin(config.BIOMARKERS)]
-    stripped_index = vst_df.index.str.split(".").str[0]
-    mask = vst_df.index.isin(gene_filtered["gene_id"]) | stripped_index.isin(
-        gene_filtered["gene_id_noversion"]
-    )
-    vst_biomarkers = vst_df.loc[mask]
-
-    # Compute control mean using ONLY clean control samples
-    inlier_control_mask = meta_inliers["condition"].str.lower().str.contains("control")
-    clean_controls = meta_inliers.index[inlier_control_mask]
-    control_mean = vst_biomarkers.loc[:, clean_controls].mean(axis=1)
-
-    # Score ALL samples against the clean control baseline
-    log2_diff_from_ctrl = vst_biomarkers.sub(control_mean, axis=0)
-    scores = log2_diff_from_ctrl.sum(axis=0)
-
-    return scores.reindex(all_samples)
+    values = biomarker_vst(counts, meta, gene_names)
+    is_control = meta["condition"].str.lower().str.contains("control")
+    controls = [s for s in meta.index[is_control] if s not in config.OUTLIERS]
+    return values.sub(values[controls].mean(axis=1), axis=0).sum(axis=0)
 
 
 def plot_stir_comparison(
@@ -103,33 +65,117 @@ def plot_stir_comparison(
     meta: pd.DataFrame,
     stir_col: str = "STIR",
     condition_col: str = "condition",
+    cluster_col: str | None = None,
     save_path: str | None = None,
 ) -> tuple[plt.Figure, plt.Axes]:
-    """Compare FSHD biomarker scores between Normal MRI and STIR+ MRI (> 0) samples."""
+    """Compare FSHD biomarker scores between Normal MRI and STIR+ MRI."""
+
     # Align scores and metadata
     df = (
         pd.DataFrame({"score": scores}).join(meta, how="inner").dropna(subset=["score"])
     )
 
-    # Assign group labels
-    def assign_group(row: pd.Series) -> str | None:
-        stir_val = pd.to_numeric(row.get(stir_col), errors="coerce")
-        if pd.isna(stir_val):
-            return None
-        return "STIR+ MRI (>0)" if stir_val > 0 else "Normal MRI"
+    # Assign MRI groups
+    stir_values = pd.to_numeric(df[stir_col], errors="coerce")
 
-    df["group"] = df.apply(assign_group, axis=1)
+    df["group"] = np.where(
+        stir_values.isna(),
+        None,
+        np.where(stir_values > 0, "STIR+ MRI (>0)", "Normal MRI"),
+    )
+
     df = df.dropna(subset=["group"])
 
-    order = [g for g in ["STIR+ MRI (>0)", "Normal MRI"] if g in df["group"].unique()]
+    order = ["STIR+ MRI (>0)", "Normal MRI"]
 
-    # Statistical comparison: STIR- vs STIR+
     neg_scores = df.loc[df["group"] == "Normal MRI", "score"]
     pos_scores = df.loc[df["group"] == "STIR+ MRI (>0)", "score"]
-    _, p_val = mannwhitneyu(pos_scores, neg_scores, alternative="two-sided")
 
-    # Build boxplot + jittered individual points
+    n_total = len(df)
+
+    def describe_group(values: pd.Series) -> dict:
+        return {
+            "n": len(values),
+            "percentage": 100 * len(values) / n_total if n_total else 0,
+            "mean": values.mean(),
+            "std": values.std(),
+            "median": values.median(),
+            "q1": values.quantile(0.25),
+            "q3": values.quantile(0.75),
+        }
+
+    normal_stats = describe_group(neg_scores)
+    stir_stats = describe_group(pos_scores)
+
+    print("\n========== STIR MRI STATISTICS ==========")
+
+    for name, stats in [
+        ("Normal MRI", normal_stats),
+        ("STIR+ MRI (>0)", stir_stats),
+    ]:
+        print(f"\n{name}")
+        print(f"Samples: {stats['n']}/{n_total} " f"({stats['percentage']:.1f}%)")
+        print(f"Mean ± SD: {stats['mean']:.2f} ± {stats['std']:.2f}")
+        print(
+            f"Median [IQR]: {stats['median']:.2f} "
+            f"[{stats['q1']:.2f}–{stats['q3']:.2f}]"
+        )
+
+    if len(neg_scores) > 0 and len(pos_scores) > 0:
+        mw_result = mannwhitneyu(
+            pos_scores,
+            neg_scores,
+            alternative="two-sided",
+        )
+
+        u_stat = mw_result.statistic
+        p_val = mw_result.pvalue
+
+        print("\nMann-Whitney U test")
+        print(f"U statistic: {u_stat:.2f}")
+        print(f"P-value: {p_val:.5g}")
+
+        # Rank-biserial correlation (effect size)
+        effect_size = 2 * u_stat / (len(pos_scores) * len(neg_scores)) - 1
+
+        print(f"Rank-biserial correlation: {effect_size:.3f}")
+
+    else:
+        u_stat = np.nan
+        p_val = np.nan
+        effect_size = np.nan
+
+        print("\nMann-Whitney test not possible: one group is empty.")
+
+    if cluster_col is not None:
+
+        clusters = pd.to_numeric(df[cluster_col], errors="coerce")
+
+        stir_clustered = df.loc[
+            (df["group"] == "STIR+ MRI (>0)") & clusters.notna()
+        ].copy()
+
+        stir_clustered["cluster"] = clusters.loc[stir_clustered.index]
+
+        n_stir_clustered = len(stir_clustered)
+
+        n_stir_2_4 = stir_clustered["cluster"].isin([2, 3, 4]).sum()
+
+        print("\nSTIR+ MRI samples by cluster")
+        print(f"STIR+ samples with known cluster: {n_stir_clustered}")
+        print(f"STIR+ samples in clusters 2-4: {n_stir_2_4}")
+
+        if n_stir_clustered > 0:
+            print(
+                f"Percentage in clusters 2-4: "
+                f"{100 * n_stir_2_4 / n_stir_clustered:.1f}%"
+            )
+
+        print("\nIndividual cluster counts:")
+        print(stir_clustered["cluster"].value_counts().sort_index())
+
     fig, ax = plt.subplots(figsize=(6.5, 5), dpi=150)
+
     palette = {
         "Normal MRI": "#66c2a5",
         "STIR+ MRI (>0)": "#fc8d62",
@@ -146,6 +192,7 @@ def plot_stir_comparison(
         boxprops={"alpha": 0.75},
         ax=ax,
     )
+
     sns.stripplot(
         data=df,
         x="group",
@@ -158,27 +205,37 @@ def plot_stir_comparison(
         ax=ax,
     )
 
-    # Annotate sample counts (n) on x-axis labels & p-value bracket
+    # Sample counts on x-axis
     counts_by_group = df["group"].value_counts()
-    ax.set_xticklabels([f"{g}\n(n={counts_by_group[g]})" for g in order])
 
-    idx_neg = order.index("Normal MRI")
-    idx_pos = order.index("STIR+ MRI (>0)")
+    ax.set_xticklabels([f"{g}\n(n={counts_by_group.get(g, 0)})" for g in order])
+
+    # P-value annotation
+    y_min = df["score"].min()
     y_max = df["score"].max()
-    y_span = df["score"].max() - df["score"].min()
+    y_span = y_max - y_min
+
+    if y_span == 0:
+        y_span = max(abs(y_max) * 0.1, 1)
+
     y_bar = y_max + 0.08 * y_span
     h = 0.03 * y_span
 
     ax.plot(
-        [idx_neg, idx_neg, idx_pos, idx_pos],
+        [0, 0, 1, 1],
         [y_bar, y_bar + h, y_bar + h, y_bar],
         lw=1.3,
         c="black",
     )
+
+    p_text = (
+        f"Mann-Whitney p = {p_val:.4g}" if pd.notna(p_val) else "Mann-Whitney p = NA"
+    )
+
     ax.text(
-        (idx_neg + idx_pos) / 2,
+        0.5,
         y_bar + h + 0.01 * y_span,
-        f"Mann-Whitney p = {p_val:.4f}",
+        p_text,
         ha="center",
         va="bottom",
         fontsize=10,
@@ -186,9 +243,11 @@ def plot_stir_comparison(
     )
 
     ax.set_ylim(top=y_bar + 0.14 * y_span)
+
     ax.set_xlabel("")
     ax.set_ylabel("FSHD Biomarker Score (VST log2 diff)")
     ax.set_title("Biomarker Score by Muscle STIR Status")
+
     sns.despine(ax=ax)
     plt.tight_layout()
 
@@ -208,12 +267,7 @@ def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
         }
     )
     table.to_csv(OUT / "biomarker_score.csv")
-    plot_stir_comparison(
-        score,
-        meta,
-        stir_col="char:stir",
-        save_path=OUT / "Stir_plot.png",
-    )
+
     rows = []
     for var in [config.SCORE_COL] + [
         v for v in config.PATHOLOGY_VARS if v != config.SCORE_COL
@@ -287,6 +341,42 @@ def compare_claims(
     return pd.DataFrame(rows)
 
 
+def compare_target_genes(groups: tuple[str, ...] = ("G3", "G4")) -> list[str]:
+    """Count the DUX4 target genes that differ from controls in each group."""
+    targets = list(dict.fromkeys(g.split(".")[0] for g in config.DUX4_TARGET_GENES))
+    lines, tables, hits = [], [], {}
+    for group in groups:
+        path = config.RESULTS / "step3_de" / f"de_{group}_vs_Control.csv"
+        if not path.exists():
+            lines.append(f"[targets] {path.name} not found: {group} skipped")
+            continue
+        res = pd.read_csv(path, index_col=0)
+        res.index = res.index.astype(str).str.split(".").str[0]
+        res = res[~res.index.duplicated()]
+        sub = res.reindex(targets)[["log2FoldChange", "padj"]]
+        significant = sub["padj"] < ALPHA  # NaN padj counts as not significant
+        up = significant & (sub["log2FoldChange"] > 0)
+        down = significant & (sub["log2FoldChange"] < 0)
+        hits[group] = set(sub.index[significant])
+        lines.append(
+            f"[targets {group}] listed: {len(targets)}  "
+            f"in results: {int(sub.index.isin(res.index).sum())}  "
+            f"tested (padj not NaN): {int(sub['padj'].notna().sum())}  "
+            f"differ (padj < {ALPHA}): {int(significant.sum())}  "
+            f"up: {int(up.sum())}  down: {int(down.sum())}"
+        )
+        tables.append(sub.assign(group=group, significant=significant))
+    if len(hits) == 2:
+        a, b = groups
+        lines.append(
+            f"[targets] differ in both {a} and {b}: {len(hits[a] & hits[b])}  "
+            f"only {a}: {len(hits[a] - hits[b])}  only {b}: {len(hits[b] - hits[a])}"
+        )
+    if tables:
+        pd.concat(tables).rename_axis("gene_id").to_csv(OUT / "dux4_targets_G3_G4.csv")
+    return lines
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     summary: list[str] = []
@@ -299,7 +389,28 @@ def main() -> None:
     if score is None:
         summary.append("[score] biomarker_score() is not written yet: part A skipped")
     else:
-        summary += compare_score(score.reindex(meta.index), meta)
+        score = score.reindex(meta.index)
+        summary += compare_score(score, meta)
+
+        # Clustering and STIR comparison on FSHD biopsies only. The controls still
+        # define the VST fit and the score baseline.
+        is_control = meta["condition"].str.lower().str.contains("control")
+        fshd = meta.index[~is_control]
+        values = biomarker_vst(counts, meta, gene_names)
+        text, clustered = compare_clusters(values[fshd], meta.loc[fshd].copy(), OUT)
+        summary.append(
+            f"[cluster] FSHD biopsies only (n={len(fshd)}), controls excluded"
+        )
+        summary += text
+
+        fshd_meta = meta.loc[fshd].assign(my_group=clustered["my_group"])
+        plot_stir_comparison(
+            score.loc[fshd],
+            fshd_meta,
+            stir_col="char:stir",
+            cluster_col="my_group",
+            save_path=OUT / "Stir_plot.png",
+        )
 
     # Part B
     claims = pd.read_csv(config.ROOT / "paper" / "paper_claims.csv", dtype=str)
@@ -326,6 +437,8 @@ def main() -> None:
             f"[{tag}] significant in my results (padj < {ALPHA}): {int(found.get('my_significant', pd.Series(dtype=bool)).sum())}",
             f"[{tag}] same direction as the paper: {int(found.get('direction_agrees', pd.Series(dtype=bool)).sum())}",
         ]
+    summary += compare_target_genes()
+
     (OUT / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
     print("\n".join(summary))
     print("\nNext: fill worksheets/step4_comparison.md, then write your report")
