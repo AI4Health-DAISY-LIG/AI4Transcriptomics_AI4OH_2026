@@ -28,10 +28,13 @@ import config  # noqa: E402p
 OUT = config.RESULTS / "step3_de"
 ALPHA = 0.05
 
+# I don't know how to incorporate the database without the outlier but with the filter into this script
+# This script is run on the counts with filter applied but without exclusion of the outlier 
+
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
+ADJUST_FOR_BATCH = True
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:

@@ -33,7 +33,7 @@ PC1 and PC2 explain.
 PC1 explains 64% and PC2 11% of the variance.
 Condition separates on PC1 and PC2
 rnaseq.rank separates on PC1 and PC2 mainly controls and group 4 from other groups (group 1, 2 , and 3 are in the same space where slight separation can be seen )
-Batch partially separates batch I (blue dots) on pc1 and pc2 but I cannot really say there's a batch effect or at least it is recoverable. What is reassuring is that group 4 FSHD patients where divided into 2 batches I and III. 
+Batch partially separates batch I (blue dots) on pc1 and pc2 but the batch effect is recoverable. What is reassuring is that group 4 FSHD patients where divided into 2 batches I and III. 
 
 
 Compare your PCA with Figure 3 of the paper. The same or not, and why: 
@@ -53,7 +53,7 @@ Path.score|  2-4        |No-value| 0
 Stir     |0             |2       | 0
 T1        | 0           |3       |0
 
-This comparison shows that 32-0016 should be exluded (high stir, t1, fat-fraction...). 
+This comparison shows that 32-0016 might be considered for exclusion (high stir, t1, fat-fraction...). 
 However, it doesn't show why 01-0037 should be excluded or not. Further evidence is needed.
 
 
@@ -62,5 +62,5 @@ However, it doesn't show why 01-0037 should be excluded or not. Further evidence
 
 -Remove outlier 32-0016 from counts and metadata 
 
--Slight Batch effect which is recoverable
+-Batch effect which is recoverable (include as covariate)
 
