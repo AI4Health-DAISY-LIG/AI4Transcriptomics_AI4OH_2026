@@ -75,7 +75,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     config.PROCESSED.mkdir(parents=True, exist_ok=True)
     counts, meta = load_counts()
-    
+
     counts = counts.loc[:, ~meta["condition"].isna()]
     meta = meta.loc[counts.columns]
     print(f"counts: {counts.shape[0]} genes x {counts.shape[1]} samples")
@@ -143,6 +143,44 @@ def main() -> None:
     pca = PCA(n_components=10)
     names = [f"PC{i + 1}" for i in range(10)]
     pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
+    
+
+    # mon ajout pour correlation entre PCA et  variables
+
+    
+
+    variables = ["condition", "char:batch", "instrument_model",
+                "char:rnaseq.rank", "char:rnaseq.score",
+                "char:stir", "char:t1", "char:fat.fraction",
+                "char:path.score", "char:inflam", "char:active",
+                "char:age"]
+
+    categorical = ["condition", "char:batch", "instrument_model",
+                "char:rnaseq.rank"]
+
+    for var in variables:
+        if var in meta.columns:
+
+            for pc in ["PC1", "PC2"]:
+                df = pd.DataFrame({"score": pcs[pc], "value": meta[var]})
+                df = df.dropna()
+
+                if df["value"].nunique() < 2:
+                    continue
+
+                if var in categorical:
+                    mean = df["score"].mean()
+                    group_mean = df.groupby("value")["score"].transform("mean")
+
+                    r2 = 1 - ((df["score"] - group_mean)**2).sum() / ((df["score"] - mean)**2).sum()
+
+                else:
+                    values = pd.to_numeric(df["value"], errors="coerce")
+                    r2 = values.corr(df["score"])**2
+
+                print(var, pc, "R2 =", round(r2, 2), "n =", len(df))
+
+##
     ratio = pca.explained_variance_ratio_
     pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
         OUT / "pca_variance.csv", index=False)

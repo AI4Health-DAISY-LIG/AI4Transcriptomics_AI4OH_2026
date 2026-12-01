@@ -18,15 +18,25 @@ Yes, all four biomarkers (LEUTX, KHDC1L, PRAMEF2 and TRIM43) passed the filter. 
 
 Figures (in `results/step2_qc/`):
 
-- PCA coloured by condition: 
-- PCA coloured by each technical variable: 
-- PCA coloured by the authors' group (`rnaseq.rank`): 
+- PCA coloured by condition: pca_by_condition.png
+- PCA coloured by each technical variable:  pca_by_batch.png, pca_by_instrument_model.png
+- PCA coloured by the authors' group (`rnaseq.rank`): pca_by_rnaseq_rank.png
 
 Name the variable that separates the samples on PC1, then on PC2: the condition,
 a technical variable, the authors' group, or none you can name. Give the variance
 PC1 and PC2 explain.
 
+PC1 explains 63.9% of the variance and PC2 explains 11.2%
+
+For PC1, the batch has a higher R² (0.31) than the condition (0.20), but the batches are quite mixed on the PCA. Inflammation is also associated with PC1 (R² = 0.40).
+
+PC2 seems mainly related to the RNA-seq groups (rnaseq.rank, R² = 0.49), and also to the pathology score (R² = 0.43).
+
+These results show some associations, but no variable completely explains the separation on PC1 or PC2.
+
 Compare your PCA with Figure 3 of the paper. The same or not, and why:
+
+
 
 ## Samples I excluded, and why
 
