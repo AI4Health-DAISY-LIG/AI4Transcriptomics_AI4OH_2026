@@ -1,19 +1,19 @@
 [score] Spearman of my score with the deposited variables:
     variable  n  spearman
-rnaseq.score 34     0.996
-        stir 34     0.577
+rnaseq.score 33     0.997
+        stir 33     0.606
       active 32     0.686
       inflam 32     0.665
   path.score 32     0.571
- rnaseq.rank 34     0.955
-fat.fraction 34     0.241
-          t1 34     0.398
+ rnaseq.rank 33     0.955
+fat.fraction 33     0.290
+          t1 33     0.456
 [score] my score by authors' group (0 = control): min, median, max
                  count    min  median    max
 deposited_group                             
-0                    9  -0.32   -0.32   1.19
-1                   10  -0.32    0.37   1.08
-2                    5   1.40    2.56   3.23
-3                   13   5.82    9.41  13.82
-4                    6  16.51   19.58  23.73
+0                    9  -0.30   -0.30   1.12
+1                    9  -0.30    0.28   1.02
+2                    5   1.32    2.42   3.06
+3                   13   5.55    8.97  13.29
+4                    6  15.95   18.96  23.10
 [claims] paper/paper_claims.csv has no gene rows yet: part B skipped

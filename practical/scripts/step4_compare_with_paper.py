@@ -209,7 +209,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     summary: list[str] = []
     gene_names = pd.read_csv(config.GENE_NAMES, index_col="gene_id")
-    meta = pd.read_csv(config.PROCESSED / "metadata.csv", index_col=0)
+    meta = pd.read_csv(config.PROCESSED / "metadata_no_outliers.csv", index_col=0)
     counts = pd.read_csv(config.RAW / config.COUNTS_FILE, index_col=0)[meta.index]
 
     # Part A

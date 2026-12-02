@@ -28,8 +28,6 @@ import config  # noqa: E402p
 OUT = config.RESULTS / "step3_de"
 ALPHA = 0.05
 
-# I don't know how to incorporate the counts _without the outlier_ but _with the filter_ into this script
-# This script is run on the counts_with filter applied_ but _without exclusion of the outlier_ 
 
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
