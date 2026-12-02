@@ -22,7 +22,7 @@ Variables that have a value for one condition only (see `missing_values.csv`): `
 
 ## Do the counts match the sample table?
 
-What `counts_header_check.txt` shows, and what you decided: 43 count columns and 43 GSM records. Matched by `title`: 43/43. Matched by `sample_id`: 42/43. The unmatched column `01-0022-1` is the GEO **title** of the record whose `sample_id` is `01-0022` (batch III, authors' group 3): same GSM record. Decision: keep this sample and rename the column `01-0022` in step 2. The meaning of the suffix "-1" (re-run, second library?) is not documented; asked in issue #22.
+What `counts_header_check.txt` shows, and what you decided: 43 count columns and 43 GSM records. Matched by `title`: 43/43. Matched by `sample_id`: 42/43. The unmatched column `01-0022-1` is the GEO **title** of the record whose `sample_id` is `01-0022` (GSM3186680, batch III, authors' group 3): same GSM record. Issue #22, answered by four students: "-1" is a second library of participant 01-0022 (clinical record 0952 in the authors' code); the authors kept this library and excluded the unsuffixed one, without saying why. Decision: keep the sample and match counts to the sample table by `title` (done in step 2).
 
 ## Cross-tabulations: condition against the other variables
 
@@ -43,7 +43,7 @@ variables the paper describes that you cannot find in the GEO record.
 - Muscle biopsied: all controls are quadriceps; FSHD are quadriceps (6), gastrocnemius (14), tibialis anterior (13), hamstring (1) (Results; Table S1). GEO `tissue` is "muscle biopsy" for all. The authors write that some differences "might reflect differences in the type of muscle".
 - Sex and age of the controls (6 F / 3 M, mean 35 years, 19-56).
 - Recruitment site (University of Washington, Seattle, or University of Rochester) and biopsy needle (modified Bergstrom in Rochester, regular Bergstrom in Seattle).
-- Controls are unaffected spouses, parents or siblings of FSHD individuals: some controls may be related to some patients, and the relation is not given.
+- Controls are unaffected spouses, parents or siblings of FSHD individuals, genetically confirmed as unaffected: some controls may be related to some patients, and the relation is not given (discussed in issue #4).
 - Genotype (FSHD1 or FSHD2), short 4q allele size and clinical severity score (CSS) (Table S1).
 - The paper does not give the accession: it writes "GSExxxxx" in the Methods.
 
@@ -53,7 +53,7 @@ Total: 21/30 (see `fair_score.md`). The two weakest criteria and why: R1 (0, no 
 
 ## Decisions I made
 
-- Keep sample `01-0022-1` and rename it `01-0022` (same GEO record, matched by title).
+- Keep sample `01-0022-1`, matched by `title` (same GEO record GSM3186680; second library chosen by the authors, issue #22).
 - Treat batch as a technical confounder: run step 3 with and without batch in the design.
 - Site and muscle type cannot be adjusted for with the deposited variables (site is only in the id prefix and is fully confounded with being a control; muscle type is absent). I report them as limits.
 - Sex and age cannot be used as covariates: they are missing for all controls.

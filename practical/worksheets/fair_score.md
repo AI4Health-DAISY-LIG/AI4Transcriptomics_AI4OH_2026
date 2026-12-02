@@ -39,4 +39,4 @@ feeds Part 2 of your report.
 - Biomarker score: "sum of the four biomarkers' log2 difference from the control average" after rlog; the exact computation (per gene mean of controls, rlog settings) must be decided, and PyDESeq2 has no rlog.
 - Muscle type and recruitment site per sample: not in GEO (muscle type only in Table S1, site only in the id prefix).
 - Age and sex of the controls: not in GEO (only summary figures in the paper).
-- Meaning of the "-1" suffix of sample `01-0022-1` (issue #22).
+- Why the authors kept the second library of participant 01-0022 (`01-0022-1`) and excluded the first: not documented (issue #22).
