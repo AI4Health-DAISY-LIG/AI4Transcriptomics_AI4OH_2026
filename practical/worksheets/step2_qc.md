@@ -53,6 +53,6 @@ But we can see that the variance is not the same, there is a distinction between
 ## Decisions I made
 
 - I had to put the 01-0022-1 back in the '..\results\step1_audit\sample_table.csv' because it was generating an error on the step2 script. I changed the join key to "title", which matches all 43 samples (see step 1).
-- I decided to keep 10 as a minimum count threshold and the same code because it make sure that we dont miss any of the 4 expressed genes.   
+- I decided to keep 10 as a minimum count threshold and the same code because it make sure that we dont miss any of the 4 expressed genes after my check in the files.   
 - I decided to keep 2000 as n_top because the overall conclusion doesn't change. The separation between Controls and FSHD looks similar to me. However the percentage of variance explained changes with the number of selected genes (n_top = 5000, PC1 = 65% et PC2 = 9% / n_top = 1000, PC1 = 62% et PC2 = 13%)
 - I will keep 01-0037 & 32-0016 for my future analyzes
