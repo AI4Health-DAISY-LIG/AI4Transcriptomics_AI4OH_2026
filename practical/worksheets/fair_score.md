@@ -1,7 +1,5 @@
 # FAIR score of the GEO series
 
-*Worksheet. Fill it as you work and commit it with your code. Your report on UNESS cites it as evidence.*
-
 Score each criterion 0 (absent), 1 (partly), 2 (fully met). Write one line of
 evidence per criterion: the GEO field, the file name or the sentence of the
 paper you relied on. The total is out of 30. The number matters less than the

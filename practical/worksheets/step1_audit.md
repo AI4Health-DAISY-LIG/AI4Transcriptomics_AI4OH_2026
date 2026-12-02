@@ -50,7 +50,7 @@ Difference between :
 
 ## FAIR score
 
-Total: /30 (see [fair_score.md](../worksheets/fair_score.md)). The two weakest criteria and why:
+Total: 22/30 (see [fair_score.md](../worksheets/fair_score.md)). The two weakest criteria and why: F2 (1/2): Sample metadata is incomplete, age and sex (`char:age`, `char:gender`) are completely missing for all 9 control samples in GEO. If the reader needs to make assumptions it's not helping the reproducibility. 1 (0/2): No open license or usage terms are specified on the GEO series or in the article
 
 ## Decisions I made
 
