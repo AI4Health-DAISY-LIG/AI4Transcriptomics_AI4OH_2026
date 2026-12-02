@@ -22,9 +22,10 @@ Run:  uv run python scripts/step4_compare_with_paper.py
 """
 
 from __future__ import annotations
-
+ 
 import matplotlib
 import pandas as pd
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -47,7 +48,24 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+    
+    cpm = counts / counts.sum(axis=0) * 1e6
+    logcpm = np.log2(cpm + 1)
+
+    
+    biomarker_ids = gene_names[gene_names["gene_name"].isin(config.BIOMARKERS)]["gene_id"]
+    biomarkers = logcpm.loc[biomarker_ids]
+
+    
+    controls = meta[meta["condition"] == "Control"].index
+    control_mean = biomarkers[controls].mean(axis=1)
+
+    
+    differences = biomarkers.sub(control_mean, axis=0)
+    score = differences.sum(axis=0)
+
+    return score
+
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
