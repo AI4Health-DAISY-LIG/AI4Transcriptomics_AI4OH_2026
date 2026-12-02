@@ -1,12 +1,12 @@
 samples: 42  genes: 27506
 
-design: ~ batch + condition
+design: ~ condition
 samples per level: Control=9, FSHD=33
-[FSHD_vs_Control] genes tested: 27506  padj < 0.05: 2809  up: 2264  down: 545
+[FSHD_vs_Control] genes tested: 27506  padj < 0.05: 6461  up: 4718  down: 1743
 
-design: ~ batch + group
+design: ~ group
 samples per level: Control=9, G1=9, G2=5, G3=13, G4=6
-[G1_vs_Control] genes tested: 27506  padj < 0.05: 97  up: 73  down: 24
-[G2_vs_Control] genes tested: 27506  padj < 0.05: 292  up: 261  down: 31
-[G3_vs_Control] genes tested: 27506  padj < 0.05: 2715  up: 2026  down: 689
-[G4_vs_Control] genes tested: 27506  padj < 0.05: 6795  up: 4078  down: 2717
+[G1_vs_Control] genes tested: 27506  padj < 0.05: 690  up: 630  down: 60
+[G2_vs_Control] genes tested: 27506  padj < 0.05: 466  up: 426  down: 40
+[G3_vs_Control] genes tested: 27506  padj < 0.05: 4581  up: 3417  down: 1164
+[G4_vs_Control] genes tested: 27506  padj < 0.05: 10552  up: 5967  down: 4585
