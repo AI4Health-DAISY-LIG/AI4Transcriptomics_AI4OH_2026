@@ -37,7 +37,7 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     # TODO(student): read results/step1_audit/counts_header_check.txt first. This join keeps
     # only the count columns whose name equals a GEO sample_id. If a column has no match,
     # find out which biopsy it is and decide: rename it, or leave it out and say why.
-    key = "char:sample_id" if "char:sample_id" in samples.columns else "title"
+    key = "title"
     meta = samples.set_index(key).reindex(counts.columns)
     missing = meta["condition"].isna()
     if missing.any():
@@ -75,6 +75,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     config.PROCESSED.mkdir(parents=True, exist_ok=True)
     counts, meta = load_counts()
+
     counts = counts.loc[:, ~meta["condition"].isna()]
     meta = meta.loc[counts.columns]
     print(f"counts: {counts.shape[0]} genes x {counts.shape[1]} samples")
@@ -96,10 +97,33 @@ def main() -> None:
     # TODO(student): choose and justify the rule. The default keeps a gene when at least
     # `min_samples` samples have `min_count` counts or more, with min_samples = smallest group.
     # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
+    
+    # Because one sample has a different ID (01-0022-1 vs 01-0022) I used the title column to match the counts and GEO metadata
     min_count = 10
     min_samples = int(meta["condition"].value_counts().min())
     keep = (counts >= min_count).sum(axis=1) >= min_samples
     filtered = counts.loc[keep]
+
+    # ma vérif des 4 biomarqueurs
+    biomarkers = {
+    "LEUTX": "ENSG00000213921",
+    "KHDC1L": "ENSG00000256980",
+    "PRAMEF2": "ENSG00000120952",
+    "TRIM43": "ENSG00000144015"
+}
+
+    for gene, gene_id in biomarkers.items():
+        matches = counts.index[counts.index.str.startswith(gene_id + ".")]
+
+        if len(matches) == 0:
+            print(gene, "not found")
+        else:
+            if keep.loc[matches[0]]:
+                print(gene, "kept")
+            else:
+                print(gene, "removed")
+
+
     (OUT / "gene_filter.txt").write_text(
         f"rule: >= {min_count} counts in >= {min_samples} samples\n"
         f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n",
@@ -119,6 +143,44 @@ def main() -> None:
     pca = PCA(n_components=10)
     names = [f"PC{i + 1}" for i in range(10)]
     pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
+    
+
+    # mon ajout pour correlation entre PCA et  variables
+
+    
+
+    variables = ["condition", "char:batch", "instrument_model",
+                "char:rnaseq.rank", "char:rnaseq.score",
+                "char:stir", "char:t1", "char:fat.fraction",
+                "char:path.score", "char:inflam", "char:active",
+                "char:age"]
+
+    categorical = ["condition", "char:batch", "instrument_model",
+                "char:rnaseq.rank"]
+
+    for var in variables:
+        if var in meta.columns:
+
+            for pc in ["PC1", "PC2"]:
+                df = pd.DataFrame({"score": pcs[pc], "value": meta[var]})
+                df = df.dropna()
+
+                if df["value"].nunique() < 2:
+                    continue
+
+                if var in categorical:
+                    mean = df["score"].mean()
+                    group_mean = df.groupby("value")["score"].transform("mean")
+
+                    r2 = 1 - ((df["score"] - group_mean)**2).sum() / ((df["score"] - mean)**2).sum()
+
+                else:
+                    values = pd.to_numeric(df["value"], errors="coerce")
+                    r2 = values.corr(df["score"])**2
+
+                print(var, pc, "R2 =", round(r2, 2), "n =", len(df))
+
+##
     ratio = pca.explained_variance_ratio_
     pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
         OUT / "pca_variance.csv", index=False)

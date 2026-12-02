@@ -1,0 +1,6 @@
+gene,claim_id,figure_or_table,comparison,my_contrast,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+ENSG00000116690.12,S5_PRG4,S5,G1 vs Control,G1_vs_Control,up,5.826999754198611,PRG4,True,4.889,2.9709e-05,True,up,True
+ENSG00000105664.10,S5_COMP,S5,G1 vs Control,G1_vs_Control,up,4.267402031730719,COMP,True,7.37,7.1922e-07,True,up,True
+ENSG00000019169.10,S5_MARCO,S5,G1 vs Control,G1_vs_Control,up,3.963704932395474,MARCO,True,3.646,0.0052681,True,up,True
+ENSG00000000005.5,S5_TNMD,S5,G1 vs Control,G1_vs_Control,up,5.348133751362568,TNMD,True,5.093,0.000225,True,up,True
+ENSG00000041982.15,S5_TNC,S5,G1 vs Control,G1_vs_Control,up,3.353937256630079,TNC,True,2.64,0.0013707,True,up,True
