@@ -5,7 +5,12 @@
 ## The biomarker score
 
 How the paper computes the score, in your words, with the sentence you rely on: 
-What you could not apply as stated, and the substitute you chose: 
+
+I relied on 2 sentences from the paper methods: "Using DESeq2’s regularized log2 scaling on the biomarkers, the hierarchical clustering classified the RNA-seq samples into four categories, labeled group 1 to 4."; "The FSHD score is evaluated by taking the sum of the four biomarkers’ log2 difference from the control average."
+
+From this paragraph, I understood that they used regularized log transformation. First the logarithic transformation is applied then the average for the control group for each biomarker gene expression was computed, then the diffrence between each sample biomarker and the control average was computed for each biomarker, then the sum of the log difference of the 4 biomarkers = biomarker score for each FSHD sample. 
+
+What you could not apply as stated, and the substitute you chose: rlog, substitute variance-stabilizing transformation (VST) (ref: Love, M.I., Huber, W. & Anders, S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol 15, 550 (2014). https://doi.org/10.1186/s13059-014-0550-8)
 
 | Item | Paper or GEO | Me | Agree? |
 |------|--------------|-----|--------|
