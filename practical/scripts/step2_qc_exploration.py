@@ -34,11 +34,15 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     """Raw counts (genes x samples) and metadata aligned on the sample columns."""
     counts = pd.read_csv(config.RAW / config.COUNTS_FILE, index_col=0)
     samples = pd.read_csv(AUDIT / "sample_table.csv")
-    # TODO(student): read results/step1_audit/counts_header_check.txt first. This join keeps
-    # only the count columns whose name equals a GEO sample_id. If a column has no match,
-    # find out which biopsy it is and decide: rename it, or leave it out and say why.
-    key = "char:sample_id" if "char:sample_id" in samples.columns else "title"
+    # Decision (step 1, issue #22): join on the GEO `title`, not on `char:sample_id`.
+    # By title all 43 count columns match (counts_header_check.txt). By sample_id, column
+    # 01-0022-1 is lost: it is the GEO title of the record whose sample_id is 01-0022
+    # (GSM3186680), the second library of that participant, which the authors kept.
+    key = "title"
     meta = samples.set_index(key).reindex(counts.columns)
+    # Recruitment site, read from the id prefix (01- Rochester, 32- Seattle): not a GEO
+    # variable, but all controls come from one site, so I colour the PCA by it too.
+    meta["site"] = pd.Series(meta.index, index=meta.index).str[:2].map({"01": "Rochester", "32": "Seattle"})
     missing = meta["condition"].isna()
     if missing.any():
         print(f"[warn] {missing.sum()} count column(s) dropped, no GEO record under that name: "
@@ -91,20 +95,45 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(OUT / "library_sizes.png", dpi=150)
     plt.close(fig)
+    print(f"library size: min {lib.min() / 1e6:.1f} M ({lib.idxmin()}), "
+          f"median {lib.median() / 1e6:.1f} M, max {lib.max() / 1e6:.1f} M ({lib.idxmax()})")
 
     # Gene filtering.
-    # TODO(student): choose and justify the rule. The default keeps a gene when at least
-    # `min_samples` samples have `min_count` counts or more, with min_samples = smallest group.
-    # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
+    # Decision: keep a gene when at least `min_samples` samples have `min_count` counts or
+    # more, with min_samples = size of the smallest group (9 controls). The paper states no
+    # filter. A gene expressed only in a subset of FSHD biopsies (as DUX4 targets are) can
+    # still pass, because 9 of the 34 FSHD samples are enough.
     min_count = 10
     min_samples = int(meta["condition"].value_counts().min())
-    keep = (counts >= min_count).sum(axis=1) >= min_samples
+    n_expressing = (counts >= min_count).sum(axis=1)
+    keep = n_expressing >= min_samples
     filtered = counts.loc[keep]
+    # What the rule does to the four biomarker genes of the paper.
+    gene_tbl = pd.read_csv(config.GENE_NAMES)
+    id_to_symbol = dict(zip(gene_tbl["gene_id"], gene_tbl["gene_name"]))
+    id_to_symbol.update(zip(gene_tbl["gene_id_noversion"], gene_tbl["gene_name"]))
+    symbols = pd.Series([id_to_symbol.get(g, id_to_symbol.get(str(g).split(".")[0], "")) for g in counts.index],
+                        index=counts.index)
+    lines = []
+    for gene in config.BIOMARKERS:
+        ids = symbols.index[symbols == gene]
+        if len(ids) == 0:
+            lines.append(f"{gene}: not found in the counts")
+            continue
+        g = ids[0]
+        n_fshd = int((counts.loc[g, meta["condition"] == "FSHD"] >= min_count).sum())
+        n_ctrl = int((counts.loc[g, meta["condition"] == "Control"] >= min_count).sum())
+        lines.append(f"{gene} ({g}): >= {min_count} counts in {n_fshd} FSHD and {n_ctrl} control samples, "
+                     f"{'kept' if keep[g] else 'REMOVED'}")
     (OUT / "gene_filter.txt").write_text(
         f"rule: >= {min_count} counts in >= {min_samples} samples\n"
-        f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n",
+        f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n"
+        f"samples: {counts.shape[1]} ({(meta['condition'] == 'FSHD').sum()} FSHD, "
+        f"{(meta['condition'] == 'Control').sum()} control)\n"
+        "biomarkers:\n" + "\n".join(lines) + "\n",
         encoding="utf-8",
     )
+    print("\n".join(lines))
     print(f"genes kept: {len(filtered)} / {len(counts)}")
     filtered.to_csv(config.PROCESSED / "counts_filtered.csv")
     meta.to_csv(config.PROCESSED / "metadata.csv")
@@ -112,8 +141,24 @@ def main() -> None:
     # log2 CPM and PCA on the most variable genes.
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
-    n_top = 2000  # TODO(student): does the choice of n_top change the picture?
-    top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
+    # Decision: n_top = 2000 for the figures. To check that the choice does not change the
+    # picture, the same PCA is run with 500, 2000 and 5000 genes (pca_ntop_check.csv).
+    ranked = logcpm.var(axis=1).sort_values(ascending=False).index
+    rows = []
+    for n in (500, 2000, 5000):
+        xn = logcpm.loc[ranked[:n]].T
+        pn = PCA(n_components=2).fit(xn - xn.mean(axis=0))
+        sc = pd.DataFrame(pn.transform(xn - xn.mean(axis=0)), index=xn.index, columns=["PC1", "PC2"])
+        cond = (meta["condition"] == "FSHD").astype(float)
+        rows.append({"n_top": n, "PC1_variance": round(pn.explained_variance_ratio_[0], 3),
+                     "PC2_variance": round(pn.explained_variance_ratio_[1], 3),
+                     "abs_corr_PC1_condition": round(abs(np.corrcoef(sc["PC1"], cond)[0, 1]), 3),
+                     "abs_corr_PC2_condition": round(abs(np.corrcoef(sc["PC2"], cond)[0, 1]), 3)})
+    check = pd.DataFrame(rows)
+    check.to_csv(OUT / "pca_ntop_check.csv", index=False)
+    print(check.to_string(index=False))
+    n_top = 2000
+    top = ranked[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)
     pca = PCA(n_components=10)
@@ -124,7 +169,7 @@ def main() -> None:
         OUT / "pca_variance.csv", index=False)
     pcs.to_csv(OUT / "pca_scores.csv")
 
-    variables = ["condition"] + config.TECHNICAL_VARS + config.BIOLOGICAL_VARS + config.PATHOLOGY_VARS
+    variables = ["condition", "site"] + config.TECHNICAL_VARS + config.BIOLOGICAL_VARS + config.PATHOLOGY_VARS
     for var in variables:
         if var not in meta.columns:
             continue
@@ -132,6 +177,11 @@ def main() -> None:
         scatter_by(pcs, meta[var], var, ratio,
                    f"PCA of log2 CPM, top {n_top} variable genes, coloured by {var}",
                    OUT / f"pca_by_{safe}.png")
+    print(pd.DataFrame({"component": names[:3], "variance_explained": ratio[:3].round(3)}).to_string(index=False))
+    # Samples at the extremes of PC1 and PC2 (to compare with the two outliers of Figure 3).
+    for pc in ("PC1", "PC2"):
+        order = pcs[pc].sort_values()
+        print(f"{pc} lowest: {list(order.index[:3])}  highest: {list(order.index[-3:])}")
     print("figures written to", OUT)
     print("\nNext: fill worksheets/step2_qc.md")
 
