@@ -137,4 +137,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import sys, sklearn
+    print(sys.executable)
+    print(sklearn.__file__)
     main()
