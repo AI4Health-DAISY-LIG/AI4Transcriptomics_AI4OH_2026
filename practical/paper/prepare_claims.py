@@ -13,7 +13,7 @@ g1 = pd.read_excel("paper/Supplemental Table S5.xlsx",
                    index_col=0)
 
 
-genes = ["PRG4", "COMP", "MARCO", "TNMD", "TNC", "CCL18"]
+genes = ["PRG4", "COMP", "MARCO", "TNMD", "TNC"]
 
 g1 = g1[g1["gene_name"].isin(genes)]
 

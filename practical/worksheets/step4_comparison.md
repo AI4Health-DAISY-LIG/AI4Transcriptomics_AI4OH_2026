@@ -50,7 +50,7 @@ I used PyDESeq2 with an adjusted p-value threshold of 0.05. I performed the anal
 | Design and covariates | Covariates not specified in the Methods| With and without batch correction| |
 | DUX4 target genes that differ in group 3 |47/54 |34/54 |partial |
 | DUX4 target genes that differ in group 4 | 54/54| 34/54|partial |
-| Other genes the paper highlights, and their direction |PRG4, COMP, MARCO, TNMD, TNC and CCL18 upregulated in G1 | all six upregulated| yes |
+| Other genes the paper highlights, and their direction |PRG4, COMP, MARCO, TNMD, TNC upregulated in group 1 | all five upregulated| yes |
 
 Only 34 of the 54 DUX4 target genes were present in my filtered data and were significantly upregulated in groups 3 and 4. The other 20 genes were not tested.
 
@@ -106,4 +106,4 @@ I used the results with batch correction to compare my results with the paper.
 
 I kept the gene filtering from step 2.
 
-I selected six upregulated genes from supplementary table S5 to check if I could also reproduce some gene expression changes in group 1, beyond the DUX4 biomarkers.
+I selected the first five  upregulated genes from supplementary table S5 to check if I could also reproduce gene expression changes in group 1 beyond the DUX4 biomarkers.
