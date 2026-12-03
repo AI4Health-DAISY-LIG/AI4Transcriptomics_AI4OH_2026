@@ -1,4 +1,4 @@
-*# Step 2: quality control and exploration
+# Step 2: quality control and exploration
 
 *Worksheet. Fill it as you work and commit it with your code. Your report on UNESS cites it as evidence.*
 
@@ -11,8 +11,7 @@
 
 Does the paper state its thresholds? Quote them if it does, say so if it does not.
 
-No. The main text gives no rule for removing low-count genes and no minimum
-About the library size: I couldn't copy their filter, so I chose my own.
+No. The main text gives no rule for removing low-count genes and no minimum library size. I couldn't copy their filter, so I chose my own.
 
 Do the four biomarker genes of the paper pass your filter?
 
@@ -50,7 +49,7 @@ None. I keep all 43 samples. The paper calls 01-0037 and 32-0016 outliers but do
 
 ## Decisions I made
 
-**Filter**: ≥ 10 counts in ≥ 5 samples (20,455 genes), so that genes expressed in only one FSHD group are kept.
-**PCA**: 500 most variable genes, like DESeq2's plotPCA(). Other numbers give the same picture.
-**No sample removed**.
-**For step 3**: batch I is almost only group 4, so batch could bias that group.
+- **Filter**: ≥ 10 counts in ≥ 5 samples (20,455 genes), so that genes expressed in only one FSHD group are kept.
+- **PCA**: 500 most variable genes, like DESeq2's plotPCA(). Other numbers give the same picture.
+- **No sample removed**.
+- **For step 3**: batch I is almost only group 4, so batch could bias that group.
