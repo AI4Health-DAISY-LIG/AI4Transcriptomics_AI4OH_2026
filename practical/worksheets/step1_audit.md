@@ -90,17 +90,65 @@ Batch is a potential technical confounder because its distribution differs betwe
 An additional sensitivity analysis restricted to batches III and IV could help assess the robustness of the estimated disease-associated expression differences.
 
 Age and gender are potential biological confounders, but their missing values in the control group prevent direct adjustment using the available metadata for the full cohort. This limitation will be considered when interpreting the results.
+
 ## What the paper says about the samples and GEO does not
 
-Read the paper's description of the cohort and of the controls. List the
-variables the paper describes that you cannot find in the GEO record.
+Comparison of Wang et al. (2019), particularly the Study cohort section, with the GEO sample metadata identified the following missing or insufficiently documented variables:
+
+- Control age: the paper reports a mean age of 35 years (range 19–56 years), but individual ages are missing for all 9 controls in the GEO sample table.
+- Control sex: the paper reports 6 females and 3 males, but individual sex information is missing for all 9 controls.
+- Familial relationships: controls were unaffected spouses, parents or siblings of individuals with FSHD, but GEO does not provide identifiers linking related participants.
+- Recruitment site: the study involved the University of Washington and the University of Rochester, with controls recruited from Rochester. No explicit sample-level recruitment-site variable is available in the sample table.
+- Anatomical biopsy location: controls were sampled from the quadriceps, whereas FSHD biopsies were obtained from different muscles. GEO records the tissue generically as muscle biopsy without a dedicated anatomical muscle variable.
+- Genetic confirmation: the paper describes genetic confirmation of unaffected at-risk relatives, but this information is not explicitly recorded as a variable in the sample table.
+
+These limitations restrict adjustment for potential biological and sampling confounders and prevent modelling of familial dependence. Aggregate information reported in the paper cannot be used to assign individual metadata values reliably.
+
+Sources:
+
+- [Wang et al. (2019)](https://doi.org/10.1093/hmg/ddy364)
+- [GEO GSE115650](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115650)
+- [Sample table](../results/step1_audit/sample_table.csv)
+- [Missing values](../results/step1_audit/missing_values.csv)
 
 -
 
 ## FAIR score
 
-Total: /30 (see `fair_score.md`). The two weakest criteria and why:
+Total: 24/30 (80%). See [fair_score.md](fair_score.md) for the complete assessment and supporting evidence.
+
+Two particularly important weak criteria are:
+
+- F2 (1/2): Metadata richness. Individual age and sex information is missing for all nine controls, and family relationship identifiers are unavailable. This limits the assessment of biological confounding and possible dependence between samples.
+
+- R4 (1/2): Reconstruction of study groups. Although the main FSHD and control groups can be reconstructed, incomplete clinical information and detailed anatomical sampling metadata limit the reproduction of more specific comparisons described in the paper.
+
+Overall, the dataset is findable, accessible and provided in reusable computational formats. However, incomplete sample-level metadata limits the exact reproduction and interpretation of some published analyses.
 
 ## Decisions I made
 
--
+- Sample matching: I selected the GEO `title` field for matching the count matrix with the sample metadata because it matches all 43 samples, whereas `char:sample_id` matches only 42. Identifier uniqueness and sample ordering will be checked before downstream analysis.
+
+- Sample retention: I retained all 43 samples at the audit stage (34 FSHD and 9 controls). Any subsequent sample exclusion must be supported by quality control evidence and documented.
+
+- Batch adjustment: I identified sequencing batch as a potential technical confounder because batches I and II contain only FSHD samples. I will compare the condition-only model (`~ condition`) with the batch-adjusted model (`~ batch + condition`) during differential expression analysis.
+
+- Missing clinical metadata: I decided not to impute age or sex for controls because individual values are unavailable. These variables will not be included as covariates in the full-cohort comparison using the currently available metadata.
+
+- Familial dependence: I will acknowledge possible dependence between related participants as a study limitation because family identifiers are unavailable.
+
+- Sampling limitations: I will consider differences in recruitment sites and anatomical biopsy locations when interpreting the results because detailed sample-level information is unavailable.
+
+- Sensitivity analysis: I propose investigating the robustness of differential expression results by restricting an additional analysis to batches III and IV, containing 24 FSHD samples and 9 controls. This analysis has not yet been performed.
+
+- FAIR assessment: I assigned a provisional score of 24/30 using the supplied rubric. Incomplete sample metadata and limitations in reconstructing detailed study groups are particularly important weaknesses.
+
+
+Supporting evidence:
+
+- [Counts header check](../results/step1_audit/counts_header_check.txt)
+- [Sample table](../results/step1_audit/sample_table.csv)
+- [Missing values](../results/step1_audit/missing_values.csv)
+- [Batch cross-tabulation](../results/step1_audit/crosstab_batch.csv)
+- [FAIR assessment](fair_score.md)
+- [GitHub discussion on related controls and batch imbalance](https://github.com/AI4Health-DAISY-LIG/AI4Transcriptomics_AI4OH_2026/issues/4)
