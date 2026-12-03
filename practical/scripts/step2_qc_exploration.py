@@ -40,6 +40,7 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     # I join on the GEO title. It matches all 43 count columns, sample_id only 42:
     # GSM3186680 has title 01-0022-1 (its name in the counts) and sample_id 01-0022.
     # So I neither rename nor drop it: no data is changed, and the biopsy is kept.
+    
     key = "title"
     meta = samples.set_index(key).reindex(counts.columns)
     missing = meta["condition"].isna()
