@@ -1,0 +1,5 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C1,Fig 1; Results,Group 4 vs controls,G4_vs_Control,LEUTX,up,,,True,8.043,3.0157e-10,True,up,True
+C2,Fig 1; Results,Group 4 vs controls,G4_vs_Control,KHDC1L,up,,,True,8.486,4.9487e-16,True,up,True
+C3,Fig 1; Results,Group 4 vs controls,G4_vs_Control,PRAMEF2,up,,,True,9.517,9.7039e-09,True,up,True
+C4,Fig 1; Results,Group 4 vs controls,G4_vs_Control,TRIM43,up,,,True,8.757,1.2608e-08,True,up,True
