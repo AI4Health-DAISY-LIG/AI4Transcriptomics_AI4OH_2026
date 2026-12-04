@@ -113,7 +113,7 @@ Unmeasured anatomical and wet-lab differences between Control and FSHD biopsies 
 
 ## FAIR Score (`fair_score.md`)
 
-**Total Score:** 17 / 30
+**Total Score:** 18 / 30
 
 1. **F2 (Weakest):** Essential sample metadata (`sex`, `age`, `batch`) are incomplete across conditions, limiting covariate adjustment.
 2. **R4 (Second weakest):** Filtering rules and thresholds used to define the paper's four comparison groups are omitted, preventing exact group reconstruction.
@@ -123,3 +123,4 @@ Unmeasured anatomical and wet-lab differences between Control and FSHD biopsies 
 - **Sample ID alignment:** Renamed count matrix column `01-0022` to `01-0022-1` to match metadata.
 - **Sex covariate:** Included `char:infer_gender` as a model covariate to compensate for missing Control sex metadata.
 - **Batch handling:** Will evaluate `char:batch` impact cautiously, as the absence of Controls in Batches I and II limits reliable batch correction.
+  d for patient ID `01-0022
