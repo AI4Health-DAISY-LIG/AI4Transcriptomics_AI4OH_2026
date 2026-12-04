@@ -11,7 +11,7 @@
 Thershold: >= 12 counts in >= 9 samples.
 
 genes before: 27506
-genes after: 18726
+genes after: 19258
 
 sample (before and after): 43
 
@@ -36,21 +36,21 @@ Name the variable that separates the samples on PC1, then on PC2: the condition,
 a technical variable, the authors' group, or none you can name. Give the variance
 PC1 and PC2 explain.
 
-The condition variable separates the samples most in PC1 and PC2. Condition showed partial separation along PC1 (64% of the variance), with controls clustered at the lower end of PC1. There was no clear separation by condition along PC2 (11%).
+The condition variable separates the samples most in PC1 and PC2. Condition showed partial separation along PC1 (58% of the variance), with controls clustered at the lower end of PC1. There was no clear separation by condition along PC2 (16%).
 
 Compare your PCA with Figure 3 of the paper. The same or not, and why:
 
-They are not same. Their shape are different, my PC1 and PC2 explained 64% and 11% of the variance, compared with 38% and 14% in figure3.
+They are not same. Their shape are different, my PC1 and PC2 explained 58% and 16% of the variance, compared with 38% and 14% in figure3.
 The differences might caused by the different filtering parameters, different PC methods (author used DESeq2's rlog matrix, different with ours),
-different genes that used for PCA (Our script used the 2,000 genes with the largest variance)
+different genes that used for PCA (Our script used the 500 genes with the largest variance)
 
 ## Samples I excluded, and why
 
--?
+no samples are excluded.
 
 ## Decisions I made
 
 min counts: 12
-Regarding to the counts of 4 biomarkers, I found the number of samples with counts > 12 is larger than min_sample(9), thus 4 biomarkers could remain after gene filtering;
+Regarding to the counts of 4 biomarkers, if we keep min_counts = 10, the 4 biomarkers could remain after gene filtering;
 keep sample '01-0022-1' by identifying samples using 'title';
-The number of n_top was not changed.
+The number of n_top was changed to 500, aimed to make PCA results more similar to author's.

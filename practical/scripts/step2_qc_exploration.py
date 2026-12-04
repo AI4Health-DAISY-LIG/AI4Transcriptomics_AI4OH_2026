@@ -96,9 +96,23 @@ def main() -> None:
     # TODO(student): choose and justify the rule. The default keeps a gene when at least
     # `min_samples` samples have `min_count` counts or more, with min_samples = smallest group.
     # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
-    min_count = 12  # changed 10 to 12
+    min_count = 10  # changed 10 to 12
     min_samples = int(meta["condition"].value_counts().min())
     keep = (counts >= min_count).sum(axis=1) >= min_samples
+
+    # Identification of the IDs from the gene annotation file and how many samples have at least 10 counts for each biomarker:
+    annotation = pd.read_csv(config.GENE_NAMES).set_index("gene_id_noversion")
+    gene_ids = counts.index.str.split(".", n=1).str[0]
+    symbols = gene_ids.map(annotation["gene_name"].to_dict())
+    markers = symbols.isin(config.BIOMARKERS)
+
+    print(pd.DataFrame({
+    "gene": symbols[markers],
+    "samples_with_at_least_10_counts": (counts.loc[markers] >= 10).sum(axis=1),
+    "kept": keep.loc[markers],
+    }))
+
+
     filtered = counts.loc[keep]
     (OUT / "gene_filter.txt").write_text(
         f"rule: >= {min_count} counts in >= {min_samples} samples\n"
@@ -112,7 +126,7 @@ def main() -> None:
     # log2 CPM and PCA on the most variable genes.
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
-    n_top = 2000  # TODO(student): does the choice of n_top change the picture?
+    n_top = 500  # TODO(student): does the choice of n_top change the picture?
     top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)
