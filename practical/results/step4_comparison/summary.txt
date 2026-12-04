@@ -1,0 +1,58 @@
+[score] Spearman of my score with the deposited variables:
+    variable  n  spearman
+rnaseq.score 34     0.995
+        stir 34     0.573
+      active 32     0.692
+      inflam 32     0.665
+  path.score 32     0.574
+ rnaseq.rank 34     0.955
+fat.fraction 34     0.241
+          t1 34     0.398
+[score] my score by authors' group (0 = control): min, median, max
+                 count    min  median    max
+deposited_group                             
+0                    9  -0.51   -0.51   1.90
+1                   10  -0.51    0.56   1.67
+2                    5   2.58    4.68   5.23
+3                   13  10.00   15.83  21.43
+4                    6  24.63   27.96  32.28
+[mri] STIR+ biopsies: 23; of which expressing DUX4 targets (group 2 to 4): 20
+[mri] MRI-normal biopsies (STIR 0 and T1 0): 10
+[mri] deposited score: MRI-normal mean 1.38 (SD 2.58), STIR+ mean 7.67 (SD 5.85), Mann-Whitney p = 0.00123
+[mri] mine score: MRI-normal mean 2.86 (SD 5.75), STIR+ mean 15.41 (SD 9.81), Mann-Whitney p = 0.000747
+[dux4-54] no_batch G1: tested 34 of 54 (others removed by my filter); padj < 0.05: 1; padj < 0.05 and |log2FC| >= 2.0: 1
+[dux4-54] no_batch G2: tested 34 of 54 (others removed by my filter); padj < 0.05: 6; padj < 0.05 and |log2FC| >= 2.0: 6
+[dux4-54] no_batch G3: tested 34 of 54 (others removed by my filter); padj < 0.05: 34; padj < 0.05 and |log2FC| >= 2.0: 34
+[dux4-54] no_batch G4: tested 34 of 54 (others removed by my filter); padj < 0.05: 34; padj < 0.05 and |log2FC| >= 2.0: 34
+[dux4-54] with_batch G1: tested 34 of 54 (others removed by my filter); padj < 0.05: 0; padj < 0.05 and |log2FC| >= 2.0: 0
+[dux4-54] with_batch G2: tested 34 of 54 (others removed by my filter); padj < 0.05: 5; padj < 0.05 and |log2FC| >= 2.0: 5
+[dux4-54] with_batch G3: tested 34 of 54 (others removed by my filter); padj < 0.05: 34; padj < 0.05 and |log2FC| >= 2.0: 34
+[dux4-54] with_batch G4: tested 34 of 54 (others removed by my filter); padj < 0.05: 34; padj < 0.05 and |log2FC| >= 2.0: 34
+[paper tables] my genes with padj < 0.05 and |log2FC| >= 2 against the authors' tables:
+group     table     design  paper_genes  paper_genes_I_tested  my_genes_same_threshold  both  paper_only  mine_only  share_of_paper_found  share_of_tested_paper_found  same_direction
+   G1  Table S5   no_batch          393                   343                      567   334          59        233                  0.85                         0.97             1.0
+   G1  Table S5 with_batch          393                   343                      196   147         246         49                  0.37                         0.43             1.0
+   G2  Table S6   no_batch          303                   292                      214   164         139         50                  0.54                         0.56             1.0
+   G2  Table S6 with_batch          303                   292                      140   108         195         32                  0.36                         0.37             1.0
+   G3  Table S8   no_batch          816                   620                      655   601         215         54                  0.74                         0.97             1.0
+   G3  Table S8 with_batch          816                   620                      370   342         474         28                  0.42                         0.55             1.0
+   G4 Table S10   no_batch         2826                  1877                     1850  1829         997         21                  0.65                         0.97             1.0
+   G4 Table S10 with_batch         2826                  1877                     1719  1476        1350        243                  0.52                         0.79             1.0
+[no_batch FSHD_vs_Control] claimed genes: 4  found in my results: 4
+[no_batch FSHD_vs_Control] significant in my results (padj < 0.05): 4
+[no_batch FSHD_vs_Control] same direction as the paper: 4
+[no_batch G1_vs_Control] claimed genes: 2  found in my results: 2
+[no_batch G1_vs_Control] significant in my results (padj < 0.05): 0
+[no_batch G1_vs_Control] same direction as the paper: 2
+[no_batch G4_vs_Control] claimed genes: 22  found in my results: 22
+[no_batch G4_vs_Control] significant in my results (padj < 0.05): 22
+[no_batch G4_vs_Control] same direction as the paper: 22
+[with_batch FSHD_vs_Control] claimed genes: 4  found in my results: 4
+[with_batch FSHD_vs_Control] significant in my results (padj < 0.05): 4
+[with_batch FSHD_vs_Control] same direction as the paper: 4
+[with_batch G1_vs_Control] claimed genes: 2  found in my results: 2
+[with_batch G1_vs_Control] significant in my results (padj < 0.05): 0
+[with_batch G1_vs_Control] same direction as the paper: 1
+[with_batch G4_vs_Control] claimed genes: 22  found in my results: 22
+[with_batch G4_vs_Control] significant in my results (padj < 0.05): 22
+[with_batch G4_vs_Control] same direction as the paper: 22

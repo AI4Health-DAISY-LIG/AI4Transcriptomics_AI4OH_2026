@@ -1,0 +1,9 @@
+rule: >= 10 counts in >= 9 samples
+genes before: 27506
+genes after: 19258
+samples: 43 (34 FSHD, 9 control)
+biomarkers:
+LEUTX (ENSG00000213921.6): >= 10 counts in 10 FSHD and 0 control samples, kept
+KHDC1L (ENSG00000256980.4): >= 10 counts in 20 FSHD and 0 control samples, kept
+PRAMEF2 (ENSG00000120952.4): >= 10 counts in 17 FSHD and 0 control samples, kept
+TRIM43 (ENSG00000144015.4): >= 10 counts in 14 FSHD and 0 control samples, kept

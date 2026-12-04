@@ -1,0 +1,23 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C05,Fig. 1; Table S10,Group 4 vs Control,G4_vs_Control,LEUTX,up,high biomarker expression defines group 4,circular: groups built from these genes,True,8.043,3.0156e-10,True,up,True
+C06,Fig. 1; Table S10,Group 4 vs Control,G4_vs_Control,KHDC1L,up,high biomarker expression defines group 4,circular: groups built from these genes,True,8.486,4.9485e-16,True,up,True
+C07,Fig. 1; Table S10,Group 4 vs Control,G4_vs_Control,PRAMEF2,up,high biomarker expression defines group 4,circular: groups built from these genes,True,9.517,9.7036e-09,True,up,True
+C08,Fig. 1; Table S10,Group 4 vs Control,G4_vs_Control,TRIM43,up,high biomarker expression defines group 4,circular: groups built from these genes,True,8.757,1.2608e-08,True,up,True
+C09,Fig. 4,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,C1QA,up,"boxplot log10 RPKM, progressive elevation",immune and inflammation genes,True,3.733,6.2605e-06,True,up,True
+C10,Fig. 4,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,C1QB,up,"boxplot log10 RPKM, progressive elevation",immune and inflammation genes,True,4.104,1.543e-05,True,up,True
+C11,Fig. 4,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,C2,up,"boxplot log10 RPKM, progressive elevation",immune and inflammation genes,True,4.705,1.3563e-06,True,up,True
+C12,Fig. 4,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,C3,up,"boxplot log10 RPKM, progressive elevation",immune and inflammation genes,True,2.97,0.00023835,True,up,True
+C13,Fig. 4,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,C7,up,"boxplot log10 RPKM, progressive elevation",immune and inflammation genes,True,3.292,0.023791,True,up,True
+C14,Fig. 4,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,CCL18,up,"boxplot log10 RPKM, progressive elevation",immune and inflammation genes,True,7.03,9.4353e-07,True,up,True
+C15,Fig. 4,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,CD44,up,"boxplot log10 RPKM, progressive elevation",immune and inflammation genes,True,2.464,0.00062054,True,up,True
+C16,Fig. 4,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,CTLA4,up,"boxplot log10 RPKM, progressive elevation",immune and inflammation genes,True,5.288,1.7925e-06,True,up,True
+C17,Fig. 4,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,TIMP1,up,"boxplot log10 RPKM, progressive elevation",immune and inflammation genes,True,4.137,4.7843e-08,True,up,True
+C18,Fig. 5,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,CDKN1A,up,"boxplot log10 RPKM, progressive elevation",extracellular matrix and other genes,True,4.556,8.7513e-08,True,up,True
+C19,Fig. 5,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,CIDEC,up,"boxplot log10 RPKM, progressive elevation",extracellular matrix and other genes,True,4.415,0.019816,True,up,True
+C20,Fig. 5,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,COL1A1,up,"boxplot log10 RPKM, progressive elevation",extracellular matrix and other genes,True,5.181,8.9753e-07,True,up,True
+C21,Fig. 5,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,COL1A2,up,"boxplot log10 RPKM, progressive elevation",extracellular matrix and other genes,True,3.543,5.8355e-05,True,up,True
+C22,Fig. 5,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,COL3A1,up,"boxplot log10 RPKM, progressive elevation",extracellular matrix and other genes,True,3.945,8.8794e-06,True,up,True
+C23,Fig. 5,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,COMP,up,"boxplot log10 RPKM, progressive elevation",extracellular matrix and other genes,True,10.021,1.6517e-07,True,up,True
+C24,Fig. 5,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,PLA2G2A,up,"boxplot log10 RPKM, progressive elevation",extracellular matrix and other genes,True,8.742,2.5877e-07,True,up,True
+C25,Fig. 5,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,SAA1,up,"boxplot log10 RPKM, progressive elevation",extracellular matrix and other genes,True,5.449,0.0048673,True,up,True
+C26,Fig. 5,"Groups 2-4 vs Control (progressive), highest in group 4",G4_vs_Control,SFRP2,up,"boxplot log10 RPKM, progressive elevation",extracellular matrix and other genes,True,6.657,3.7537e-06,True,up,True

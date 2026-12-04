@@ -25,13 +25,17 @@ from pydeseq2.ds import DeseqStats  # noqa: E402
 
 import config  # noqa: E402
 
-OUT = config.RESULTS / "step3_de"
+BASE = config.RESULTS / "step3_de"
+OUT = BASE
 ALPHA = 0.05
 
-# TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
-# "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
-# before you decide, run both, and report what changes.
+# Decision: run BOTH designs and compare them. False fits "~ <factor>"; True fits
+# "~ batch + <factor>". Batch is partly confounded with the condition (batches I and II
+# hold no control, crosstab_batch.csv) and with the groups (batch I is mostly group 4),
+# and PC1 differs by batch (step 2). Results go to results/step3_de/no_batch/ and
+# results/step3_de/with_batch/, and overlap.csv counts the genes found by one or both.
 ADJUST_FOR_BATCH = False
+DESIGNS = {"no_batch": False, "with_batch": True}
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
@@ -96,6 +100,7 @@ def run(x: pd.DataFrame, meta: pd.DataFrame, factor: str, names: pd.Series | Non
 
 
 def main() -> None:
+    global OUT, ADJUST_FOR_BATCH
     OUT.mkdir(parents=True, exist_ok=True)
     counts = pd.read_csv(config.PROCESSED / "counts_filtered.csv", index_col=0)
     meta = pd.read_csv(config.PROCESSED / "metadata.csv", index_col=0).loc[counts.columns]
@@ -118,12 +123,45 @@ def main() -> None:
     meta["group"] = ("G" + rank.astype("Int64").astype(str)).where(rank.notna())
     meta.loc[meta["condition"] == config.REFERENCE_LEVEL, "group"] = config.REFERENCE_LEVEL
 
-    summary = [f"samples: {x.shape[0]}  genes: {x.shape[1]}", ""]
-    summary += run(x, meta, "condition", names) + [""]
-    summary += run(x, meta, "group", names)
-    (OUT / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
-    print("\n".join(summary))
-    print("\nNext: fill worksheets/step3_de.md. Run a second design before you conclude")
+    all_summary = []
+    for label, adjust in DESIGNS.items():
+        OUT = BASE / label
+        OUT.mkdir(parents=True, exist_ok=True)
+        ADJUST_FOR_BATCH = adjust
+        summary = [f"samples: {x.shape[0]}  genes: {x.shape[1]}", ""]
+        summary += run(x, meta, "condition", names) + [""]
+        summary += run(x, meta, "group", names)
+        (OUT / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
+        all_summary += [f"===== {label} =====", *summary, ""]
+        print(f"===== {label} =====")
+        print("\n".join(summary))
+
+    # Overlap of significant genes between the two designs, per comparison.
+    rows = []
+    for f in sorted((BASE / "no_batch").glob("de_*.csv")):
+        a = pd.read_csv(f, index_col=0)
+        b = pd.read_csv(BASE / "with_batch" / f.name, index_col=0)
+        sa = set(a.index[a["padj"] < ALPHA])
+        sb = set(b.index[b["padj"] < ALPHA])
+        rows.append({"comparison": f.stem.replace("de_", ""), "no_batch": len(sa), "with_batch": len(sb),
+                     "both": len(sa & sb), "no_batch_only": len(sa - sb), "with_batch_only": len(sb - sa)})
+    overlap = pd.DataFrame(rows)
+    overlap.to_csv(BASE / "overlap.csv", index=False)
+    print("\n" + overlap.to_string(index=False))
+
+    # Top 10 genes of the FSHD vs Control comparison (no batch), and the four biomarkers.
+    top = pd.read_csv(BASE / "no_batch" / "de_FSHD_vs_Control.csv", index_col=0)
+    cols = [c for c in ["gene_name", "baseMean", "log2FoldChange", "padj"] if c in top.columns]
+    lines = ["Top 10 genes, FSHD vs Control, design ~ condition:", top[cols].head(10).round(4).to_string(), ""]
+    if "gene_name" in top.columns:
+        for f in sorted((BASE / "no_batch").glob("de_*.csv")):
+            t = pd.read_csv(f, index_col=0)
+            bm = t[t["gene_name"].isin(config.BIOMARKERS)][cols]
+            lines += [f"Biomarkers in {f.stem}:", bm.round(4).to_string(), ""]
+    (BASE / "top_genes.txt").write_text("\n".join(lines), encoding="utf-8")
+    (BASE / "summary.txt").write_text("\n".join(all_summary) + "\n" + overlap.to_string(index=False), encoding="utf-8")
+    print("\n".join(lines))
+    print("\nNext: fill worksheets/step3_de.md")
 
 
 if __name__ == "__main__":

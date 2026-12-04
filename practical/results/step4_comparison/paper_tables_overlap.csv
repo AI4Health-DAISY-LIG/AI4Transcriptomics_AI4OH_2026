@@ -1,0 +1,9 @@
+group,table,design,paper_genes,paper_genes_I_tested,my_genes_same_threshold,both,paper_only,mine_only,share_of_paper_found,share_of_tested_paper_found,same_direction
+G1,Table S5,no_batch,393,343,567,334,59,233,0.85,0.97,1.0
+G1,Table S5,with_batch,393,343,196,147,246,49,0.37,0.43,1.0
+G2,Table S6,no_batch,303,292,214,164,139,50,0.54,0.56,1.0
+G2,Table S6,with_batch,303,292,140,108,195,32,0.36,0.37,1.0
+G3,Table S8,no_batch,816,620,655,601,215,54,0.74,0.97,1.0
+G3,Table S8,with_batch,816,620,370,342,474,28,0.42,0.55,1.0
+G4,Table S10,no_batch,2826,1877,1850,1829,997,21,0.65,0.97,1.0
+G4,Table S10,with_batch,2826,1877,1719,1476,1350,243,0.52,0.79,1.0

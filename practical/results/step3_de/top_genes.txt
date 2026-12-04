@@ -1,0 +1,47 @@
+Top 10 genes, FSHD vs Control, design ~ condition:
+                   gene_name  baseMean  log2FoldChange  padj
+ENSG00000105664.10      COMP    473.28          7.0384   0.0
+ENSG00000188257.10   PLA2G2A   1359.00          7.0418   0.0
+ENSG00000124762.13    CDKN1A   1188.00          3.6508   0.0
+ENSG00000116690.12      PRG4   1298.80          5.2679   0.0
+ENSG00000082397.16   EPB41L3    770.30          1.8984   0.0
+ENSG00000198336.9       MYL4    342.50          5.0487   0.0
+ENSG00000000005.5       TNMD    195.91          5.2833   0.0
+ENSG00000041982.15       TNC   1829.70          3.7765   0.0
+ENSG00000118785.13      SPP1    202.26          6.3221   0.0
+ENSG00000181374.7      CCL13    109.96          4.8504   0.0
+
+Biomarkers in de_FSHD_vs_Control:
+                  gene_name  baseMean  log2FoldChange    padj
+ENSG00000256980.4    KHDC1L    39.117          6.9908  0.0000
+ENSG00000120952.4   PRAMEF2    29.386          7.5603  0.0001
+ENSG00000144015.4    TRIM43    43.131          7.1816  0.0001
+ENSG00000213921.6     LEUTX    15.540          6.3193  0.0011
+
+Biomarkers in de_G1_vs_Control:
+                  gene_name  baseMean  log2FoldChange    padj
+ENSG00000144015.4    TRIM43    43.131          0.7828  0.6755
+ENSG00000120952.4   PRAMEF2    29.386          0.6315  0.7962
+ENSG00000213921.6     LEUTX    15.540         -0.2661  0.9189
+ENSG00000256980.4    KHDC1L    39.117         -0.0530  0.9811
+
+Biomarkers in de_G2_vs_Control:
+                  gene_name  baseMean  log2FoldChange    padj
+ENSG00000256980.4    KHDC1L    39.117          4.3783  0.0012
+ENSG00000120952.4   PRAMEF2    29.386          3.3302  0.2162
+ENSG00000144015.4    TRIM43    43.131          2.3252  0.3902
+ENSG00000213921.6     LEUTX    15.540         -0.1142  0.9841
+
+Biomarkers in de_G3_vs_Control:
+                  gene_name  baseMean  log2FoldChange    padj
+ENSG00000256980.4    KHDC1L    39.117          6.6232  0.0000
+ENSG00000120952.4   PRAMEF2    29.386          7.2335  0.0000
+ENSG00000144015.4    TRIM43    43.131          6.0006  0.0000
+ENSG00000213921.6     LEUTX    15.540          5.2337  0.0001
+
+Biomarkers in de_G4_vs_Control:
+                  gene_name  baseMean  log2FoldChange  padj
+ENSG00000256980.4    KHDC1L    39.117          8.9402   0.0
+ENSG00000144015.4    TRIM43    43.131          9.3856   0.0
+ENSG00000213921.6     LEUTX    15.540          8.5096   0.0
+ENSG00000120952.4   PRAMEF2    29.386          9.5191   0.0
