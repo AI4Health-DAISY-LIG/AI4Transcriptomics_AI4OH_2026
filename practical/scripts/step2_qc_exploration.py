@@ -113,18 +113,32 @@ def main() -> None:
     # log2 CPM and PCA on the most variable genes.
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
-    n_top = 2000  # TODO(student): does the choice of n_top change the picture?
-    top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
-    x = logcpm.loc[top].T
-    x = x - x.mean(axis=0)
-    pca = PCA(n_components=10)
-    names = [f"PC{i + 1}" for i in range(10)]
-    pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
-    ratio = pca.explained_variance_ratio_
-    pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
-        OUT / "pca_variance.csv", index=False)
-    pcs.to_csv(OUT / "pca_scores.csv")
+    #n_top = 2000  # TODO(student): does the choice of n_top change the picture?
 
+    # top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
+    # x = logcpm.loc[top].T
+    # x = x - x.mean(axis=0)
+    # pca = PCA(n_components=10)
+    # names = [f"PC{i + 1}" for i in range(10)]
+    # pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
+    # ratio = pca.explained_variance_ratio_
+    # pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
+    #     OUT / "pca_variance.csv", index=False)
+    # pcs.to_csv(OUT / "pca_scores.csv")
+    n_top_values = [500, 1000, 2000, 5000]
+
+    for n_top in n_top_values:
+        top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
+        x = logcpm.loc[top].T
+        x = x - x.mean(axis=0)
+        pca = PCA(n_components=10)
+        names = [f"PC{i + 1}" for i in range(10)]
+        pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
+        ratio = pca.explained_variance_ratio_
+        pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
+            OUT / f"pca_variance_{n_top}.csv", index=False)
+        pcs.to_csv(OUT / f"pca_scores_{n_top}.csv")
+        
     variables = ["condition"] + config.TECHNICAL_VARS + config.BIOLOGICAL_VARS + config.PATHOLOGY_VARS
     for var in variables:
         if var not in meta.columns:
