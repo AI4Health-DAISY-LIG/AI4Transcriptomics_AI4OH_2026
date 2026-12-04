@@ -97,7 +97,7 @@ def main() -> None:
     # `min_samples` samples have `min_count` counts or more, with min_samples = smallest group.
     # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
     min_count = 10
-    min_samples = 5
+    min_samples = 9
     keep = (counts >= min_count).sum(axis=1) >= min_samples
     filtered = counts.loc[keep]
     # Check the four biomarker genes.
