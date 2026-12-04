@@ -1,1 +1,19 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+C1,Abstract,FSHD vs controls,FSHD_vs_Control,LEUTX,up,,DUX4 targets detected only in FSHD muscles; no threshold given
+C1,Abstract,FSHD vs controls,FSHD_vs_Control,KHDC1L,up,,DUX4 targets detected only in FSHD muscles; no threshold given
+C1,Abstract,FSHD vs controls,FSHD_vs_Control,PRAMEF2,up,,DUX4 targets detected only in FSHD muscles; no threshold given
+C1,Abstract,FSHD vs controls,FSHD_vs_Control,TRIM43,up,,DUX4 targets detected only in FSHD muscles; no threshold given
+C2,"Fig 1, Results",group 2 vs controls,G2_vs_Control,LEUTX,up,,"minor but significantly increased biomarker read number"
+C2,"Fig 1, Results",group 2 vs controls,G2_vs_Control,KHDC1L,up,,"minor but significantly increased biomarker read number"
+C2,"Fig 1, Results",group 2 vs controls,G2_vs_Control,PRAMEF2,up,,"minor but significantly increased biomarker read number"
+C2,"Fig 1, Results",group 2 vs controls,G2_vs_Control,TRIM43,up,,"minor but significantly increased biomarker read number"
+C3,"Results, Table S7",group 3 vs controls,G3_vs_Control,LEUTX,up,47 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read)
+C3,"Results, Table S7",group 3 vs controls,G3_vs_Control,KHDC1L,up,47 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read)
+C3,"Results, Table S7",group 3 vs controls,G3_vs_Control,PRAMEF2,up,47 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read)
+C3,"Results, Table S7",group 3 vs controls,G3_vs_Control,TRIM43,up,47 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read)
+C4,"Results, Table S9",group 4 vs controls,G4_vs_Control,LEUTX,up,54 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read)
+C4,"Results, Table S9",group 4 vs controls,G4_vs_Control,KHDC1L,up,54 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read)
+C4,"Results, Table S9",group 4 vs controls,G4_vs_Control,PRAMEF2,up,54 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read)
+C4,"Results, Table S9",group 4 vs controls,G4_vs_Control,TRIM43,up,54 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read)
+C5,"Results, GSEA",group 1 outliers (01-0037 and 32-0016) vs controls,G1_vs_Control,MYF5,down,,paper tests the 2 outliers only; my contrast uses all 10 group 1 biopsies
+C5,"Results, GSEA",group 1 outliers (01-0037 and 32-0016) vs controls,G1_vs_Control,MYOD1,down,,paper tests the 2 outliers only; my contrast uses all 10 group 1 biopsies

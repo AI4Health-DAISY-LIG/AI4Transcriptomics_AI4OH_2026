@@ -1,0 +1,5 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C4,"Results, Table S9",group 4 vs controls,G4_vs_Control,LEUTX,up,54 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read),True,8.043,3.0554e-10,True,up,True
+C4,"Results, Table S9",group 4 vs controls,G4_vs_Control,KHDC1L,up,54 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read),True,8.486,4.8942e-16,True,up,True
+C4,"Results, Table S9",group 4 vs controls,G4_vs_Control,PRAMEF2,up,54 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read),True,9.517,9.5673e-09,True,up,True
+C4,"Results, Table S9",group 4 vs controls,G4_vs_Control,TRIM43,up,54 of 54 DUX4 targets DE,list of the 54 targets in the supplement (not read),True,8.756,1.1541e-08,True,up,True

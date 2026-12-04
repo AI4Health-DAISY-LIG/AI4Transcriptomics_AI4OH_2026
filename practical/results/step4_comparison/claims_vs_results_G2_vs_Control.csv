@@ -1,0 +1,5 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C2,"Fig 1, Results",group 2 vs controls,G2_vs_Control,LEUTX,up,,minor but significantly increased biomarker read number,True,-0.495,0.94999,False,down,False
+C2,"Fig 1, Results",group 2 vs controls,G2_vs_Control,KHDC1L,up,,minor but significantly increased biomarker read number,True,4.06,0.0025899,True,up,True
+C2,"Fig 1, Results",group 2 vs controls,G2_vs_Control,PRAMEF2,up,,minor but significantly increased biomarker read number,True,3.364,0.27443,False,up,True
+C2,"Fig 1, Results",group 2 vs controls,G2_vs_Control,TRIM43,up,,minor but significantly increased biomarker read number,True,2.325,0.45185,False,up,True

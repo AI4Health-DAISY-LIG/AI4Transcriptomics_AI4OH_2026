@@ -37,7 +37,11 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     # TODO(student): read results/step1_audit/counts_header_check.txt first. This join keeps
     # only the count columns whose name equals a GEO sample_id. If a column has no match,
     # find out which biopsy it is and decide: rename it, or leave it out and say why.
-    key = "char:sample_id" if "char:sample_id" in samples.columns else "title"
+    # I join on the GEO title. It matches all 43 count columns, sample_id only 42:
+    # GSM3186680 has title 01-0022-1 (its name in the counts) and sample_id 01-0022.
+    # So I neither rename nor drop it: no data is changed, and the biopsy is kept.
+    
+    key = "title"
     meta = samples.set_index(key).reindex(counts.columns)
     missing = meta["condition"].isna()
     if missing.any():
@@ -96,8 +100,11 @@ def main() -> None:
     # TODO(student): choose and justify the rule. The default keeps a gene when at least
     # `min_samples` samples have `min_count` counts or more, with min_samples = smallest group.
     # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
+    # I keep the 10 counts, but min_samples is the smallest group compared in step 3
+    # (group 2, 5 biopsies), not the 9 controls: the DUX4 targets are expressed only in
+    # some FSHD biopsies, and LEUTX reaches 10 counts in just 10 samples.
     min_count = 10
-    min_samples = int(meta["condition"].value_counts().min())
+    min_samples = int(meta[config.GROUP_COL].value_counts().min())
     keep = (counts >= min_count).sum(axis=1) >= min_samples
     filtered = counts.loc[keep]
     (OUT / "gene_filter.txt").write_text(
@@ -112,7 +119,10 @@ def main() -> None:
     # log2 CPM and PCA on the most variable genes.
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
-    n_top = 2000  # TODO(student): does the choice of n_top change the picture?
+    # TODO(student): does the choice of n_top change the picture?
+    # 500 is the default of DESeq2's plotPCA, which Figure 3 seems to come from. With 500 to
+    # 5000 genes PC1 moves between 58% and 65%, but the layout stays the same.
+    n_top = 500
     top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)

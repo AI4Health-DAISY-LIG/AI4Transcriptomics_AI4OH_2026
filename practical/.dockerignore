@@ -1,0 +1,5 @@
+# Send only what the Dockerfile needs to build the environment.
+*
+!pyproject.toml
+!uv.lock
+!.python-version
