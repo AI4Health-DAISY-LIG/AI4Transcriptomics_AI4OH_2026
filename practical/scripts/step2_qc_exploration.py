@@ -22,6 +22,7 @@ import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+#import sklearn
 from sklearn.decomposition import PCA  # noqa: E402
 
 import config  # noqa: E402
