@@ -22,6 +22,7 @@ Run:  uv run python scripts/step4_compare_with_paper.py
 """
 
 from __future__ import annotations
+import numpy as np
 
 import matplotlib
 import pandas as pd
@@ -47,7 +48,31 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+    
+    biomarkers = gene_names[
+        gene_names["gene_name"].isin(config.BIOMARKERS)
+    ]
+
+    gene_ids = counts.index.astype(str).str.split(".").str[0]
+
+    # Normalize 
+    cpm = counts.div(counts.sum(axis=0), axis=1) * 1e6
+
+    # Select  biomarkers.
+    selected = cpm.loc[
+        gene_ids.isin(biomarkers["gene_id_noversion"])
+    ].copy()
+
+    if len(selected) != len(config.BIOMARKERS):
+        raise ValueError("Check biomarker gene matching")
+
+    # Use log2 CPM as a provisional alternative to rlog.
+    expression = np.log2(selected + 1)
+    controls = meta.index[meta["condition"] == "Control"]
+    control_mean = expression[controls].mean(axis=1)
+    score = expression.sub(control_mean, axis=0).sum(axis=0)
+
+    return score
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
