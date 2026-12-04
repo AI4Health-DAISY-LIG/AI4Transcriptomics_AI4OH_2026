@@ -28,6 +28,7 @@ import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pydeseq2.dds import DeseqDataSet  # noqa: E402
 
 import config  # noqa: E402
 
@@ -47,7 +48,43 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+    # The paper sums, over the 4 biomarkers, the log2 value minus the control mean (on rlog).
+    # PyDESeq2 has no rlog, so I use VST instead.
+
+    # 1. VST on all genes that have at least one read
+    expressed = counts[counts.sum(axis=1) > 0]
+    dds = DeseqDataSet(counts=expressed.T, metadata=meta[["condition"]], design="~ condition", quiet=True)
+    dds.vst(use_design=False)
+    vst = pd.DataFrame(dds.layers["vst_counts"].T, index=expressed.index, columns=expressed.columns)
+
+    # 2. Keep the 4 biomarkers
+    table = gene_names.set_index("gene_name")
+    biomarker_ids = table.loc[config.BIOMARKERS, "gene_id"]
+    biomarkers = vst.loc[biomarker_ids]
+
+    # 3. For each sample, add up (value - control mean) over the 4 genes
+    controls = meta["condition"] == "Control"
+    score = 0
+    for gene in biomarkers.index:
+        control_mean = biomarkers.loc[gene, controls].mean()
+        score = score + (biomarkers.loc[gene] - control_mean)
+    return score
+
+
+def mri_checks(score: pd.Series, meta: pd.DataFrame) -> list[str]:
+    """The MRI numbers of the paper: STIR+ biopsies with DUX4 targets, and the mean score
+    in MRI-normal (STIR 0 and T1 0) and STIR-positive FSHD muscles."""
+    fshd = meta["condition"] == "FSHD"
+    stir = pd.to_numeric(meta["char:stir"], errors="coerce")
+    t1 = pd.to_numeric(meta["char:t1"], errors="coerce")
+    group = pd.to_numeric(meta[config.GROUP_COL], errors="coerce")
+    stir_pos = fshd & (stir > 0)
+    normal = fshd & (stir == 0) & (t1 == 0)
+    return [
+        f"[mri] STIR+ biopsies: {int(stir_pos.sum())}, of which in groups 2 to 4: {int((stir_pos & (group >= 2)).sum())}",
+        f"[mri] my score, mean (SD): MRI normal (n={int(normal.sum())}) {score[normal].mean():.1f} ({score[normal].std():.1f}), "
+        f"STIR+ (n={int(stir_pos.sum())}) {score[stir_pos].mean():.1f} ({score[stir_pos].std():.1f})",
+    ]
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
@@ -70,8 +107,10 @@ def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
     fig, ax = plt.subplots(figsize=(5, 5))
     for group, part in table.dropna(subset=["deposited_score"]).groupby("deposited_group"):
         ax.scatter(part["deposited_score"], part["my_score"], s=30, label=f"group {int(group)}")
-    ax.set_xlabel("score deposited on GEO (rnaseq.score)")
-    ax.set_ylabel("my score")
+    rho = corr.loc[corr["variable"] == config.SCORE_COL.replace("char:", ""), "spearman"].iloc[0]
+    ax.set_title(f"Biomarker score: VST reproduction against GEO (rho = {rho})", fontsize=9)
+    ax.set_xlabel("authors' score from GEO (computed on rlog)")
+    ax.set_ylabel("reproduced score (computed on VST)")
     ax.legend(fontsize=7, title="authors' group")
     fig.tight_layout()
     fig.savefig(OUT / "score_mine_vs_deposited.png", dpi=150)
@@ -120,6 +159,7 @@ def main() -> None:
         summary.append("[score] biomarker_score() is not written yet: part A skipped")
     else:
         summary += compare_score(score.reindex(meta.index), meta)
+        summary += mri_checks(score.reindex(meta.index), meta)
 
     # Part B
     claims = pd.read_csv(config.ROOT / "paper" / "paper_claims.csv", dtype=str)
