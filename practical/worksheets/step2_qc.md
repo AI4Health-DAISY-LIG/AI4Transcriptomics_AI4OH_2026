@@ -38,6 +38,9 @@ PC2 explains approximately 11% of the variance. Group 4 has higher values, while
 
 
 Compare your PCA with Figure 3 of the paper. The same or not, and why:
+Our PCA shows a similar overall pattern to Figure 3, although PC1 and PC2 explain approximately 64% and 11% of the variance, compared with 38% and 14% in the paper
+
+This may reflect difference in preprocessing. 
 
 ## Samples I excluded, and why
 
