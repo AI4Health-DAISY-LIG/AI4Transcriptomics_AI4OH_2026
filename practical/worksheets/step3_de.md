@@ -19,7 +19,10 @@ Number of samples per group:
 | Group 2 vs Control | | | | |
 | Group 3 vs Control | | | | |
 | Group 4 vs Control | | | | |
-
+[G1_vs_Control] genes tested: 19198  padj < 0.05: 705  up: 658  down: 47
+[G2_vs_Control] genes tested: 19198  padj < 0.05: 221  up: 201  down: 20
+[G3_vs_Control] genes tested: 19198  padj < 0.05: 1536  up: 1251  down: 285
+[G4_vs_Control] genes tested: 19198  padj < 0.05: 6013  up: 3599  down: 2414
 Figures: MA plot, volcano plot, p-value histogram (in `results/step3_de/`).
 
 Top 10 genes by adjusted p-value for one comparison of your choice, with log2

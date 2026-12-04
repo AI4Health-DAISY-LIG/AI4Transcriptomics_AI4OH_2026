@@ -114,7 +114,7 @@ def main() -> None:
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
     #n_top = 2000  # TODO(student): does the choice of n_top change the picture?
-
+    n_top_values = [500, 1000, 2000, 5000]
     # top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
     # x = logcpm.loc[top].T
     # x = x - x.mean(axis=0)
