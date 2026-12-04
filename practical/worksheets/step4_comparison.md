@@ -303,6 +303,11 @@ whether you could adjust for it with the deposited data.
 -
 
 Then take one conclusion of the paper and say how far your analysis supports it.
+"STIR+ MRI measures might have substantial predictive value for identifying muscles with DUX4 expression and active disease." 
+From [my score correlations](../results/step4_comparison/score_correlations.csv)
+with stir (r= 0.606)
+with active (r=0.686)
+Spearman correlations support the finding but limited by the selection bias discussed below.
 
 
 ## What I would ask the authors
@@ -321,7 +326,9 @@ Three questions at most.
 
 ## Choices I made and would defend
 
-- Correct for batch effect
-- Remove 32-0016
-- 
+- Include batch in the design particularly that differences exist between cases and controls.
+- Remove 32-0016 from DE. I was hesitant which outlier to keep or remove because I didn't have access to many confounding variables. I am also unable to perform on Python specific sensitivity analyses to decide objectively. I finally decided to remove 32-0016 because it has some particular aspects that are totally opposite to other G1 samples (but here again I wouldn't rely on the hierarchical groups). Most probably that some hidden technical variables make of 32-0016 an outlier.
+- Default filter and top 2000 feature selection for PCA and not for DE. In the paper, the authors didn't mention how PCA was performed on data. They probably used a different strategy than mine but at the end the overall result was basically very similar. The percentage of variance explained was higher in my results and I made sure that the filter I used kept the 4 important genes. It did remove some of the 54 DUX4 genes and that is why I didn't keep the filter for the DE. My choice was really based on the purpose of each analysis (PCA vizualize data and try to detect some patterns whereas DE is to have a more comprehensive view of the differences between samples)
+- My biggest limitation in this exercise would definitely be my inability to perform advanced analyses or explorations on the data in Python code in the deadlines that we had... although I really tried to.
+
 
