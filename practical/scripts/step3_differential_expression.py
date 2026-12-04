@@ -31,8 +31,11 @@ ALPHA = 0.05
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
 
+ADJUST_FOR_BATCH = True
+
+#Answer: I compared both designs and retained batch adjustment because batch is unbalanced between FSHD and controls
+#For FSHD vs Control: significant genes decreased 6558 to 3544
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
     label = res["gene_name"] if "gene_name" in res.columns else res.index.to_series()
@@ -114,6 +117,10 @@ def main() -> None:
     # TODO(student): the groups below are the authors' own (rnaseq.rank on GEO). They were
     # built from DUX4 target genes. Say in your report what that does to a test of DUX4
     # target genes between a group and the controls.
+
+    #Answer: Testing the same genes against controls is not an independent validation because their expression was used to define groups 
+
+
     rank = pd.to_numeric(meta[config.GROUP_COL], errors="coerce")
     meta["group"] = ("G" + rank.astype("Int64").astype(str)).where(rank.notna())
     meta.loc[meta["condition"] == config.REFERENCE_LEVEL, "group"] = config.REFERENCE_LEVEL
