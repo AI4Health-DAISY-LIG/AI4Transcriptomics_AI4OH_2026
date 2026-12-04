@@ -34,6 +34,7 @@ import config  # noqa: E402
 OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
 
+import numpy as np
 
 def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
     """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
@@ -47,7 +48,51 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+
+    # step 1: normalization
+    no_zero = (counts > 0).all(axis=1)
+    expressed = counts[no_zero]
+
+    log_counts = np.log(expressed)
+    reference = log_counts.mean(axis=1)
+
+    size_factors = {}
+    for sample in counts.columns:
+        differences = log_counts[sample] - reference
+        size_factors[sample] = np.exp(differences.median())
+
+    normalised = counts.copy()
+    for sample in counts.columns:
+        normalised[sample] = counts[sample] / size_factors[sample]
+
+    # step 2 : find the genes, remove the version after the dot
+    ids_without_version = []
+    for row_id in normalised.index:
+        ids_without_version.append(row_id.split(".")[0])
+    normalised.index = ids_without_version
+
+    biomarker_ids = []
+    for gene in config.BIOMARKERS:
+        row = gene_names[gene_names["gene_name"] == gene]
+        biomarker_ids.append(row["gene_id_noversion"].iloc[0])
+
+    # step 3 : log2
+    biomarkers = normalised.loc[biomarker_ids]
+    log2_expression = np.log2(biomarkers + 0.5)
+
+    # step 4 : compute score
+    control_samples = []
+    for sample in counts.columns:
+        if meta.loc[sample, "condition"] == config.REFERENCE_LEVEL:
+            control_samples.append(sample)
+
+    # score is a Series
+    score = pd.Series(0.0, index=counts.columns)
+    for gene_id in biomarker_ids:
+        values = log2_expression.loc[gene_id]
+        control_average = values[control_samples].mean()
+        score = score + (values - control_average)
+    return score
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
