@@ -37,7 +37,12 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     # TODO(student): read results/step1_audit/counts_header_check.txt first. This join keeps
     # only the count columns whose name equals a GEO sample_id. If a column has no match,
     # find out which biopsy it is and decide: rename it, or leave it out and say why.
-    key = "char:sample_id" if "char:sample_id" in samples.columns else "title"
+
+    #Answer: The unmatched column 01-0022-1 corresponds to GEO sample GSM3186680.
+    #Its title is 01-0022-1, but its sample_id is 01-0022.
+    #I retain this biopsy and use title to match all 43 samples.
+
+    key = "title"
     meta = samples.set_index(key).reindex(counts.columns)
     missing = meta["condition"].isna()
     if missing.any():
@@ -96,6 +101,11 @@ def main() -> None:
     # TODO(student): choose and justify the rule. The default keeps a gene when at least
     # `min_samples` samples have `min_count` counts or more, with min_samples = smallest group.
     # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
+
+    #Answer: I retain the default filter: >=10 counts in at least 9 samples.
+    #This removes genes with low or infrequent counts.
+    #LEUTX, KHDC1L, PRAMEF2 and TRIM43 all pass this filter.
+
     min_count = 10
     min_samples = int(meta["condition"].value_counts().min())
     keep = (counts >= min_count).sum(axis=1) >= min_samples
@@ -113,6 +123,10 @@ def main() -> None:
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
     n_top = 2000  # TODO(student): does the choice of n_top change the picture?
+
+    #Answer: I tested n_top = 1000 and obtained a similar PCA pattern.  
+    #So changing n_top seems to have a little effect on the overall PCA pattern.
+
     top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)

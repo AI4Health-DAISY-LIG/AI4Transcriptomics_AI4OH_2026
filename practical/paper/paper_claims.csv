@@ -1,1 +1,6 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+ 
+C1,Fig 1; Results,Group 4 vs controls,G4_vs_Control,LEUTX,up
+C2,Fig 1; Results,Group 4 vs controls,G4_vs_Control,KHDC1L,up
+C3,Fig 1; Results,Group 4 vs controls,G4_vs_Control,PRAMEF2,up
+C4,Fig 1; Results,Group 4 vs controls,G4_vs_Control,TRIM43,up
