@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import matplotlib
 import pandas as pd
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -35,19 +36,108 @@ OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
 
 
-def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
-    """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
+# def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
+#     """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
 
-    counts      raw counts, genes (GENCODE ids) x samples
-    meta        one row per sample, with `condition`
-    gene_names  gene_id, gene_id_noversion, gene_name, gene_type
+#     counts      raw counts, genes (GENCODE ids) x samples
+#     meta        one row per sample, with `condition`
+#     gene_names  gene_id, gene_id_noversion, gene_name, gene_type
 
-    TODO(student): read "RNA-Seq analysis" in the paper's Methods and implement the score
-    for config.BIOMARKERS. The paper names a DESeq2 transformation that PyDESeq2 does not
-    have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
-    indexed like counts.columns.
-    """
-    return None
+#     TODO(student): read "RNA-Seq analysis" in the paper's Methods and implement the score
+#     for config.BIOMARKERS. The paper names a DESeq2 transformation that PyDESeq2 does not
+#     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
+#     indexed like counts.columns.
+#     """
+
+def biomarker_score(
+    counts: pd.DataFrame,
+    meta: pd.DataFrame,
+    gene_names: pd.DataFrame
+) -> pd.Series:
+    """Approximate the paper's control-referenced four-gene DUX4 score."""
+
+    biomarkers = list(config.BIOMARKERS)
+
+    # Map gene symbols to GENCODE gene IDs.
+    annotation = gene_names.copy()
+    annotation["gene_id_noversion"] = (
+        annotation["gene_id_noversion"].astype(str)
+    )
+
+    symbol_to_ids = (
+        annotation.groupby("gene_name")["gene_id_noversion"]
+        .apply(list)
+        .to_dict()
+    )
+
+    missing = [g for g in biomarkers if g not in symbol_to_ids]
+    if missing:
+        raise ValueError(f"Biomarkers missing from annotation: {missing}")
+
+    # Remove Ensembl version suffixes from count-matrix IDs.
+    count_ids = counts.index.astype(str).str.split(".").str[0]
+    count_data = counts.copy()
+    count_data.index = count_ids
+
+    # Aggregate multiple gene IDs if a symbol maps to more than one ID.
+    expression = {}
+
+    for gene in biomarkers:
+        ids = symbol_to_ids[gene]
+        found = [g for g in ids if g in count_data.index]
+
+        if not found:
+            raise ValueError(f"Biomarker {gene} not found in counts")
+
+        expression[gene] = count_data.loc[found].sum(axis=0)
+
+    biomarker_counts = pd.DataFrame(expression, index=counts.columns)
+
+    # DESeq2-style median-of-ratios size-factor normalisation.
+    positive = (counts > 0).all(axis=1)
+    usable = counts.loc[positive]
+
+    if usable.empty:
+        raise ValueError(
+            "Cannot estimate median-of-ratios size factors: "
+            "no genes have positive counts in every sample."
+        )
+
+    geometric_means = np.exp(
+        np.log(usable).mean(axis=1)
+    )
+
+    ratios = usable.div(geometric_means, axis=0)
+    size_factors = ratios.median(axis=0)
+
+    if (size_factors <= 0).any() or size_factors.isna().any():
+        raise ValueError("Invalid size factors")
+
+    # Log-transformed normalised expression.
+    normalized = biomarker_counts.div(size_factors, axis=1)
+    #normalized = biomarker_counts.div(size_factors, axis=0)
+    log_expression = np.log2(normalized + 1)
+
+    # Calculate average expression in controls for each biomarker.
+    controls = meta.index[
+        meta["condition"] == config.REFERENCE_LEVEL
+    ]
+
+    if len(controls) == 0:
+        raise ValueError("No control samples found")
+
+    control_means = log_expression.loc[controls].mean(axis=0)
+
+    # Sum the four gene-specific differences from control averages.
+    score = (
+        log_expression - control_means
+    ).sum(axis=1)
+
+    score.name = "my_score"
+
+    return score
+
+    #return None
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
