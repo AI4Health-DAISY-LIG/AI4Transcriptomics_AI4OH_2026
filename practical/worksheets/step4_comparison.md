@@ -10,11 +10,11 @@ I relied on 2 sentences from the paper methods: "Using DESeq2’s regularized lo
 
 From this paragraph, I understood that they used regularized log transformation. First the logarithmic transformation is applied then the average for the control group for each biomarker gene expression was computed, then the diffrence between each sample biomarker and the control average was computed for each biomarker, then the sum of the log difference of the 4 biomarkers = biomarker score for each FSHD sample. 
 
-What you could not apply as stated, and the substitute you chose: rlog, substitute variance-stabilizing transformation (VST) (ref: Love, M.I., Huber, W. & Anders, S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol 15, 550 (2014). https://doi.org/10.1186/s13059-014-0550-8)
+What you could not apply as stated, and the substitute you chose: rlog not available, substitute variance-stabilizing transformation (VST) (ref: Love, M.I., Huber, W. & Anders, S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol 15, 550 (2014). https://doi.org/10.1186/s13059-014-0550-8)
 
 | Item | Paper or GEO | Me | Agree? |      ( I used excel to answer some questions)
 |------|--------------|-----|--------|
-| Biopsies in groups 1, 2, 3 and 4 |10,5,13,6 | 9,5,13,6|NO |
+| Biopsies in groups 1, 2, 3 and 4 |10,5,13,6 | 9,5,13,6| NO |
 | My score against the deposited score (Spearman) | |0.997 | YES|
 | Biomarker expression in the controls |either not detected or expressed at extremely low levels | Median -0.30   [-0.30;1.12]|YES |
 | STIR-positive biopsies that express DUX4 targets |20 out of 23 (87%)  |20 out of 22 (91%) |YES |
@@ -35,8 +35,8 @@ versions, which thresholds, which genes. Then the same items from your own
 | Item | Paper | Me | Agree? |
 |------|-------|-----|--------|
 | Samples used | all 43 | I excluded 32-0016 so 42 samples| NO |
-| Filtering |not clear in the paper if any filter is applied (I didn't check their R code) | No filter for DE| can't say |
-| DE method and version |DESeq2 no version specified |PyDESEQ2  | |
+| Filtering |not clear in the paper if any filter is applied (I didn't check their R code) | No filter for DE| can't Decide |
+| DE method and version |DESeq2 no version specified |PyDESEQ2 Version: 0.7.0 | |
 | Design and covariates | Condition | condition + batch| no|
 | DUX4 target genes that differ in group 3 |47/54 (upregulated)|46/54 (upregulated)| yes|
 | DUX4 target genes that differ in group 4 |54/54 (upregulated)|52/54 (upregulated)  | yes|
@@ -262,6 +262,7 @@ Negative regulation of cell death, pathways enriched (group 3 vs controls) from 
 The inflammatory response, immune process, extracellular structure matrix and negative regulation of cell death, pathways enriched (group 4 vs controls) from results section and Table S9 and S10. 
 
 
+
 ## What is missing to reproduce the paper
 
 List each missing element and classify it:
@@ -270,19 +271,53 @@ List each missing element and classify it:
 - not stated anywhere, decided by me (say what you chose);
 - stated and matching, but I could not apply it (say why).
 
+Several important sociodemographical variables (potential confounders) were stated in the paper Results but not found in the deposited data such as age and gender of controls and parental relationships.
+Several clinical variables for FSHD patients were stated in table S1 or paper such as FSHD type, Genotype, CSS, Muscle biopsied, histological features such as fibre size variability but not found in the deposited data
+"genetically confirmed FSHD1 or 2" an inclusion criterion from the methods that I can't find in deposited data.
+Several clinical variables were not stated anywhere for the controls to make fair comparison with cases (Just kept as confounders) => they don't really affect reproduction of paper; just potential confounders
+Several technical variables such as site and needle technique, were stated in paper but not found in deposited data (I kept them as confounders)
+The authors did not deposit any MRI image, or histopathological image, or clinical value for strength and function of muscles as stated in the paper 
+"quantitative strength measurement of muscles selected for biopsy using a hand-held dynamometer " stated in the paper but not found in deposited data
+fat-saturated T2 stated in the paper methods but not found in results nor in deposited data
+Quantitative DIXON fat/water maps stated in the paper methods but not found in results nor in deposited data
+"Biopsy specimens (75 to 150 mg) were divided into three aliquots" stated in the paper methods but not found in deposited data nor in paper results.
+"A pathologic severity score is determined for each biopsy based on a 12-point scale giving a 0–3 score to each of the four major histologic features: variability in fiber size, percent of centrally located nuclei, interstitial fibrosis and muscle fiber necrosis/regeneration/inflammation." stated in methods but I couldn't find these 4 subscore histological measures.
+"Histopathologic changes included increased variability in fiber size observed in 97% (32/33), fibrosis observed in 67% (22/33) of samples and central nucleation in 82% (27/33) of muscle biopsies. Active myopathic changes, as defined by presence of inflammation or muscle fiber necrosis and regeneration, were seen in 55% (18/33) of samples. Inflammatory infiltrates, ranging from mild to severe, were observed in 33% (11/33). A total of 21% (7/33) of biopsies had evidence of muscle fiber necrosis and regeneration but did not have inflammatory infiltrates." These results can't be found in deposited data. Can't reproduce.
+Some analysis methods or tools were not explicitly stated in the paper and I did not find them in deposited data such as version of DESeq2 for DE or filtering method for PCA, top genes selection for PCA, and I had to decide for myself 
+What specific design did they include in DE was not stated anywhere and I had to decide to include batch
+
+
+
 ## What the design allows the paper to claim
 
 The paper compares FSHD biopsies with control biopsies. List the differences
 between the two sets of biopsies other than the disease, and say for each one
 whether you could adjust for it with the deposited data.
 
+-Batch : yes was able to adjust for it
+-Gender (females predominant among controls): No couldn't find it in deposted data for controls
+-AGe(younger controls): No couldn't find it in deposted data for controls
+-Muscle biopsied (1 for controls and several for cases): No couldn't find it in deposited data
+-Site and needle type (2 sites for cases and 1 for controls): No couldn't find it in deposited data
+-Parental relationship between samples :No couldn't find it in deposited data
 -
 
 Then take one conclusion of the paper and say how far your analysis supports it.
 
+
 ## What I would ask the authors
 
 Three questions at most.
+
+ First question:
+ I copied this paragraph from methods section: "MRI visible fiducials (gel stickers—SCH, vitamin E capsules—Rochester) were placed on the skin for the major muscles of interest (medial gastrocnemius, tibialis anterior, vastus lateralis, rectus femoris) to localize biopsy coordinates.T2-STIR hyperintense muscles were preferentially biopsied when possible."  => I believe that this is a clear source of selection bias in your paper at the biopsy level (not mentioning other clear sources of selection/information biases such as taking patients from 2 sites and controls from one site, taking different muscle type for each group wihout depositing data about it, absence of randomization techniques at different levels, absence of double blind or bias introduced from the fact that one person is interpreting and classifying all images and results which is an important source of heterogeneity and subjectivity) that will yield positive correlations from selecting muscles with active disease processes rather than a representative or random samples of FSHD patients/muscles. How would you defend or explain all these choices?
+
+ Second question: 
+ Why did you perform a hierarchical clustering of your samples ? What was the purpose ? I believe that comparing a random sample of controls to a random sample of FSHD patients without classifying on the outcome (DUX4 genes expression) will yield more unbiased results. You took the outcome which is basically the DE of DUX4 genes to classify your samples and then search for a relationship or difference between your groups based on this outcome. This technique will certainly give significant results. 
+
+ Third question:
+ we understand that you chose your controls from unaffected but at risk people with a mean age lower than cases (35 vs 54) . However no variable of 'inclusion' was deposited in GEO for controls. Why did you decide to hide important variables related to controls that would defend your choice and render comparisons more plausible ?
+
 
 ## Choices I made and would defend
 
