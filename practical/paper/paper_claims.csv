@@ -1,1 +1,5 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+C1,table S8,G3 vs Controls,de_G3_vs_Control,KLF17,Up,3.696,protein_coding_DUX4_gene
+C2,table S10,G4 vs Controls,de_G4_vs_Control,KLF17, Up,6.19,protein_coding_DUX4_gene
+C3,table S10,G4 vs Controls,de_G4_vs_Control,C1DP2,Up,4.71,processed_pseudogene_DUX4_gene
+

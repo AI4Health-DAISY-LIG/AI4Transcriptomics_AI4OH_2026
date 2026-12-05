@@ -23,15 +23,16 @@ import matplotlib.pyplot as plt  # noqa: E402
 from pydeseq2.dds import DeseqDataSet  # noqa: E402
 from pydeseq2.ds import DeseqStats  # noqa: E402
 
-import config  # noqa: E402
+import config  # noqa: E402p
 
 OUT = config.RESULTS / "step3_de"
 ALPHA = 0.05
 
+
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
+ADJUST_FOR_BATCH = True
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
@@ -97,8 +98,8 @@ def run(x: pd.DataFrame, meta: pd.DataFrame, factor: str, names: pd.Series | Non
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    counts = pd.read_csv(config.PROCESSED / "counts_filtered.csv", index_col=0)
-    meta = pd.read_csv(config.PROCESSED / "metadata.csv", index_col=0).loc[counts.columns]
+    counts = pd.read_csv(config.PROCESSED / "counts_no_outliers.csv", index_col=0)
+    meta = pd.read_csv(config.PROCESSED / "metadata_no_outliers.csv", index_col=0).loc[counts.columns]
     names = None
     if config.GENE_NAMES.exists():
         names = pd.read_csv(config.GENE_NAMES, index_col="gene_id")["gene_name"]

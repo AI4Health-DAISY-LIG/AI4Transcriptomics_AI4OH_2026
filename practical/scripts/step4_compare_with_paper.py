@@ -34,6 +34,22 @@ import config  # noqa: E402
 OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
 
+# Load the data
+
+counts = pd.read_csv(
+    config.PROCESSED / "counts_no_outliers.csv",
+    index_col=0
+)
+
+meta = pd.read_csv(
+    config.PROCESSED / "metadata_no_outliers.csv",
+    index_col=0
+)
+
+gene_names = pd.read_csv(
+    config.PROCESSED / "gene_names.csv",
+    index_col=0
+)
 
 def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
     """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
@@ -47,8 +63,90 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+   
+from pydeseq2.dds import DeseqDataSet
 
+
+def biomarker_score(counts: pd.DataFrame,
+                    meta: pd.DataFrame,
+                    gene_names: pd.DataFrame) -> pd.Series:
+
+    # Define the four FSHD biomarkers
+    biomarkers = ["LEUTX", "KHDC1L", "PRAMEF2", "TRIM43"]
+
+    # Identify corresponding Ensembl gene IDs
+    biomarker_ids = gene_names.index[
+        gene_names["gene_name"].isin(biomarkers)
+    ].tolist()
+
+    # Check that all four biomarkers are identified
+    if len(biomarker_ids) != 4:
+        raise ValueError("Check biomarker identifiers")
+
+    # Check that biomarkers are present in counts
+    missing = [g for g in biomarker_ids if g not in counts.index]
+
+    if missing:
+        raise ValueError(f"Missing biomarkers: {missing}")
+
+    # Align metadata with counts
+    meta = meta.loc[counts.columns]
+
+    # Identify controls
+    # Align metadata with counts
+    meta = meta.loc[counts.columns]
+
+    # Check for duplicated column names
+    if not meta.columns.is_unique:
+      raise ValueError("Duplicated metadata column names")
+
+    # Identify controls
+    controls = meta.loc[
+                meta["condition"].str.strip().str.lower() == "control"
+              ].index
+
+    # Verify controls
+    print("Number of controls:", len(controls))
+
+    if len(controls) == 0:
+      raise ValueError("No controls identified")
+
+    # Apply VST as a substitute for rlog
+    dds = DeseqDataSet(
+        counts=counts.T,
+        metadata=meta,
+        design="~ condition"
+    )
+
+    dds.vst(use_design=False)
+
+    # Extract VST-transformed counts
+    vst_counts = pd.DataFrame(
+        dds.layers["vst_counts"],
+        index=counts.columns,
+        columns=counts.index
+    ).T
+
+    # Extract the four biomarkers
+    markers = vst_counts.loc[biomarker_ids]
+
+    # Calculate average expression in controls
+    control_mean = markers[controls].mean(axis=1)
+
+    # Calculate FSHD biomarker score
+    score = markers.sub(control_mean, axis=0).sum(
+        axis=0, min_count=4
+    )
+
+    return score.reindex(counts.columns)
+
+
+# Call the function
+score = biomarker_score(counts, meta, gene_names)
+
+print(score)
+
+   
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
     table = pd.DataFrame({
@@ -110,8 +208,8 @@ def compare_claims(res: pd.DataFrame, claims: pd.DataFrame, symbol_to_id: dict[s
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     summary: list[str] = []
-    gene_names = pd.read_csv(config.GENE_NAMES)
-    meta = pd.read_csv(config.PROCESSED / "metadata.csv", index_col=0)
+    gene_names = pd.read_csv(config.GENE_NAMES, index_col="gene_id")
+    meta = pd.read_csv(config.PROCESSED / "metadata_no_outliers.csv", index_col=0)
     counts = pd.read_csv(config.RAW / config.COUNTS_FILE, index_col=0)[meta.index]
 
     # Part A

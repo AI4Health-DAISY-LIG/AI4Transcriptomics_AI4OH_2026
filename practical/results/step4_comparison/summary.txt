@@ -1,0 +1,18 @@
+[score] Spearman of my score with the deposited variables:
+    variable  n  spearman
+rnaseq.score 33     0.997
+        stir 33     0.606
+      active 32     0.686
+      inflam 32     0.665
+  path.score 32     0.571
+ rnaseq.rank 33     0.955
+fat.fraction 33     0.290
+          t1 33     0.456
+[score] my score by authors' group (0 = control): min, median, max
+                 count    min  median    max
+deposited_group                             
+0                    9  -0.30   -0.30   1.12
+1                    9  -0.30    0.28   1.02
+2                    5   1.32    2.42   3.06
+3                   13   5.55    8.97  13.29
+4                    6  15.95   18.96  23.10
