@@ -16,4 +16,3 @@ deposited_group
 2                    5   1.32    2.42   3.06
 3                   13   5.55    8.97  13.29
 4                    6  15.95   18.96  23.10
-[claims] paper/paper_claims.csv has no gene rows yet: part B skipped
