@@ -38,7 +38,7 @@ Batch partially separates batch I (blue dots) on pc1 and pc2 but the batch effec
 
 Compare your PCA with Figure 3 of the paper. The same or not, and why: 
 
-In the paper, it was not clear how did they performed the PCA, if they filtered and selected top 2000 features and how did they normalize the data. We understand implicitly that neither or another filter was applied nor/another feature selection was implemented. We can see this reflecting on the scores and percentage of variance explained by PC1 and PC2 (in relation to the noise diluting every distance, correlation between genes and the curse of dimensionality). In the paper PC1 explains 38% of variance whereas PC2 14% ; 
+In the paper, it was not clear how did they performed the PCA, if they filtered and selected top 2000 features and how did they normalize the data. Most probably that another filter was applied or/another feature selection was implemented. We can see this reflecting on the scores and percentage of variance explained by PC1 and PC2 (in relation to the noise diluting every distance, correlation between genes and the curse of dimensionality). In the paper PC1 explains 38% of variance whereas PC2 14% ; 
 However, the separation between controls and the 4 FSHD subgroups based on RNA seq is more or less similar. With 2 similar outliers representing sample 32-0016 and sample 01-0037 of group 1 FSHD patients (as detected by their scores on pca_scores.csv). Groups 1, 2, 3, 4 separate progressively from the control group as seen in figure 3 of the paper where group 4 is the most separated group on both PC1 and PC2. 
 
 ## Samples I excluded, and why
