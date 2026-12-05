@@ -323,6 +323,7 @@ Three questions at most.
  Third question:
  we understand that you chose your controls from unaffected but at risk people with a mean age lower than cases (35 vs 54) . However no variable of 'inclusion' was deposited in GEO for controls. Why did you decide to hide important variables related to controls that would defend your choice and render comparisons more plausible ?
 
+I would formulate my questions in a less judgmental tone if I were to send them to the authors because I am aware that it is difficult in real world studies to recruit patients and controls in a random balanced way (particularly in rare diseases and interventional assessmments) and it is also difficult to conduct assessments and analyses in a complete blinded and objective way with several observers and inter-observer variability check, but I would ask the authors to add their limitations clearly to the discussion section highlighting the descriptive cross-sectional design of their study that generates hypotheses and never test hypotheses. 
 
 ## Choices I made and would defend
 
