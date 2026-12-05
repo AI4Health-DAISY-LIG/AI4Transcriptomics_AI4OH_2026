@@ -35,20 +35,46 @@ OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
 
 
-def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
-    """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
 
-    counts      raw counts, genes (GENCODE ids) x samples
-    meta        one row per sample, with `condition`
-    gene_names  gene_id, gene_id_noversion, gene_name, gene_type
+def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series:
+    """Calculate the FSHD score using the four DUX4 target genes."""
 
-    TODO(student): read "RNA-Seq analysis" in the paper's Methods and implement the score
-    for config.BIOMARKERS. The paper names a DESeq2 transformation that PyDESeq2 does not
-    have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
-    indexed like counts.columns.
-    """
-    return None
+    from pydeseq2.dds import DeseqDataSet
 
+    # genes at least one read
+    expressed = counts.loc[counts.sum(axis=1) > 0]
+    x = expressed.T.round().astype(int)
+
+    # Apply VST instead of the rlog transformation used in the paper
+    dds = DeseqDataSet(
+        counts=x,
+        metadata=meta[["condition"]],
+        design="~ condition",
+        quiet=True
+    )
+    dds.vst(use_design=False)
+
+    vst = pd.DataFrame(
+        dds.layers["vst_counts"],
+        index=x.index,
+        columns=x.columns
+    )
+
+    #IDs of the four biomarker genes
+    name_to_id = dict(zip(gene_names["gene_name"], gene_names["gene_id"]))
+    ids = [name_to_id[gene] for gene in config.BIOMARKERS]
+
+    # expression values of genes
+    biomarker_values = vst[ids]
+
+    # Calculate average expression in control samples
+    controls = meta.index[meta["condition"] == config.REFERENCE_LEVEL]
+    control_average = biomarker_values.loc[controls].mean(axis=0)
+
+    # Calculate score by adding differences from control average
+    score = (biomarker_values - control_average).sum(axis=1)
+
+    return score.reindex(counts.columns)
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
     table = pd.DataFrame({
@@ -127,9 +153,9 @@ def main() -> None:
     if claims.empty:
         summary.append("[claims] paper/paper_claims.csv has no gene rows yet: part B skipped")
     symbol_to_id = dict(zip(gene_names["gene_name"], gene_names["gene_id_noversion"]))
-    for de_file in sorted((config.RESULTS / "step3_de").glob("de_*.csv")) if not claims.empty else []:
+    for de_file in sorted((config.RESULTS / "step3_de_with_batch").glob("de_*.csv")) if not claims.empty else []:
         tag = de_file.stem.removeprefix("de_")
-        mine = claims[claims["my_contrast"].fillna("").str.strip().isin(["", tag])]
+        mine = claims[claims["my_contrast"].fillna("").str.strip() == tag]
         if mine.empty:
             continue
         table = compare_claims(pd.read_csv(de_file, index_col=0), mine, symbol_to_id)
