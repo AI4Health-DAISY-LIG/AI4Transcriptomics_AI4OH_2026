@@ -11,7 +11,7 @@
 Thershold: >= 12 counts in >= 9 samples.
 
 genes before: 27506
-genes after: 19258
+genes after: 18726
 
 sample (before and after): 43
 
@@ -51,6 +51,6 @@ no samples are excluded.
 ## Decisions I made
 
 min counts: 12
-Regarding to the counts of 4 biomarkers, if we keep min_counts = 10, the 4 biomarkers could remain after gene filtering;
+Regarding to the counts of 4 biomarkers,  min_counts = 12 is the largest threshold that the 4 biomarkers could still remain after gene filtering and genes with low counts could be filtered.
 keep sample '01-0022-1' by identifying samples using 'title';
-The number of n_top was changed to 500, aimed to make PCA results more similar to author's.
+The number of n_top was changed to 500, aimed to make PCA using the most variable 500 genes, and the grouping might be clearer. 

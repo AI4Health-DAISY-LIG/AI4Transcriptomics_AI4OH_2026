@@ -96,7 +96,7 @@ def main() -> None:
     # TODO(student): choose and justify the rule. The default keeps a gene when at least
     # `min_samples` samples have `min_count` counts or more, with min_samples = smallest group.
     # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
-    min_count = 10  # changed 10 to 12
+    min_count = 12  # changed 10 to 12
     min_samples = int(meta["condition"].value_counts().min())
     keep = (counts >= min_count).sum(axis=1) >= min_samples
 
@@ -126,7 +126,24 @@ def main() -> None:
     # log2 CPM and PCA on the most variable genes.
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
-    n_top = 500  # TODO(student): does the choice of n_top change the picture?
+    n_top = 500
+    n_top_choices = [100, 500, 1000]
+    n_top_choices = [n for n in n_top_choices if n <= logcpm.shape[0]]
+    fig, axes = plt.subplots(1, len(n_top_choices), figsize=(5 * len(n_top_choices), 4), squeeze=False)
+    condition_colors = meta["condition"].map({"Control": "tab:blue", "FSHD": "tab:red"})
+    for ax, choice in zip(axes[0], n_top_choices):
+        choice_top = logcpm.var(axis=1).nlargest(choice).index
+        choice_x = logcpm.loc[choice_top].T
+        choice_x = choice_x - choice_x.mean(axis=0)
+        choice_pcs = PCA(n_components=2).fit_transform(choice_x)
+        ax.scatter(choice_pcs[:, 0], choice_pcs[:, 1], c=condition_colors.values, s=35)
+        ax.set_title(f"Top {choice} variable genes")
+        ax.set_xlabel("PC1")
+        ax.set_ylabel("PC2")
+    fig.suptitle("PCA sensitivity to the number of variable genes")
+    fig.tight_layout()
+    fig.savefig(OUT / "pca_n_top_comparison.png", dpi=150)
+    plt.close(fig)
     top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)
