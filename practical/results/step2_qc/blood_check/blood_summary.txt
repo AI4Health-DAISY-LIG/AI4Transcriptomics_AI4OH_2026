@@ -1,0 +1,34 @@
+Medians by site and condition:
+                  hb_pct        neutro_score        neutro_resid       
+                   count median        count median        count median
+site_condition                                                         
+Rochester Control      9  0.087            9  1.279            9 -0.326
+Rochester FSHD        16  0.129           16  2.178           16  0.030
+Seattle FSHD          18  0.401           18  3.295           18  0.279
+
+Haemoglobin, Rochester FSHD vs Rochester controls (same needle): Mann-Whitney p = 0.322
+Haemoglobin, Seattle FSHD vs Rochester FSHD (same disease): Mann-Whitney p = 0.0473
+
+Haemoglobin by batch:
+       count  median
+batch               
+I          5   0.169
+II         5   0.716
+III       22   0.101
+IV        11   0.274
+Kruskal-Wallis p = 0.496
+
+Neutrophil score vs log2 haemoglobin, all samples: Spearman 0.83
+neutro_score vs histological inflammation score (n=32): Spearman 0.29, p = 0.11
+neutro_resid vs histological inflammation score (n=32): Spearman 0.44, p = 0.0127
+haemoglobin vs PC1: Spearman 0.40, p = 0.00764
+haemoglobin vs PC2: Spearman -0.04, p = 0.786
+haemoglobin vs PC3: Spearman -0.50, p = 0.000635
+
+Five samples with the most haemoglobin:
+         hb_pct condition       site batch
+32-0014   5.919      FSHD    Seattle   III
+32-0005   4.470      FSHD    Seattle     I
+32-0016   3.492      FSHD    Seattle    IV
+32-0008   2.836      FSHD    Seattle    II
+01-0037   1.282      FSHD  Rochester    II
