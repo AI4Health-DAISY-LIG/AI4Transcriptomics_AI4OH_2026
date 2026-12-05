@@ -150,7 +150,7 @@ R1 (we don't have a legal permission to reuse the data)
 -I should inspect the raw gene counts to decide if any filtering is needed
 -What about missing values in this case, do I leave them empty? Age, gender, ...
 -How should I normalize the data for PCA and plots?
--DE takes raw conts
+-DE takes raw counts
 -Log1p?
 -Should I perform feature selection top 2000 genes ?
 -How many principal components ? screeplot

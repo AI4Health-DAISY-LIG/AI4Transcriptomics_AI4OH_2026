@@ -93,4 +93,4 @@ Without batch, there were 3652 more sig genes in FSHD vs Controls; 593 more sig 
 
 -Keep batch as covariate
 -Run the DE on the total gene counts no filter added and with the exclusion of 32-0016
--Compare all FSHD to controls regardless of rank
+
