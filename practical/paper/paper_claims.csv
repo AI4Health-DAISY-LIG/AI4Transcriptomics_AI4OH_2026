@@ -1,1 +1,27 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+C1,Results (DUX4 candidate biomarkers),group 3 vs controls,G3_vs_Control,LEUTX,up,,biomarker used to define the groups: circular
+C2,Results (DUX4 candidate biomarkers),group 3 vs controls,G3_vs_Control,KHDC1L,up,,biomarker used to define the groups: circular
+C3,Results (DUX4 candidate biomarkers),group 3 vs controls,G3_vs_Control,PRAMEF2,up,,biomarker used to define the groups: circular
+C4,Results (DUX4 candidate biomarkers),group 3 vs controls,G3_vs_Control,TRIM43,up,,biomarker used to define the groups: circular
+C5,Results (DUX4 candidate biomarkers),group 4 vs controls,G4_vs_Control,LEUTX,up,,biomarker used to define the groups: circular
+C6,Results (DUX4 candidate biomarkers),group 4 vs controls,G4_vs_Control,KHDC1L,up,,biomarker used to define the groups: circular
+C7,Results (DUX4 candidate biomarkers),group 4 vs controls,G4_vs_Control,PRAMEF2,up,,biomarker used to define the groups: circular
+C8,Results (DUX4 candidate biomarkers),group 4 vs controls,G4_vs_Control,TRIM43,up,,biomarker used to define the groups: circular
+C9,Fig 4,group 1 outliers and groups 2-4 vs controls,,C1QA,up,,immune/inflammation; paper: outliers 01-0037 and 32-0016 only for group 1; my G1 contrast has all 10 group 1 samples
+C10,Fig 4,group 1 outliers and groups 2-4 vs controls,,C1QB,up,,immune/inflammation; complement
+C11,Fig 4,group 1 outliers and groups 2-4 vs controls,,C2,up,,immune/inflammation; complement
+C12,Fig 4,group 1 outliers and groups 2-4 vs controls,,C3,up,,immune/inflammation; complement
+C13,Fig 4,group 1 outliers and groups 2-4 vs controls,,C7,up,,immune/inflammation; complement
+C14,Fig 4,group 1 outliers and groups 2-4 vs controls,,CCL18,up,,immune/inflammation
+C15,Fig 4,group 1 outliers and groups 2-4 vs controls,,CD44,up,,immune/inflammation
+C16,Fig 4,group 1 outliers and groups 2-4 vs controls,,CTLA4,up,,immune/inflammation
+C17,Fig 4,group 1 outliers and groups 2-4 vs controls,,TIMP1,up,,immune/inflammation
+C18,Fig 5,group 1 outliers and groups 2-4 vs controls,,CDKN1A,up,,extracellular matrix and other; paper: outliers 01-0037 and 32-0016 only for group 1
+C19,Fig 5,group 1 outliers and groups 2-4 vs controls,,CIDEC,up,,extracellular matrix and other
+C20,Fig 5,group 1 outliers and groups 2-4 vs controls,,COL1A1,up,,extracellular matrix and other
+C21,Fig 5,group 1 outliers and groups 2-4 vs controls,,COL1A2,up,,extracellular matrix and other
+C22,Fig 5,group 1 outliers and groups 2-4 vs controls,,COL3A1,up,,extracellular matrix and other
+C23,Fig 5,group 1 outliers and groups 2-4 vs controls,,COMP,up,,extracellular matrix and other
+C24,Fig 5,group 1 outliers and groups 2-4 vs controls,,PLA2G2A,up,,extracellular matrix and other
+C25,Fig 5,group 1 outliers and groups 2-4 vs controls,,SAA1,up,,extracellular matrix and other
+C26,Fig 5,group 1 outliers and groups 2-4 vs controls,,SFRP2,up,,extracellular matrix and other

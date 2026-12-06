@@ -1,0 +1,23 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C5,Results (DUX4 candidate biomarkers),group 4 vs controls,G4_vs_Control,LEUTX,up,,biomarker used to define the groups: circular,True,8.51,4.8461e-12,True,up,True
+C6,Results (DUX4 candidate biomarkers),group 4 vs controls,G4_vs_Control,KHDC1L,up,,biomarker used to define the groups: circular,True,8.94,2.3535e-19,True,up,True
+C7,Results (DUX4 candidate biomarkers),group 4 vs controls,G4_vs_Control,PRAMEF2,up,,biomarker used to define the groups: circular,True,9.519,1.8203e-11,True,up,True
+C8,Results (DUX4 candidate biomarkers),group 4 vs controls,G4_vs_Control,TRIM43,up,,biomarker used to define the groups: circular,True,9.386,1.0794e-14,True,up,True
+C9,Fig 4,group 1 outliers and groups 2-4 vs controls,,C1QA,up,,immune/inflammation; paper: outliers 01-0037 and 32-0016 only for group 1; my G1 contrast has all 10 group 1 samples,True,3.805,1.4078e-07,True,up,True
+C10,Fig 4,group 1 outliers and groups 2-4 vs controls,,C1QB,up,,immune/inflammation; complement,True,4.231,1.3136e-07,True,up,True
+C11,Fig 4,group 1 outliers and groups 2-4 vs controls,,C2,up,,immune/inflammation; complement,True,4.932,8.1262e-10,True,up,True
+C12,Fig 4,group 1 outliers and groups 2-4 vs controls,,C3,up,,immune/inflammation; complement,True,3.212,1.3679e-07,True,up,True
+C13,Fig 4,group 1 outliers and groups 2-4 vs controls,,C7,up,,immune/inflammation; complement,True,3.614,0.0022703,True,up,True
+C14,Fig 4,group 1 outliers and groups 2-4 vs controls,,CCL18,up,,immune/inflammation,True,8.245,6.675e-12,True,up,True
+C15,Fig 4,group 1 outliers and groups 2-4 vs controls,,CD44,up,,immune/inflammation,True,2.818,1.0242e-06,True,up,True
+C16,Fig 4,group 1 outliers and groups 2-4 vs controls,,CTLA4,up,,immune/inflammation,True,5.341,4.7371e-09,True,up,True
+C17,Fig 4,group 1 outliers and groups 2-4 vs controls,,TIMP1,up,,immune/inflammation,True,3.96,1.1434e-09,True,up,True
+C18,Fig 5,group 1 outliers and groups 2-4 vs controls,,CDKN1A,up,,extracellular matrix and other; paper: outliers 01-0037 and 32-0016 only for group 1,True,4.81,8.744e-14,True,up,True
+C19,Fig 5,group 1 outliers and groups 2-4 vs controls,,CIDEC,up,,extracellular matrix and other,True,2.859,0.048344,True,up,True
+C20,Fig 5,group 1 outliers and groups 2-4 vs controls,,COL1A1,up,,extracellular matrix and other,True,5.1,5.5855e-17,True,up,True
+C21,Fig 5,group 1 outliers and groups 2-4 vs controls,,COL1A2,up,,extracellular matrix and other,True,3.681,6.2733e-08,True,up,True
+C22,Fig 5,group 1 outliers and groups 2-4 vs controls,,COL3A1,up,,extracellular matrix and other,True,4.091,6.5231e-10,True,up,True
+C23,Fig 5,group 1 outliers and groups 2-4 vs controls,,COMP,up,,extracellular matrix and other,True,8.804,9.0545e-10,True,up,True
+C24,Fig 5,group 1 outliers and groups 2-4 vs controls,,PLA2G2A,up,,extracellular matrix and other,True,8.591,3.3846e-11,True,up,True
+C25,Fig 5,group 1 outliers and groups 2-4 vs controls,,SAA1,up,,extracellular matrix and other,True,7.13,1.7818e-07,True,up,True
+C26,Fig 5,group 1 outliers and groups 2-4 vs controls,,SFRP2,up,,extracellular matrix and other,True,6.945,2.0192e-10,True,up,True

@@ -12,15 +12,17 @@ Here's the sentence I've based my response on : "The FSHD score is evaluated by 
 
 What you could not apply as stated, and the substitute you chose: 
 
+DESeq2's rlog is not available in python library pyDESeq2 so I had to use log2 + 0.5
+
 | Item | Paper or GEO | Me | Agree? |
 |------|--------------|-----|--------|
-| Biopsies in groups 1, 2, 3 and 4 |In the article : 8,5,13,6 and GEO : 10,5,13,6|10, 5, 13, 6|Yes|
-| My score against the deposited score (Spearman) | |0.994|Ver high score so almost same ranking than the paper's|
-| Biomarker expression in the controls |no for 9 samples|deposited score of -0.78 in 7 controls and above 1 in 2 samples|No|
-| STIR-positive biopsies that express DUX4 targets |20/34|23/34|No|
-| Mean score in MRI-normal and in STIR-positive muscles |1.38/7.67|3.57/18.17|No|
-| Score against STIR rating (Spearman) |0.61|0.564|Yes|
-| Score against pathology score (Spearman) |0.63|0.588|Yes|
+| Biopsies in groups 1, 2, 3 and 4 |In the article : 8,5,13,6 and GEO : 10,5,13,6|10, 5, 13, 6|Yes for GEO but not the paper|
+| My score against the deposited score (Spearman) ||0.994|Very high score so almost same ranking than the paper's|
+| Biomarker expression in the controls |zero reads for most biomarkers, a few reads in some controls|deposited score of -0.78 in 7 controls and above 1 in 2 samples|Yes|
+| STIR-positive biopsies that express DUX4 targets |20/23|20/23|Yes|
+| Mean score in MRI-normal and in STIR-positive muscles |1.4/7.7|1.38/7.67|Yes|
+| Score against STIR rating (Spearman) |0.61|0.564|No|
+| Score against pathology score (Spearman) |0.63|0.588|No|
 
 The paper gives several of its correlations a p-value. Count the correlations it reports, and say whether the authors corrected for that number.
 
@@ -53,7 +55,7 @@ versions, which thresholds, which genes. Then the same items from your own
 | Design and covariates |Not said|condition|IDK|
 | DUX4 target genes that differ in group 3 |47/54|46/50|Yes, one of them must have been removed by gene filtering|
 | DUX4 target genes that differ in group 4 |54/54|50/50|Yes, I think that my gene filtering removed 4 DUX4 target genes|
-| Other genes the paper highlights, and their direction |genes linked to immunity, inflammation, complement system and extracellular matrix||IDK|
+| Other genes the paper highlights, and their direction |18 genes overexpressed |18 significantly overexpressed|Yes|
 
 ## What is missing to reproduce the paper
 
@@ -96,7 +98,13 @@ I choose the following conclusion : "Although 10 of the FSHD muscle biopsies did
 
 In fact, when I checked in step_3 for the adjusted p-values of group1 samples for the 4 biomarkers, I saw that they were way above 0.5, so they were not differentially expressed between group1 and control. 
 
-However, I can't check if extracellular matrix, inflammation and immune response genes are in fact overexpressed in these samples and particularly in samples 01-0037 and 32-0016. 
+[G1_vs_Control] claimed genes: 18  found in my results: 18
+[G1_vs_Control] significant in my results (padj < 0.05): 17
+[G1_vs_Control] same direction as the paper: 18
+
+That means that the 18 genes linked to extracellular matrix, inflammation and immune response genes that were presented in the paper are in fact overexpressed in group1 when I reproduced the study (all expect for 1 gene).
+
+However, I can't check if extracellular matrix, inflammation and immune response genes are in fact overexpressed particularly in samples 01-0037 and 32-0016. 
 
 ## What I would ask the authors
 
@@ -107,7 +115,7 @@ However, I can't check if extracellular matrix, inflammation and immune response
 
 -In script 2, I choose "key = title" so that sample 01-0022-1 wouldn't be excluded. 
 -I choose the following gene filtering ">10 counts in >5 samples" because the smallest group was composed of 5 samples, not 9. One of the consequences is that 4 DUX4 target genes were removed.
--In script 3, I kept n_top = 2000 because there was no significant differences when I did the test for 500 and 1000. 
+-In script 2, I kept n_top = 2000 because there was no significant differences when I did the test for 500 and 1000. 
 -I excluded 0 sample
 -I exluded batch from my study design (PCA by batch and checked differences with my two commits on github)
 -Choose log2 + 0.5 instead of rlog because it wasn't available in the python library and still, correlation of 0.994 with deposited score
