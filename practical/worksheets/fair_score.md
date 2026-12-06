@@ -17,7 +17,7 @@ evidence, so do not round up.
 | A2 | The metadata stay available even if the files were withdrawn (GEO keeps the record) | 2 | GEO keeps records permanently. |
 | I1 | The data use an open, documented format (CSV or TSV, not a binary from one tool) | 2 | Counts file is a plain CSV. |
 | I2 | Gene identifiers follow a named reference (which genome build, which annotation release?) | 1 | Build not on GEO; found hg38 and GENCODE v24 in paper Methods. |
-| I3 | The metadata use controlled vocabularies, or at least consistent spelling, for condition and tissue | 1 | Condition labels consistent but sample 01-0022 has a typo in counts file. |
+| I3 | The metadata use controlled vocabularies, or at least consistent spelling, for condition and tissue | 1 | Condition labels consistent, but participant 01-0022 is named 01-0022-1 in the counts file and 01-0022 in the sample_id field. |
 | R1 | A licence or usage terms are stated | 1 | No explicit licence on GEO. |
 | R2 | The processing provenance is stated: aligner, annotation, counting method, software versions | 1 | Tools named in Methods but no scripts or exact versions provided. |
 | R3 | Raw counts are deposited, not only normalised values | 2 | Raw counts file is on GEO. |
@@ -32,4 +32,4 @@ evidence, so do not round up.
 - The paper does not say whether batch was included in the model; I will test both ways.
 - No filtering threshold is given in the paper; I picked one myself.
 - The score formula the paper uses is not directly available in PyDESeq2; I will use log2 CPM as a substitute.
-- One sample ID is written differently in the counts file and GEO; I matched it by hand.
+- One sample ID is written differently in the counts file and GEO (01-0022-1 vs 01-0022); I matched it by sample title.

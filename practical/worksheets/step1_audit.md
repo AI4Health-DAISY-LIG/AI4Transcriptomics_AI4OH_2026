@@ -9,7 +9,7 @@ Keep it short and factual. Take each number from `results/step1_audit/`.
 | File | Size | What it holds | Why I need it (or not) |
 |------|------|---------------|------------------------|
 | `GSE115650_all.soft.txt` | 13.5 MB | Complete series and sample metadata from GEO for GSE115650 | Needed to extract sample attributes, batch, conditions (Control vs FSHD), and clinical scores |
-| `GSE115650_biopsy_genecounts.csv.gz` | 1.7 MB | Raw RNA-seq read counts for 43 muscle biopsy samples across 60,554 genes | Needed as primary numerical input for QC, filtering, and PyDESeq2 differential expression |
+| `GSE115650_biopsy_genecounts.csv.gz` | 1.7 MB | Raw RNA-seq read counts for 43 muscle biopsy samples across 27,506 genes | Needed as primary numerical input for QC, filtering, and PyDESeq2 differential expression |
 | `gencode.v24.annotation.gtf.gz` | 38.7 MB | Human genome annotation (GENCODE release 24, hg38) | Needed to map Ensembl gene IDs to official gene symbols (e.g. LEUTX, TRIM43) because the count file lacks gene symbols |
 
 ## Sample table
@@ -28,8 +28,11 @@ What `counts_header_check.txt` shows, and what you decided:
 The file shows 43 columns in the counts file and 43 GSM records in GEO. 
 Matching by sample title gives 43/43 matches. Matching by char:sample_id 
 gives only 42/43 - one sample is named "01-0022-1" in the counts file but 
-"01-0022" in GEO. These are the same sample; the "-1" suffix is a typo in 
-the counts file. Decision: use the title column for matching so all 43 samples are kept.
+"01-0022" in sample_id in GEO (GSM3186680 has title 01-0022-1 and sample_id 01-0022).
+This is the second library of participant 01-0022, not a typo: the authors' code keeps
+this library and Figure 3 of the paper plots it as 01-0022-1 (Issue #22 on the course
+repository gives the links). The paper does not say why the second library was preferred.
+Decision: use the title column for matching so all 43 samples are kept.
 
 ## Cross-tabulations: condition against the other variables
 
@@ -94,7 +97,7 @@ Biological variable. Age is completely missing for all 9 controls so balance can
 Read the paper's description of the cohort and of the controls. List the
 variables the paper describes that you cannot find in the GEO record.
 
-- Age and sex of the 9 control subjects - the paper mentions unaffected individuals were biopsied but their demographics are not in GEO.
+- Age and sex of each of the 9 control subjects - the paper gives only a summary (six females and three males, mean age 35 years, range 19 to 56, all quadriceps biopsies); the per-sample values are not in GEO.
 - The exact muscle that was biopsied for each sample (e.g. gastrocnemius, tibialis anterior, quadriceps, hamstring). GEO just says "muscle biopsy" for everyone.
 - D4Z4 repeat count for each FSHD patient - the paper describes patients genetically confirmed with D4Z4 repeat contraction on chromosome 4q35, but this is not in GEO.
 - Clinical Severity Score (CSS) - a 10-grade validated score measured per subject, not deposited in GEO.
@@ -109,6 +112,6 @@ Total: 23/30 (see `fair_score.md`). The two weakest criteria and why:
 
 ## Decisions I made
 
-- Used `title` to match count columns to GEO because `char:sample_id` drops one sample (01-0022-1 vs 01-0022 mismatch). All 43 kept.
+- Used `title` to match count columns to GEO because `char:sample_id` drops one sample (01-0022-1 vs 01-0022 mismatch). All 43 kept, as in the paper (34 FSHD + 9 controls). The same join is used in step 2.
 - Batch I and II have no controls so batch is a confounder. Will run the DE analysis both with and without batch correction in step 3 to see what changes.
 - Age and sex not usable as covariates - missing for all controls.
