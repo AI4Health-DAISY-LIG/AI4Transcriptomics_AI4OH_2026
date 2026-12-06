@@ -24,6 +24,7 @@ Run:  uv run python scripts/step4_compare_with_paper.py
 from __future__ import annotations
 
 import matplotlib
+import numpy as np
 import pandas as pd
 
 matplotlib.use("Agg")
@@ -47,7 +48,15 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+    # Paper (Methods, "RNA-Seq analysis"): the score is the sum, over the four biomarkers, of
+    # the log2 difference from the control average. The paper uses DESeq2's rlog, which PyDESeq2
+    # does not have. Substitute: log2(CPM + 1), the same transformation as in step 2.
+    ids = gene_names.drop_duplicates("gene_name").set_index("gene_name").loc[config.BIOMARKERS, "gene_id"]
+    cpm = counts / counts.sum(axis=0) * 1e6
+    logcpm = np.log2(cpm.loc[ids.values] + 1)
+    is_control = meta["condition"] == config.REFERENCE_LEVEL
+    control_mean = logcpm.loc[:, is_control.reindex(counts.columns).values].mean(axis=1)
+    return logcpm.sub(control_mean, axis=0).sum(axis=0)
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
