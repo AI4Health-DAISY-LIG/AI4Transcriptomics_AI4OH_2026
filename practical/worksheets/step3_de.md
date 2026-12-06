@@ -14,11 +14,11 @@ Number of samples per group:
 
 | Comparison | Genes tested | padj < 0.05 | of which up | of which down |
 |------------|--------------|-------------|-------------|---------------|
-| FSHD vs Control | | | | |
-| Group 1 vs Control | | | | |
-| Group 2 vs Control | | | | |
-| Group 3 vs Control | | | | |
-| Group 4 vs Control | | | | |
+| FSHD vs Control | 19258 | 6557 | 4656 | 1901 |
+| Group 1 vs Control | 19258 | 3146 | 2772 | 374 |
+| Group 2 vs Control | 19258 | 366 | 330 | 36 |
+| Group 3 vs Control | 19258 | 3808 | 2929 | 879 |
+| Group 4 vs Control | 19258 | 9615 | 5231 | 4384 |
 
 Figures: MA plot, volcano plot, p-value histogram (in `results/step3_de/`).
 
