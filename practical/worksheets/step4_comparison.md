@@ -51,17 +51,33 @@ versions, which thresholds, which genes. Then the same items from your own
 | Filtering |Not said|>10 counts in >5 samples|IDK|
 | DE method and version |DESeq2|pyDESeq2 version 0.5.4|No|
 | Design and covariates |Not said|condition|IDK|
-| DUX4 target genes that differ in group 3 |47/54| | |
-| DUX4 target genes that differ in group 4 |54/54| | |
-| Other genes the paper highlights, and their direction |genes linked to immunity, inflammation, complement system and extracellular matrix| | |
+| DUX4 target genes that differ in group 3 |47/54|46/50|Yes, one of them must have been removed by gene filtering|
+| DUX4 target genes that differ in group 4 |54/54|50/50|Yes, I think that my gene filtering removed 4 DUX4 target genes|
+| Other genes the paper highlights, and their direction |genes linked to immunity, inflammation, complement system and extracellular matrix||IDK|
 
 ## What is missing to reproduce the paper
 
 List each missing element and classify it:
 
 - stated in the paper but not matching the deposited data;
+
+    -On GEO 10 samples in group 1 but in the paper it is said that there is 8 samples in group 1
+    -No histology score for 3 samples in the article and for 2 samples on GEO
+    -GEO ref was not corrected in the article, it is still GEOxxxxx
+
 - not stated anywhere, decided by me (say what you chose);
+
+    -key = "title" in script 2
+    -Gene filtering rule
+    -study design (I choose without batch)
+    -What does STIR+ and MRI normal mean and how to compare them
+    
+
 - stated and matching, but I could not apply it (say why).
+
+    -rlog instead of log2 + 0.5, beacause it does not exist in the library pyDESeq2
+    -I had to use pyDESeq2 instead of DESeq2 (DESeq2 is for R coding and pyDESeq2 for python)
+    -hierarchical clustering of samples in groups, I couldn't recalculate the groups myself, I had to use the groups already made by the authors
 
 ## What the design allows the paper to claim
 
@@ -69,14 +85,29 @@ The paper compares FSHD biopsies with control biopsies. List the differences
 between the two sets of biopsies other than the disease, and say for each one
 whether you could adjust for it with the deposited data.
 
--
+-Tissue sample, no I couldn't adjust because it is not said on GEO which sample comes from which muscle 
+-Batch, too hard to separate from the condition (cf PCA by batch) for me to include it in the study design
+-sex and age, no because not available for controls
+-Where the sampling was made, no because it is not said, I could only make the hypothesis based on samples name begining with -01 or -32
 
 Then take one conclusion of the paper and say how far your analysis supports it.
 
+I choose the following conclusion : "Although 10 of the FSHD muscle biopsies did not show DUX4-target gene expression, these muscles did show elevated expression of extracellular matrix, inflammation and immune response genes"
+
+In fact, when I checked in step_3 for the adjusted p-values of group1 samples for the 4 biomarkers, I saw that they were way above 0.5, so they were not differentially expressed between group1 and control. 
+
+However, I can't check if extracellular matrix, inflammation and immune response genes are in fact overexpressed in these samples and particularly in samples 01-0037 and 32-0016. 
+
 ## What I would ask the authors
 
-Three questions at most.
+-Why does the paper state 8 samples for group 1 whereas they are 10 samples for group 1 on GEO?
+-Why samples 01-0022 and 01-0022-1? 
 
 ## Choices I made and would defend
 
--
+-In script 2, I choose "key = title" so that sample 01-0022-1 wouldn't be excluded. 
+-I choose the following gene filtering ">10 counts in >5 samples" because the smallest group was composed of 5 samples, not 9. One of the consequences is that 4 DUX4 target genes were removed.
+-In script 3, I kept n_top = 2000 because there was no significant differences when I did the test for 500 and 1000. 
+-I excluded 0 sample
+-I exluded batch from my study design (PCA by batch and checked differences with my two commits on github)
+-Choose log2 + 0.5 instead of rlog because it wasn't available in the python library and still, correlation of 0.994 with deposited score
