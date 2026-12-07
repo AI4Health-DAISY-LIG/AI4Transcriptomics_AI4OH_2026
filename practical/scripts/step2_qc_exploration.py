@@ -67,6 +67,9 @@ def scatter_by(pcs: pd.DataFrame, values: pd.Series, var: str, ratio, title: str
             idx = levels == level
             ax.scatter(pcs.loc[idx, "PC1"], pcs.loc[idx, "PC2"], label=level, s=35, alpha=0.8)
         ax.legend(fontsize=7, title=var.replace("char:", ""))
+    for name, (x, y) in pcs[["PC1", "PC2"]].iterrows():
+        ax.annotate(str(name), (x, y), xytext=(3, 3), textcoords="offset points",
+                    fontsize=5, alpha=0.7)
     ax.set_xlabel(f"PC1 ({ratio[0]:.0%})")
     ax.set_ylabel(f"PC2 ({ratio[1]:.0%})")
     ax.set_title(title, fontsize=9)
