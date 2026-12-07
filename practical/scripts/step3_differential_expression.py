@@ -31,7 +31,10 @@ ALPHA = 0.05
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
+# I keep batch: batches I and II have no controls as we saw in step 1 "results/step1_audit/crosstab_batch.csv", 
+# so without it part of the batch effect would count as disease. 
+# I kept results without batch in this repository: results/step3_de/without_batch/.
+ADJUST_FOR_BATCH = True
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
