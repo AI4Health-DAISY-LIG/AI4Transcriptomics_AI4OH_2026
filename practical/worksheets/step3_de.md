@@ -62,4 +62,4 @@ FSHD vs Control (design 1):
 
 - Used the filtered matrix from step 2 and the authors' groups as they are.
 - Ran both designs to compare them.
-- Design I keep, and why: (to write)
+- Design I keep, and why: with batch, because the controls are only in batches III and IV. The tables above are without batch, to compare with the paper.
