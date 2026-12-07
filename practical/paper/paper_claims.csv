@@ -1,1 +1,33 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+C1,Fig 1 and Results,group 2 vs control,G2_vs_Control,LEUTX,up,,paper says the four biomarkers together are slightly increased
+C2,Fig 1 and Results,group 2 vs control,G2_vs_Control,KHDC1L,up,,paper says the four biomarkers together are slightly increased
+C3,Fig 1 and Results,group 2 vs control,G2_vs_Control,PRAMEF2,up,,paper says the four biomarkers together are slightly increased
+C4,Fig 1 and Results,group 2 vs control,G2_vs_Control,TRIM43,up,,paper says the four biomarkers together are slightly increased
+C5,Fig 1 and Results,group 3 vs control,G3_vs_Control,LEUTX,up,,moderate expression; 47 of 54 DUX4 genes differ
+C6,Fig 1 and Results,group 3 vs control,G3_vs_Control,KHDC1L,up,,moderate expression; 47 of 54 DUX4 genes differ
+C7,Fig 1 and Results,group 3 vs control,G3_vs_Control,PRAMEF2,up,,moderate expression; 47 of 54 DUX4 genes differ
+C8,Fig 1 and Results,group 3 vs control,G3_vs_Control,TRIM43,up,,moderate expression; 47 of 54 DUX4 genes differ
+C9,Results last section,group 4 vs control,G4_vs_Control,LEUTX,up,,all 54 DUX4 genes differ
+C10,Results last section,group 4 vs control,G4_vs_Control,KHDC1L,up,,all 54 DUX4 genes differ
+C11,Results last section,group 4 vs control,G4_vs_Control,PRAMEF2,up,,all 54 DUX4 genes differ
+C12,Results last section,group 4 vs control,G4_vs_Control,TRIM43,up,,all 54 DUX4 genes differ
+C13,Results last section,group 1 outliers vs control,G1_vs_Control,MYF5,down,,paper tested the 2 outliers; I test all of group 1
+C14,Results last section,group 1 outliers vs control,G1_vs_Control,MYOD1,down,,paper tested the 2 outliers; I test all of group 1
+C15,Fig 4,group 1 outliers vs control and groups 2 to 4,,C1QA,up,,immune and inflammation genes
+C16,Fig 4,group 1 outliers vs control and groups 2 to 4,,C1QB,up,,immune and inflammation genes
+C17,Fig 4,group 1 outliers vs control and groups 2 to 4,,C2,up,,immune and inflammation genes
+C18,Fig 4,group 1 outliers vs control and groups 2 to 4,,C3,up,,immune and inflammation genes
+C19,Fig 4,group 1 outliers vs control and groups 2 to 4,,C7,up,,immune and inflammation genes
+C20,Fig 4,group 1 outliers vs control and groups 2 to 4,,CCL18,up,,immune and inflammation genes
+C21,Fig 4,group 1 outliers vs control and groups 2 to 4,,CD44,up,,immune and inflammation genes
+C22,Fig 4,group 1 outliers vs control and groups 2 to 4,,CTLA4,up,,immune and inflammation genes
+C23,Fig 4,group 1 outliers vs control and groups 2 to 4,,TIMP1,up,,immune and inflammation genes
+C24,Fig 5,group 1 outliers vs control and groups 2 to 4,,CDKN1A,up,,extracellular matrix and other genes
+C25,Fig 5,group 1 outliers vs control and groups 2 to 4,,CIDEC,up,,extracellular matrix and other genes
+C26,Fig 5,group 1 outliers vs control and groups 2 to 4,,COL1A1,up,,extracellular matrix and other genes
+C27,Fig 5,group 1 outliers vs control and groups 2 to 4,,COL1A2,up,,extracellular matrix and other genes
+C28,Fig 5,group 1 outliers vs control and groups 2 to 4,,COL3A1,up,,extracellular matrix and other genes
+C29,Fig 5,group 1 outliers vs control and groups 2 to 4,,COMP,up,,extracellular matrix and other genes
+C30,Fig 5,group 1 outliers vs control and groups 2 to 4,,PLA2G2A,up,,extracellular matrix and other genes
+C31,Fig 5,group 1 outliers vs control and groups 2 to 4,,SAA1,up,,extracellular matrix and other genes
+C32,Fig 5,group 1 outliers vs control and groups 2 to 4,,SFRP2,up,,extracellular matrix and other genes
