@@ -1,0 +1,23 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C9,Results last section,group 4 vs control,G4_vs_Control,LEUTX,up,,all 54 DUX4 genes differ,True,8.51,4.8968e-12,True,up,True
+C10,Results last section,group 4 vs control,G4_vs_Control,KHDC1L,up,,all 54 DUX4 genes differ,True,8.94,2.3673e-19,True,up,True
+C11,Results last section,group 4 vs control,G4_vs_Control,PRAMEF2,up,,all 54 DUX4 genes differ,True,9.519,1.8109e-11,True,up,True
+C12,Results last section,group 4 vs control,G4_vs_Control,TRIM43,up,,all 54 DUX4 genes differ,True,9.386,1.1929e-14,True,up,True
+C15,Fig 4,group 1 outliers vs control and groups 2 to 4,,C1QA,up,,immune and inflammation genes,True,3.805,1.3572e-07,True,up,True
+C16,Fig 4,group 1 outliers vs control and groups 2 to 4,,C1QB,up,,immune and inflammation genes,True,4.231,1.2673e-07,True,up,True
+C17,Fig 4,group 1 outliers vs control and groups 2 to 4,,C2,up,,immune and inflammation genes,True,4.932,7.9534e-10,True,up,True
+C18,Fig 4,group 1 outliers vs control and groups 2 to 4,,C3,up,,immune and inflammation genes,True,3.212,1.3177e-07,True,up,True
+C19,Fig 4,group 1 outliers vs control and groups 2 to 4,,C7,up,,immune and inflammation genes,True,3.615,0.0021878,True,up,True
+C20,Fig 4,group 1 outliers vs control and groups 2 to 4,,CCL18,up,,immune and inflammation genes,True,8.245,6.6004e-12,True,up,True
+C21,Fig 4,group 1 outliers vs control and groups 2 to 4,,CD44,up,,immune and inflammation genes,True,2.818,9.7776e-07,True,up,True
+C22,Fig 4,group 1 outliers vs control and groups 2 to 4,,CTLA4,up,,immune and inflammation genes,True,5.341,4.7514e-09,True,up,True
+C23,Fig 4,group 1 outliers vs control and groups 2 to 4,,TIMP1,up,,immune and inflammation genes,True,3.96,1.1125e-09,True,up,True
+C24,Fig 5,group 1 outliers vs control and groups 2 to 4,,CDKN1A,up,,extracellular matrix and other genes,True,4.81,8.4758e-14,True,up,True
+C25,Fig 5,group 1 outliers vs control and groups 2 to 4,,CIDEC,up,,extracellular matrix and other genes,True,2.859,0.047232,True,up,True
+C26,Fig 5,group 1 outliers vs control and groups 2 to 4,,COL1A1,up,,extracellular matrix and other genes,True,5.1,5.4442e-17,True,up,True
+C27,Fig 5,group 1 outliers vs control and groups 2 to 4,,COL1A2,up,,extracellular matrix and other genes,True,3.681,6.067e-08,True,up,True
+C28,Fig 5,group 1 outliers vs control and groups 2 to 4,,COL3A1,up,,extracellular matrix and other genes,True,4.091,6.2699e-10,True,up,True
+C29,Fig 5,group 1 outliers vs control and groups 2 to 4,,COMP,up,,extracellular matrix and other genes,True,8.804,8.5297e-10,True,up,True
+C30,Fig 5,group 1 outliers vs control and groups 2 to 4,,PLA2G2A,up,,extracellular matrix and other genes,True,8.591,3.1905e-11,True,up,True
+C31,Fig 5,group 1 outliers vs control and groups 2 to 4,,SAA1,up,,extracellular matrix and other genes,True,7.13,1.6841e-07,True,up,True
+C32,Fig 5,group 1 outliers vs control and groups 2 to 4,,SFRP2,up,,extracellular matrix and other genes,True,6.945,1.9047e-10,True,up,True
