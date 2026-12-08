@@ -1,0 +1,12 @@
+run: with_neutro  samples: 41  genes: 19258
+
+design: ~ batch + sex + site + neutrophil_pct + condition
+samples per level: Control=9, FSHD=32
+[FSHD_vs_Control] genes tested: 19258  padj < 0.05: 874  up: 784  down: 90
+
+design: ~ batch + sex + site + neutrophil_pct + group
+samples per level: Control=9, G1=8, G2=5, G3=13, G4=6
+[G1_vs_Control] genes tested: 19258  padj < 0.05: 12  up: 12  down: 0
+[G2_vs_Control] genes tested: 19258  padj < 0.05: 473  up: 425  down: 48
+[G3_vs_Control] genes tested: 19258  padj < 0.05: 2208  up: 1765  down: 443
+[G4_vs_Control] genes tested: 19258  padj < 0.05: 6306  up: 3620  down: 2686

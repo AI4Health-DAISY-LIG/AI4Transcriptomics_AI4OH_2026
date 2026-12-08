@@ -1,0 +1,12 @@
+run: no_site  samples: 41  genes: 19258
+
+design: ~ batch + sex + condition
+samples per level: Control=9, FSHD=32
+[FSHD_vs_Control] genes tested: 19258  padj < 0.05: 1992  up: 1582  down: 410
+
+design: ~ batch + sex + group
+samples per level: Control=9, G1=8, G2=5, G3=13, G4=6
+[G1_vs_Control] genes tested: 19258  padj < 0.05: 19  up: 19  down: 0
+[G2_vs_Control] genes tested: 19258  padj < 0.05: 345  up: 315  down: 30
+[G3_vs_Control] genes tested: 19258  padj < 0.05: 4013  up: 2791  down: 1222
+[G4_vs_Control] genes tested: 19258  padj < 0.05: 7350  up: 4160  down: 3190
