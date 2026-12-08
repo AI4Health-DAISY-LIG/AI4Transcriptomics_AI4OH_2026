@@ -26,6 +26,35 @@ my_group
 3                 0  0  10  0
 4                 0  0   0  6
 [cluster] same group number: 30/34  adjusted Rand index: 0.736
+
+========== STIR MRI STATISTICS ==========
+
+Normal MRI
+Samples: 11/34 (32.4%)
+Mean ± SD: 2.15 ± 3.66
+Median [IQR]: 0.44 [-0.01–2.17]
+
+STIR+ MRI (>0)
+Samples: 23/34 (67.6%)
+Mean ± SD: 9.26 ± 6.64
+Median [IQR]: 8.50 [4.08–14.04]
+
+Mann-Whitney U test
+U statistic: 214.50
+P-value: 0.0012661
+Rank-biserial correlation: 0.696
+
+STIR+ MRI samples by cluster
+STIR+ samples with known cluster: 23
+STIR+ samples in clusters 2-4: 19
+Percentage in clusters 2-4: 82.6%
+
+Individual cluster counts:
+cluster
+1    4
+2    5
+3    8
+4    6
 [claims] Rankings saved to method_comparison_ranked.csv and method_overall_ranking.csv
   [all_available | G1_vs_Control] best=sensitivity/with_outliers (closeness=0.5335, ccc=0.5751, recall=0.0255, RMSE=1.01)
   [all_available | G2_vs_Control] best=sensitivity/no_site_with_blood (closeness=0.8334, ccc=0.9405, recall=0.5596, RMSE=0.592)

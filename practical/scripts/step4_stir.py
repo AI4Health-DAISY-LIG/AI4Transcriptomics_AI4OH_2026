@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import matplotlib
 import numpy as np
 import pandas as pd
@@ -29,51 +31,62 @@ def _assign_groups(
     return df.dropna(subset=["group"])
 
 
-def _print_group_stats(df: pd.DataFrame) -> None:
+def _group_stats(df: pd.DataFrame) -> list[str]:
     n_total = len(df)
-    print("\n========== STIR MRI STATISTICS ==========")
+    out = ["\n========== STIR MRI STATISTICS =========="]
     for name in [NORMAL, STIR_POS]:
         values = df.loc[df["group"] == name, "score"]
         percentage = 100 * len(values) / n_total if n_total else 0
-        print(f"\n{name}")
-        print(f"Samples: {len(values)}/{n_total} ({percentage:.1f}%)")
-        print(f"Mean ± SD: {values.mean():.2f} ± {values.std():.2f}")
-        print(
-            f"Median [IQR]: {values.median():.2f} "
-            f"[{values.quantile(0.25):.2f}–{values.quantile(0.75):.2f}]"
+        out.extend(
+            [
+                f"\n{name}",
+                f"Samples: {len(values)}/{n_total} ({percentage:.1f}%)",
+                f"Mean ± SD: {values.mean():.2f} ± {values.std():.2f}",
+                f"Median [IQR]: {values.median():.2f} "
+                f"[{values.quantile(0.25):.2f}–{values.quantile(0.75):.2f}]",
+            ]
         )
+    return out
 
 
-def _mann_whitney(df: pd.DataFrame) -> float:
-    """Print the test and effect size, return the p-value."""
+def _mann_whitney(df: pd.DataFrame) -> tuple[float, list[str]]:
+    """Compute the test and effect size, returning (p-value, summary lines)."""
     neg = df.loc[df["group"] == NORMAL, "score"]
     pos = df.loc[df["group"] == STIR_POS, "score"]
     if neg.empty or pos.empty:
-        print("\nMann-Whitney test not possible: one group is empty.")
-        return np.nan
+        return np.nan, ["\nMann-Whitney test not possible: one group is empty."]
 
     result = mannwhitneyu(pos, neg, alternative="two-sided")
     effect_size = 2 * result.statistic / (len(pos) * len(neg)) - 1
-    print("\nMann-Whitney U test")
-    print(f"U statistic: {result.statistic:.2f}")
-    print(f"P-value: {result.pvalue:.5g}")
-    print(f"Rank-biserial correlation: {effect_size:.3f}")
-    return result.pvalue
+    out = [
+        "\nMann-Whitney U test",
+        f"U statistic: {result.statistic:.2f}",
+        f"P-value: {result.pvalue:.5g}",
+        f"Rank-biserial correlation: {effect_size:.3f}",
+    ]
+    return result.pvalue, out
 
 
-def _print_cluster_counts(df: pd.DataFrame, cluster_col: str) -> None:
+def _cluster_counts(df: pd.DataFrame, cluster_col: str) -> list[str]:
     clusters = pd.to_numeric(df[cluster_col], errors="coerce")
     stir = df.loc[(df["group"] == STIR_POS) & clusters.notna()].copy()
     stir["cluster"] = clusters.loc[stir.index]
     n_2_4 = stir["cluster"].isin([2, 3, 4]).sum()
 
-    print("\nSTIR+ MRI samples by cluster")
-    print(f"STIR+ samples with known cluster: {len(stir)}")
-    print(f"STIR+ samples in clusters 2-4: {n_2_4}")
+    out = [
+        "\nSTIR+ MRI samples by cluster",
+        f"STIR+ samples with known cluster: {len(stir)}",
+        f"STIR+ samples in clusters 2-4: {n_2_4}",
+    ]
     if len(stir) > 0:
-        print(f"Percentage in clusters 2-4: {100 * n_2_4 / len(stir):.1f}%")
-    print("\nIndividual cluster counts:")
-    print(stir["cluster"].value_counts().sort_index())
+        out.append(f"Percentage in clusters 2-4: {100 * n_2_4 / len(stir):.1f}%")
+    out.extend(
+        [
+            "\nIndividual cluster counts:",
+            stir["cluster"].value_counts().sort_index().to_string(),
+        ]
+    )
+    return out
 
 
 def _draw(df: pd.DataFrame, p_val: float) -> tuple[plt.Figure, plt.Axes]:
@@ -141,14 +154,21 @@ def plot_stir_comparison(
     meta: pd.DataFrame,
     stir_col: str = "STIR",
     cluster_col: str | None = None,
-    save_path: str | None = None,
+    save_path: str | Path | None = None,
+    text: list[str] | None = None,
 ) -> tuple[plt.Figure, plt.Axes]:
     """Compare FSHD biomarker scores between Normal MRI and STIR+ MRI."""
     df = _assign_groups(scores, meta, stir_col)
-    _print_group_stats(df)
-    p_val = _mann_whitney(df)
+
+    stir_lines = _group_stats(df)
+    p_val, mw_lines = _mann_whitney(df)
+    stir_lines.extend(mw_lines)
+
     if cluster_col is not None:
-        _print_cluster_counts(df, cluster_col)
+        stir_lines.extend(_cluster_counts(df, cluster_col))
+
+    if text is not None:
+        text.extend(stir_lines)
 
     fig, ax = _draw(df, p_val)
     if save_path:

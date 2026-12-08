@@ -63,7 +63,9 @@ def run_score_part(
         stir_col="char:stir",
         cluster_col="my_group",
         save_path=OUT / "Stir_plot.png",
+        text=lines,
     )
+
     return lines
 
 
