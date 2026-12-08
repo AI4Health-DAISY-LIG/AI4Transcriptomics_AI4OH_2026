@@ -175,6 +175,8 @@ returns nothing is a result too: report it and say what it means.
 
 Translator is a research tool. Do not read its results as medical advice.
 
+For this fork, the [final shortlist and saved queries](worksheets/bonus_translator.md#final-genes-and-saved-queries) are recorded in the bonus worksheet.
+
 ## Two folders that stay on your machine
 
 `.gitignore` lists two folders. Git never commits what you put there.
@@ -269,12 +271,12 @@ pixi run --manifest-path r/pixi.toml Rscript r/de_reproduction.R             # T
 uv run --locked python scripts/step3_compare_published.py doc/supp          # Track A vs Tables S4-S10 (needs doc/supp)
 uv run --locked python scripts/step3_differential_expression.py               # Track B: independent DE, including the site and histology follow-up
 uv run --locked python scripts/step3_differential_expression.py --plots       # Track B: MA, volcano and p-value plots only
-# Bonus selection (needs data/raw/bonus_lists), before Step 4 Track B
-uv run --locked python scripts/bonus_select_genes.py                          # Translator genes, rule in worksheets/bonus_translator.md
+# Initial bonus candidate screen (needs data/raw/bonus_lists), before Step 4 Track B
+uv run --locked python scripts/bonus_select_genes.py                          # initial candidate screen, documented in worksheets/bonus_translator.md
 # Step 4
 pixi run --manifest-path r/pixi.toml Rscript r/score_reproduction.R          # Track A: the authors' score, groups, Figure 2, correlations
 uv run --locked python scripts/step4_compare_with_paper.py                    # course parts: Python score, paper claims
-uv run --locked python scripts/step4_track_b.py --panel                       # Track B: Translator panel genes (reads the bonus outputs)
+uv run --locked python scripts/step4_track_b.py --panel                       # Track B: initial exploratory panel (reads the screening outputs)
 pixi run --manifest-path r/pixi.toml Rscript r/vst_track_b.R                  # Track B: blind VST, selected genes
 uv run --locked python scripts/step4_track_b.py                               # Track B: alternative score, tissue state
 ```
