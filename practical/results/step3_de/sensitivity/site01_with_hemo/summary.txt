@@ -1,0 +1,12 @@
+run: site01_with_hemo  samples: 24  genes: 19258
+
+design: ~ batch + sex + hemoglobin_pct + condition
+samples per level: Control=9, FSHD=15
+[FSHD_vs_Control] genes tested: 19258  padj < 0.05: 1078  up: 929  down: 149
+
+design: ~ batch + sex + hemoglobin_pct + group
+samples per level: Control=9, G1=4, G2=3, G3=6, G4=2
+[G1_vs_Control] genes tested: 19258  padj < 0.05: 124  up: 97  down: 27
+[G2_vs_Control] genes tested: 19258  padj < 0.05: 89  up: 82  down: 7
+[G3_vs_Control] genes tested: 19258  padj < 0.05: 1578  up: 1292  down: 286
+[G4_vs_Control] genes tested: 19258  padj < 0.05: 3887  up: 2207  down: 1680

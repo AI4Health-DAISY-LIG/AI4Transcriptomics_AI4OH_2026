@@ -30,26 +30,50 @@ import config  # noqa: E402
 
 OUT = config.RESULTS / "step3_de"
 ALPHA = 0.05
-BLOOD = ["hemoglobin_pct", "neutrophil_pct"]
-FULL = ["batch", "sex", "site", *BLOOD]
-REFERENCE_RUN = {"site01_no_blood": "site01"}
+HEMOGLO = "hemoglobin_pct"
+NEUTRO = "neutrophil_pct"
+BLOOD = [HEMOGLO, NEUTRO]
+
+# Clean primary covariates (no blood cell proportions)
+BASE = [
+    "batch",
+    "sex",
+    "site",
+]
+
+REFERENCE_RUN = {
+    "with_blood": "primary",
+    "site01_with_blood": "site01",
+}
 
 
-def without(*terms: str) -> list[str]:
-    return [t for t in FULL if t not in terms]
+def without(*terms: str, base: list[str] = BASE) -> list[str]:
+    return [t for t in base if t not in terms]
+
+
+def with_terms(*terms: str, base: list[str] = BASE) -> list[str]:
+    return [*base, *terms]
 
 
 # name: (covariates, sample selection). The first run is the primary model.
 RUNS = {
-    "primary": (FULL, "inliers"),
+    # Primary & standard sensitivity runs (using clean BASE)
+    "primary": (BASE, "inliers"),
     "no_batch": (without("batch"), "inliers"),
     "no_site": (without("site"), "inliers"),
-    "no_blood": (without(*BLOOD), "inliers"),
     "site01": (without("site"), "site01"),
-    "site01_no_blood": (without("site", *BLOOD), "site01"),
-    "batch_III_IV": (FULL, "batch_III_IV"),
-    "without_32-0014": (FULL, "without_32-0014"),
-    "with_outliers": (FULL, "all"),
+    "batch_III_IV": (BASE, "batch_III_IV"),
+    "without_32-0014": (BASE, "without_32-0014"),
+    "with_outliers": (BASE, "all"),
+    # Blood covariate sensitivity runs (added on top of BASE)
+    "with_hemo": (with_terms(HEMOGLO), "inliers"),
+    "with_neutro": (with_terms(NEUTRO), "inliers"),
+    "with_blood": (with_terms(*BLOOD), "inliers"),
+    # Site vs. blood interaction/confounding checks
+    "no_site_with_blood": (with_terms(*BLOOD, base=without("site")), "inliers"),
+    "site01_with_hemo": (with_terms(HEMOGLO, base=without("site")), "site01"),
+    "site01_with_neutro": (with_terms(NEUTRO, base=without("site")), "site01"),
+    "site01_with_blood": (with_terms(*BLOOD, base=without("site")), "site01"),
 }
 
 
@@ -237,7 +261,7 @@ def main() -> None:
         out = OUT if name == "primary" else OUT / "sensitivity" / name
         out.mkdir(parents=True, exist_ok=True)
         selected = select(meta, subset)
-        sub = selected.dropna(subset=FULL)
+        sub = selected.dropna(subset=[*BASE, *BLOOD])
         dropped = selected.index.difference(sub.index)
         if len(dropped):
             print(

@@ -1,12 +1,12 @@
 run: with_outliers  samples: 43  genes: 19258
 
-design: ~ batch + sex + site + hemoglobin_pct + neutrophil_pct + condition
+design: ~ batch + sex + site + condition
 samples per level: Control=9, FSHD=34
-[FSHD_vs_Control] genes tested: 19258  padj < 0.05: 671  up: 604  down: 67
+[FSHD_vs_Control] genes tested: 19258  padj < 0.05: 403  up: 367  down: 36
 
-design: ~ batch + sex + site + hemoglobin_pct + neutrophil_pct + group
+design: ~ batch + sex + site + group
 samples per level: Control=9, G1=10, G2=5, G3=13, G4=6
-[G1_vs_Control] genes tested: 19258  padj < 0.05: 21  up: 20  down: 1
-[G2_vs_Control] genes tested: 19258  padj < 0.05: 291  up: 266  down: 25
-[G3_vs_Control] genes tested: 19258  padj < 0.05: 667  up: 590  down: 77
-[G4_vs_Control] genes tested: 19258  padj < 0.05: 3223  up: 2130  down: 1093
+[G1_vs_Control] genes tested: 19258  padj < 0.05: 22  up: 22  down: 0
+[G2_vs_Control] genes tested: 19258  padj < 0.05: 162  up: 151  down: 11
+[G3_vs_Control] genes tested: 19258  padj < 0.05: 301  up: 277  down: 24
+[G4_vs_Control] genes tested: 19258  padj < 0.05: 3620  up: 2335  down: 1285

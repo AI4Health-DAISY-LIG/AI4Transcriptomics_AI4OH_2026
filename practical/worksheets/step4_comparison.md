@@ -31,28 +31,64 @@ The main text reports 12 Spearman correlations with P-values. No correction for 
 
 ## Differential expression
 
-Summarise what the paper reports: which comparisons, which method and software
-versions, which thresholds, which genes. Then the same items from your own
-`results/`.
+**Paper.** FSHD groups are compared with controls using DESeq2 (version not stated;
+R 3.4, Bioconductor 3.5). No design formula is given, and no gene filtering
+threshold is reported.
 
-My results (padj < 0.05, claimed genes only):
+**Mine.** PyDESeq2 0.5.4 (Python 3.12.16) on raw counts, 41 samples, padj < 0.05.
+Contrasts: FSHD vs control and G1 to G4 vs control. VST is not used for the
+differential expression tests.
 
-| Contrast        | Claimed genes | Significant | Same direction as paper |
-| --------------- | ------------- | ----------- | ----------------------- |
-| FSHD vs control | 18            | 14          | 18                      |
-| G1 vs control   | 18            | 1           | 18                      |
-| G2 vs control   | 22            | 8           | 21                      |
-| G3 vs control   | 22            | 22          | 22                      |
-| G4 vs control   | 22            | 21          | 22                      |
+My baseline results on the paper's claimed genes (padj < 0.05):
 
-| Item                                     | Paper                                                                                                         | Me                                                                     | Agree?                                                                                    |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Samples used                             | 41                                                                                                            | 41                                                                     | Yes                                                                                       |
-| Filtering                                | NA                                                                                                            | min_samples=9, min_count = 10, outliers removed ("01-0037", "32-0016") | No, based on the fact that my filtering method removed target genes from the 54-gene list |
-| DE method and version                    | The paper uses DESeq2 (version not stated; R 3.4, Bioconductor 3.5) and compares FSHD groups with controls. . | VST, python 3.12.16, pydeseq2==0.5.4 see uv.lock for more details      | No                                                                                        |
-| Design and covariates                    | No design formula, covariates are stated in the main text.                                                    | ~ batch + sex + site + hemoglobin_pct + neutrophil_pct + group         | NA                                                                                        |
-| DUX4 target genes that differ in group 3 | 47/54                                                                                                         | 33/34                                                                  | Agree on the partial gene list that was not removed in QC step 2                          |
-| DUX4 target genes that differ in group 4 | 54/54                                                                                                         | 34/34                                                                  | Agree on the partial gene list that was not removed in QC step 2                          |
+| Contrast      | Claimed genes | Found in my results | Significant  | Same direction as paper |
+| ------------- | ------------- | ------------------- | ------------ | ----------------------- |
+| G1 vs control | 393           | 343                 | 8 (2.3%)     | 343/343                 |
+| G2 vs control | 303           | 291                 | 118 (40.5%)  | 291/291                 |
+| G3 vs control | 816           | 620                 | 452 (72.9%)  | 619/620                 |
+| G4 vs control | 2826          | 1874                | 1623 (86.6%) | 1872/1874               |
+
+Percentages are relative to the genes found in my results.
+
+| Item                                     | Paper                      | Me                                                                       | Agree?                                          |
+| ---------------------------------------- | -------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------- |
+| Samples used                             | 41                         | 41                                                                       | Yes                                             |
+| Filtering                                | Not reported               | min_count = 10, min_samples = 9; outliers removed ("01-0037", "32-0016") | Cannot be compared                              |
+| DE method and version                    | DESeq2, version not stated | PyDESeq2 0.5.4 (see uv.lock)                                             | Same model, different implementation            |
+| Design and covariates                    | No design formula          | Baseline: ~ batch + sex + site + group                                   | Cannot be compared                              |
+| DUX4 target genes that differ in group 3 | 47/54                      | 33/34 tested, all up                                                     | Consistent on tested genes; 20 of 54 not tested |
+| DUX4 target genes that differ in group 4 | 54/54                      | 34/34 tested, all up                                                     | Consistent on tested genes; 20 of 54 not tested |
+
+The DUX4 target counts are identical with the baseline and the `no_batch` design.
+
+### Agreement across designs
+
+14 designs (baseline and 13 sensitivity runs) were compared on the claimed genes
+tested by all of them. The closeness score is the mean of Lin's concordance on
+log2 fold change, recall of the paper's significant genes (same direction), and
+the fraction of genes with the same direction.
+
+| Design             | Rank | Closeness | Concordance | Recall |
+| ------------------ | ---- | --------- | ----------- | ------ |
+| no_batch           | 1    | 0.802     | 0.818       | 0.588  |
+| no_site            | 2    | 0.791     | 0.802       | 0.573  |
+| no_site_with_blood | 3    | 0.785     | 0.783       | 0.575  |
+| baseline           | 7    | 0.762     | 0.782       | 0.506  |
+
+The best design differs by contrast: `with_outliers` for G1, `no_site_with_blood`
+for G2, `no_site` for G3 and `no_batch` for G4. Agreement is high for G2 to G4
+(best closeness 0.84 to 0.96) and weak for G1 (0.53).
+
+Results of the closest design, `no_batch` (~ sex + site + group; FSHD vs control
+uses condition instead of group; 19,258 genes tested):
+
+| Contrast        | Samples (vs 9 controls) | padj < 0.05 | Up   | Down |
+| --------------- | ----------------------- | ----------- | ---- | ---- |
+| FSHD vs control | 32                      | 577         | 526  | 51   |
+| G1 vs control   | 8                       | 2           | 2    | 0    |
+| G2 vs control   | 5                       | 414         | 365  | 49   |
+| G3 vs control   | 13                      | 2926        | 2335 | 591  |
+| G4 vs control   | 6                       | 8255        | 4539 | 3716 |
 
 ## What is missing to reproduce the paper
 

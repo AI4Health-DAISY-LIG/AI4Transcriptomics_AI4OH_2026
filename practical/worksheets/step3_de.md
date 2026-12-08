@@ -8,103 +8,111 @@ Input matrix (which file, which filter):
 `counts_filtered.csv` (from Step 2) with outliers `32-0016` and `01-0037` removed (41 samples: 9 Controls, 32 FSHD across G1–G4; 19,258 genes).
 
 Design formula:
-Primary model (condition): `~ batch + sex + site + hemoglobin_pct + neutrophil_pct + condition`
-Primary model (subgroups): `~ batch + sex + site + hemoglobin_pct + neutrophil_pct + group`
-Sensitivity models: `no_batch`, `no_site`, `no_blood` (omitting `hemoglobin_pct` and `neutrophil_pct`), `site01`, `site01_no_blood` (benchmarked against `site01`), `batch_III_IV`, `without_32-0014`, and `with_outliers`.
+Primary model (condition): `~ batch + sex + site + condition`
+Primary model (subgroups): `~ batch + sex + site + group`
+
+Sensitivity models (13), compared with the primary model unless stated:
+
+- Removing a term: `no_batch`, `no_site`
+- Adding blood proxies: `with_hemo`, `with_neutro`, `with_blood` (both), `no_site_with_blood`
+- Changing the samples: `batch_III_IV`, `without_32-0014`, `with_outliers`
+- Site 01 only: `site01`, `site01_with_hemo`, `site01_with_neutro`, `site01_with_blood` (compared with `site01`)
 
 Covariates included and why, or why not:
 
-- **`sex` (`infer_gender`):** Top driver of PC2 in Step 2 ($\eta^2 = 0.51, p = 1.35 \times 10^{-7}$), orthogonal to disease status (`PC1` $\eta^2 = 0.058$), cleanly removing sex-linked expression variance.
-- **`batch`:** Major source of technical variance (`PC1` $\eta^2 = 0.39$, `PC2` $\eta^2 = 0.16$), included to account for batch/library-depth effects across the cohort.
-- **`site`:** Present across all 41 samples (`PC1` $\eta^2 = 0.21, p = 0.0027$); included to adjust for collection-site variation. Sensitivity runs (`no_site`, `site01`) confirmed that `site` is estimable without distorting effect directions (`0` sign flips) and improves statistical power in mild subgroups (17 vs. 8 DEGs in G1).
-- **`hemoglobin_pct` & `neutrophil_pct`:** Sample-level compositional proxies available for all 41 samples, included to control for peripheral blood and acute neutrophil contamination introduced during biopsy extraction without regressing out muscle-intrinsic pathology.
+- **`sex` (`infer_gender`):** Top driver of PC2 in Step 2 ($\eta^2 = 0.51, p = 1.35 \times 10^{-7}$), with little association with PC1 ($\eta^2 = 0.058$).
+- **`batch`:** Major source of variance (PC1 $\eta^2 = 0.39$, PC2 $\eta^2 = 0.16$), included to account for batch/library-depth effects.
+- **`site`:** Available for all 41 samples (PC1 $\eta^2 = 0.21, p = 0.0027$), included to adjust for collection-site variation. It has a large influence on the number of significant genes (FSHD vs Control: 824 with `site`, 1,992 without), but no gene significant in both models changes direction.
+- **`hemoglobin_pct` & `neutrophil_pct` (not in the primary model):** Tested as proxies for blood contamination. Adding both changes fold changes very little (`lfc_spearman` 0.958–0.997, median effect ratio 0.946–1.004), so the simpler model was kept. The number of significant genes does change (e.g. G2: 318 to 497).
 
 Covariates you wanted and could not include, and why:
 
-- **`age`:** Missing for all 9 healthy control samples, making it non-estimable in the full cohort (and within FSHD cases alone, `age` explained virtually zero global variance: `PC1` $R^2 = 0.0035, p = 0.75$; `PC2` $R^2 = 0.0077, p = 0.63$).
-- **Disease severity & imaging metrics (`fat.fraction`, `inflam`, `path.score`, `rnaseq.score`, `rnaseq.rank`, `stir`, `t1`, `active`):** Missing for healthy controls (`n = 31–32`) and strongly collinear with `condition` and subgroup severity (`PC1` $R^2 / \eta^2 = 0.21\text{–}0.66$), meaning inclusion would either drop all controls or regress out the primary biological signal of interest.
+- **`age`:** Missing for all 9 control samples, so it cannot be estimated in the full cohort. Within FSHD cases, `age` explained very little global variance (PC1 $R^2 = 0.0035, p = 0.75$; PC2 $R^2 = 0.0077, p = 0.63$).
+- **Disease severity and imaging metrics (`fat.fraction`, `inflam`, `path.score`, `rnaseq.score`, `rnaseq.rank`, `stir`, `t1`, `active`):** Missing for controls and strongly associated with disease severity (PC1 $R^2 / \eta^2 = 0.21\text{–}0.66$). Including them would drop the controls or remove the signal of interest.
 
 ## Results
 
-run: primary samples: 41 genes: 19258\
-design: `~ batch + sex + site + hemoglobin_pct + neutrophil_pct + group`
+run: primary, samples: 41, genes: 19258\
+design: `~ batch + sex + site + condition` (FSHD vs Control) and `~ batch + sex + site + group` (subgroups)
 
 Number of samples per group:\
-Control=9, FSHD=32 (Total 41).\
-Breakdown by Group for secondary analysis: Control=9, G1=8, G2=5, G3=13, G4=6.
+Control=9, FSHD=32 (total 41).\
+By group: Control=9, G1=8, G2=5, G3=13, G4=6.
 
 | Comparison         | Genes tested | padj < 0.05 | of which up | of which down |
 | ------------------ | ------------ | ----------- | ----------- | ------------- |
-| FSHD vs Control    | 19258        | 901         | 811         | 90            |
-| Group 1 vs Control | 19258        | 17          | 16          | 1             |
-| Group 2 vs Control | 19258        | 497         | 444         | 53            |
-| Group 3 vs Control | 19258        | 2233        | 1789        | 444           |
-| Group 4 vs Control | 19258        | 6392        | 3603        | 2789          |
+| FSHD vs Control    | 19258        | 824         | 747         | 77            |
+| Group 1 vs Control | 19258        | 16          | 16          | 0             |
+| Group 2 vs Control | 19258        | 318         | 290         | 28            |
+| Group 3 vs Control | 19258        | 1973        | 1604        | 369           |
+| Group 4 vs Control | 19258        | 6822        | 3897        | 2925          |
 
 Figures: MA plot, volcano plot, p-value histogram (in `results/step3_de/`).
 
-Top 10 genes by adjusted p-value for FSHD vs Control comparison, with log2 fold change:
+Top 10 genes by adjusted p-value for FSHD vs Control, with log2 fold change:
 
-| Rank | Gene Symbol | ENSG ID            | Log2FC | Padj     | Note                                                                                   |
-| ---- | ----------- | ------------------ | ------ | -------- | -------------------------------------------------------------------------------------- |
-| 1    | COMP        | ENSG00000105664.10 | 6.80   | 1.64e-07 | Cartilage Oligomeric Matrix Protein; ECM remodeling and fibrosis marker.               |
-| 2    | SPP1        | ENSG00000118785.13 | 6.44   | 4.44e-06 | Osteopontin (Secreted Phosphoprotein 1); macrophage/inflammation marker.               |
-| 3    | TNMD        | ENSG00000000005.5  | 5.53   | 4.44e-06 | Tenomodulin; tendon/ECM structural remodeling glycoprotein.                            |
-| 4    | EGR1        | ENSG00000120738.7  | 3.47   | 1.66e-05 | Early Growth Response 1; immediate-early stress/injury transcription factor.           |
-| 5    | TNC         | ENSG00000041982.15 | 3.50   | 1.66e-05 | Tenascin C; ECM glycoprotein upregulated during tissue injury/remodeling.              |
-| 6    | CTGF        | ENSG00000118523.5  | 2.30   | 1.95e-05 | Connective Tissue Growth Factor (CCN2); profibrotic signaling mediator.                |
-| 7    | EGR2        | ENSG00000122877.13 | 3.16   | 1.95e-05 | Early Growth Response 2; stress response and peripheral nerve/Schwann cell regulation. |
-| 8    | PRG4        | ENSG00000116690.12 | 4.27   | 3.64e-05 | Proteoglycan 4 (Lubricin); ECM/joint marker induced by inflammation.                   |
-| 9    | CDKN1A      | ENSG00000124762.13 | 3.21   | 6.59e-05 | p21/CIP1; cyclin-dependent kinase inhibitor, cell cycle arrest/stress.                 |
-| 10   | AREG        | ENSG00000109321.10 | 6.27   | 8.57e-05 | Amphiregulin; EGFR ligand involved in tissue repair and inflammation.                  |
+| Rank | Gene Symbol | ENSG ID            | Log2FC | Padj     | Note                                             |
+| ---- | ----------- | ------------------ | ------ | -------- | ------------------------------------------------ |
+| 1    | COMP        | ENSG00000105664.10 | 7.05   | 7.55e-08 | Cartilage oligomeric matrix protein; ECM.        |
+| 2    | TNMD        | ENSG00000000005.5  | 5.64   | 1.76e-06 | Tenomodulin; tendon-associated glycoprotein.     |
+| 3    | SPP1        | ENSG00000118785.13 | 6.40   | 6.20e-06 | Osteopontin; inflammation and tissue remodeling. |
+| 4    | TNC         | ENSG00000041982.15 | 3.62   | 6.42e-06 | Tenascin C; ECM glycoprotein induced by injury.  |
+| 5    | CTGF        | ENSG00000118523.5  | 2.30   | 1.27e-05 | CCN2; profibrotic mediator.                      |
+| 6    | EGR1        | ENSG00000120738.7  | 3.45   | 1.40e-05 | Immediate-early stress transcription factor.     |
+| 7    | CDKN1A      | ENSG00000124762.13 | 3.23   | 3.34e-05 | p21; cell cycle arrest and stress.               |
+| 8    | PRG4        | ENSG00000116690.12 | 4.29   | 3.54e-05 | Lubricin; ECM and joint proteoglycan.            |
+| 9    | EGR2        | ENSG00000122877.13 | 3.09   | 4.85e-05 | Immediate-early transcription factor.            |
+| 10   | IGSF1       | ENSG00000147255.18 | 2.87   | 6.28e-05 | Immunoglobulin superfamily membrane protein.     |
 
-_Observation:_ The top hits are dominated by **ECM/fibrotic remodeling** (COMP, TNMD, TNC, CTGF, PRG4), **inflammatory/macrophage** (SPP1, AREG), and **cellular stress/cell-cycle arrest** (EGR1, EGR2, CDKN1A) markers rather than canonical DUX4 targets (e.g., KHDC1L). This suggests that while DUX4 activation is restricted to focal bursts or specific advanced subgroups (G3/G4), the global FSHD vs Control transcriptional signature is heavily driven by secondary fibrotic remodeling and chronic stress/repair responses.
+_Observation:_ The top hits are mainly **ECM/fibrotic remodeling** (COMP, TNMD, TNC, CTGF, PRG4) and **stress or cell-cycle** genes (EGR1, EGR2, CDKN1A), with SPP1 as an inflammation-related marker. No canonical DUX4 target is in the top 10. A possible explanation is that DUX4 target activation is concentrated in some subgroups and is diluted in the pooled FSHD comparison.
 
 ## Check
 
 ### Describe the p-value histogram
 
-Each p-value histogram shows a sharp peak near 0 (reflecting true differential expression signal) followed by a flat, uniform distribution toward 1. The height of the peak near 0 scales directly with disease progression/group severity : smallest in Group 1 vs Control and largest in Group 4 vs Control.
+Each p-value histogram shows a peak near 0 (differential expression signal) followed by a roughly uniform distribution toward 1. The peak is smallest in Group 1 vs Control and largest in Group 4 vs Control.
 
 ### Run the analysis with and without batch in the design
 
-| Contrast            | Sig. (With Batch) | Sig. (Without Batch) | Up (With / Without) | Down (With / Without) | Change from Adding Batch |
+| Contrast            | Sig. (with batch) | Sig. (without batch) | Up (with / without) | Down (with / without) | Change from adding batch |
 | :------------------ | :---------------- | :------------------- | :------------------ | :-------------------- | :----------------------- |
-| **FSHD vs Control** | 901               | 358                  | 811 / 324           | 90 / 34               | +543 (+151.7%)           |
-| **G1 vs Control**   | 17                | 5                    | 16 / 4              | 1 / 1                 | +12 (+240.0%)            |
-| **G2 vs Control**   | 497               | 553                  | 444 / 492           | 53 / 61               | -56 (-10.1%)             |
-| **G3 vs Control**   | 2,233             | 2,703                | 1,789 / 2,174       | 444 / 529             | -470 (-17.4%)            |
-| **G4 vs Control**   | 6,392             | 8,185                | 3,603 / 4,408       | 2,789 / 3,777         | -1,793 (-21.9%)          |
+| **FSHD vs Control** | 824               | 577                  | 747 / 526           | 77 / 51               | +247 (+42.8%)            |
+| **G1 vs Control**   | 16                | 2                    | 16 / 2              | 0 / 0                 | +14 (+700%)              |
+| **G2 vs Control**   | 318               | 414                  | 290 / 365           | 28 / 49               | -96 (-23.2%)             |
+| **G3 vs Control**   | 1,973             | 2,926                | 1,604 / 2,335       | 369 / 591             | -953 (-32.6%)            |
+| **G4 vs Control**   | 6,822             | 8,255                | 3,897 / 4,539       | 2,925 / 3,716         | -1,433 (-17.4%)          |
 
-Including `batch` in the model shifts the number of significant genes in opposite directions depending on the comparison:
+Adding `batch` changes the number of significant genes in opposite directions:
 
-- **Global FSHD vs Control & G1:** Adding `batch` _increases_ statistical power, raising significant DEGs from 358 to 901 in FSHD vs Control (and from 5 to 17 in G1 vs Control) by absorbing unexplained technical variance across sequencing batches. Notably, top hits such as _COMP_ ($padj$: $2.78\times 10^{-6} \to 1.64\times 10^{-7}$), _EGR1_ ($6.86\times 10^{-4} \to 1.66\times 10^{-5}$), and _PRG4_ ($1.08\times 10^{-3} \to 3.64\times 10^{-5}$) become substantially stronger, and _SPP1_ emerges as the #2 hit ($padj = 4.44\times 10^{-6}$).
-- **Subgroups G2–G4:** Adding `batch` _reduces_ significant DEG counts by ~10–22% (e.g., 8,185 down to 6,392 in G4 vs Control), removing false positives caused by partial confounding between sequencing batches and more severe disease subgroups.
+- **FSHD vs Control and G1:** more significant genes with `batch`, consistent with `batch` absorbing residual variance.
+- **G2 to G4:** fewer significant genes with `batch`. This may reflect overlap between batch and disease group, but the counts alone do not show that the lost genes are false positives.
+
+No gene significant in both models changes direction (`lfc_spearman` 0.944–0.981).
 
 ### Group 1 vs control analysis
 
-Under the primary subgroup design (`~ batch + sex + site + hemoglobin_pct + neutrophil_pct + group`, comparing `Control=9` vs `G1=8` across 19,258 tested genes):
+Under `~ batch + sex + site + group` (9 controls vs 8 G1), **16 genes** have padj < 0.05, all upregulated (824 genes in the pooled FSHD vs Control comparison):
 
-- **Differentially expressed genes (`padj < 0.05`):** **17 genes** total (**16 upregulated**, **1 downregulated**), compared to 901 DEGs in the overall `FSHD_vs_Control` model (`~ batch + sex + site + hemoglobin_pct + neutrophil_pct + condition`, `Control=9` vs `FSHD=32`):
-  - **16 upregulated:** _MTND6P4_ ($\log_2\text{FC} = 4.67, padj = 0.0068$), _COMP_ ($5.22, 0.0068$), _TNC_ ($2.69, 0.0107$), _PRG4_ ($3.97, 0.0107$), _EGR2_ ($2.63, 0.0107$), _EGR1_ ($2.83, 0.0107$), _KERA_ ($5.57, 0.0142$), _APLN_ ($1.73, 0.0152$), _TNMD_ ($4.43, 0.0152$), _PHYKPL_ ($0.54, 0.0172$), _SERP2_ ($1.48, 0.0172$), _NR4A2_ ($2.37, 0.0223$), _CTGF_ ($1.83, 0.0396$), _TCEAL7_ ($1.89, 0.0412$), _DNER_ ($3.23, 0.0440$), and _EPB41L3_ ($1.32, 0.0496$).
-  - **1 downregulated:** _MTRNR2L1_ ($\log_2\text{FC} = -6.95, padj = 0.0068$).
+_MTND6P4_ ($\log_2\text{FC} = 4.73$, padj 0.0031), _TNC_ (2.71, 0.0031), _COMP_ (5.26, 0.0045), _EGR1_ (2.84, 0.0095), _PRG4_ (3.93, 0.0126), _TNMD_ (4.48, 0.0126), _SERP2_ (1.55, 0.0126), _EGR2_ (2.56, 0.0204), _KERA_ (4.98, 0.0255), _CTGF_ (1.83, 0.0335), _NR4A2_ (2.40, 0.0338), _TCEAL7_ (1.89, 0.0391), _FOS_ (3.10, 0.0423), _RP11-259G18.3_ (6.64, 0.0439), _EPB41L3_ (1.32, 0.0472), _CDKN1A_ (2.53, 0.0496).
 
-- **Robustness across sensitivity analyses:**
-  - Across all sensitivity runs (`no_batch`, `no_site`, `no_blood`, `site01`, `site01_no_blood` vs. `site01`, `batch_III_IV`, `without_32-0014`, `with_outliers`), **zero shared DEGs ever reverse direction** (`shared_opposite_direction = 0` across all 40 comparisons), and **100% of the top 100 reference-ranked genes maintain identical fold-change direction** (`top_same_direction = 100/100`).
-  - Both genome-wide rank correlations (`lfc_spearman` $= 0.909\text{–}0.963$ across full-cohort models; $0.972$ for `site01_no_blood` vs. `site01`) and effect-size magnitudes (`median_effect_ratio` $= 0.865\text{–}1.055$) remain highly stable in `G1_vs_Control`.
-  - Removing `32-0014` retains **17/17** primary DEGs while expanding G1 DEGs to 45 (`median_effect_ratio = 1.049`), confirming the signature is not driven by an outlier or covariate artifact.
+**Robustness across sensitivity analyses:**
 
-- **Biological & Technical Interpretation:**
-  - **Earliest subclinical FSHD remodeling (primary interpretation):** Rather than active _DUX4_ target bursts or overt inflammation (which emerge in G2–G4), G1 muscle exhibits a reproducible early signature of extracellular matrix remodeling (_COMP_, _TNC_, _CTGF_, _PHYKPL_), myogenic/angiogenic adaptation (_TCEAL7_, _APLN_), and mitochondrial stress (_MTRNR2L1_). This is the same results that were explained by the authors and are from their supplementary 4 table.
-  - **Non-disease factors that may still modulate effect sizes:**
-    1. **Anatomical micro-sampling & connective tissue proportion:** Even after adjusting for anatomical `site`, subtle needle-biopsy variation in depth or proximity to fascia/myotendinous junctions can enrich for resident tenogenic/cartilage ECM transcripts (_KERA_, _TNMD_, _COMP_, _PRG4_).
-    2. **Ex vivo ischemia & biopsy excision stress:** Mechanical excision and brief delays before flash-freezing rapidly induce immediate-early transcription factors (_EGR1_, _EGR2_, _NR4A2_) within minutes of sampling.
-    3. **Pre-biopsy physical activity / mechanical loading:** Routine exertion prior to clinic visits transiently elevates angiogenic (_APLN_), immediate-early (_EGR1_, _NR4A2_), and matrix-turnover (_TNC_, _CTGF_) transcripts.
-    4. **Unmodeled clinical/demographic covariates:** Differences in age (not included in the model), habitual activity levels, or NSAID/medication use between G1 patients and healthy volunteers.
+- No gene significant in both a sensitivity run and its reference reverses direction, and all top 100 reference genes keep the same direction.
+- Fold changes are fairly stable (`lfc_spearman` 0.756–0.967, median effect ratio 0.874–1.146 against the primary model). The lowest correlations are in the site 01 runs, which have only 4 G1 samples.
+- The **list of significant genes is not stable**: G1 counts range from 2 (`no_batch`) to 146 (`batch_III_IV`). Of the 16 primary genes, 2 remain significant in `no_batch`, 10 in `no_site`, 14 in `without_32-0014`, 15 in `with_outliers` and 16 in `batch_III_IV`.
+
+**Biological and technical interpretation:**
+
+- The G1 genes suggest early extracellular matrix remodeling (_COMP_, _TNC_, _CTGF_, _PRG4_) and a stress or immediate-early response (_EGR1_, _EGR2_, _FOS_, _NR4A2_). This is a hypothesis given the small number of genes and their sensitivity to the model.
+- Non-disease factors that may contribute:
+  1. **Biopsy location:** proximity to fascia or tendon can enrich for tendon and ECM transcripts (_KERA_, _TNMD_, _COMP_, _PRG4_).
+  2. **Biopsy handling:** excision stress and delay before freezing can induce immediate-early genes (_EGR1_, _EGR2_, _FOS_, _NR4A2_).
+  3. **Physical activity before biopsy:** exercise can raise immediate-early and matrix-turnover transcripts.
+  4. **Unmodeled covariates:** age, habitual activity or medication.
 
 ## Decisions I made
 
-- **Adopted the full covariate-adjusted models (`~ batch + sex + site + hemoglobin_pct + neutrophil_pct + condition` and `+ group`) as the primary design:** Adjusting for `batch`, `site`, and sample-level blood/immune composition proxies (`hemoglobin_pct`, `neutrophil_pct`) alongside `sex` suppressed technical and batch-driven inflation in severe subgroups (reducing G4 DEGs from 8,185 in `no_batch` to 6,392) while increasing statistical power to detect consistent disease signal in the global `FSHD_vs_Control` comparison (increasing significant DEGs from 358 to 901).
-- **Retained outlier exclusions (`32-0016` and `01-0037`) from Step 2:** Kept the filtered 41-sample dataset (`9` Controls, `32` FSHD; `19,258` expressed genes) to prevent extreme sample outliers from inflating gene-wise dispersion estimates in PyDESeq2, while verifying via the `with_outliers` run that excluding them does not distort fold-change directions (`lfc_spearman` $= 0.942\text{–}0.996$, `0` sign flips).
-- **Evaluated both global (`condition`) and severity-stratified (`group`: G1–G4) contrasts:** Modeling subgroups separately captured the monotonic escalation of transcriptomic remodeling across disease stages (**G1: 17** $\rightarrow$ **G2: 497** $\rightarrow$ **G3: 2,233** $\rightarrow$ **G4: 6,392** DEGs) that is otherwise masked in a pooled FSHD comparison.
-- **Anchored conclusions on cross-model concordance rather than a single specification:** Benchmarking across 9 sensitivity models (`no_batch`, `no_site`, `no_blood`, `site01`, `site01_no_blood`, `batch_III_IV`, `without_32-0014`, `with_outliers`) demonstrated **zero directional reversals** among shared DEGs (`shared_opposite_direction = 0`), **100% sign concordance** across the top 100 reference genes, and high genome-wide rank correlations (`lfc_spearman` $= 0.909\text{–}0.999$ across full-cohort models), confirming that the core biological findings are robust to model specification.
+- **Primary design `~ batch + sex + site + condition` (or `+ group`):** adjusts for the main technical and demographic sources of variance. Blood proxies were left to sensitivity runs because they change fold changes very little.
+- **Excluded outliers `32-0016` and `01-0037` (from Step 2):** in the `with_outliers` run, fold-change ranking stays similar (`lfc_spearman` 0.919–0.998) with no direction reversals, but far fewer genes are significant in some contrasts (G3: 1,973 to 301).
+- **Tested both pooled (`condition`) and severity-stratified (`group`) contrasts:** the number of significant genes rises from G1 to G4 (16, 318, 1,973, 6,822), which the pooled comparison does not show.
+- **Based conclusions on direction and effect size across models:** across 13 sensitivity runs there are no direction reversals among shared significant genes. Significance counts depend strongly on the model (G3: 301 to 4,013), so individual genes near the threshold should be interpreted with caution.
