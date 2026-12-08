@@ -38,6 +38,7 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     # only the count columns whose name equals a GEO sample_id. If a column has no match,
     # find out which biopsy it is and decide: rename it, or leave it out and say why.
     key = "title"
+    #key = "char:sample_id" if "char:sample_id" in samples. columns else "title"
     meta = samples.set_index(key).reindex(counts.columns)
     missing = meta["condition"].isna()
     if missing.any():
@@ -112,7 +113,7 @@ def main() -> None:
     # log2 CPM and PCA on the most variable genes.
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
-    n_top = len(logcpm)  # TODO(student): does the choice of n_top change the picture?
+    n_top = 2000  # TODO(student): does the choice of n_top change the picture?
     top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)
