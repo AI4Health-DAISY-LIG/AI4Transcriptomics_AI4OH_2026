@@ -101,7 +101,6 @@ from pydeseq2.ds import DeseqStats  # noqa: E402
 import config  # noqa: E402
 
 OUT = config.RESULTS / "step3_de" / "track_b"
-ALPHA = 0.05
 GZIP = {"method": "gzip", "mtime": 0}  # byte-stable gzip output on reruns
 REF = config.REFERENCE_LEVEL
 MAIN = "~ batch + sex + condition"
@@ -151,7 +150,6 @@ ROBUSTNESS_FITS = PLANNED_FITS + ["rochester"]
 INFO_FITS = ["ladder_none", "rochester_norefit"]
 SCORE_CHECKS = ["score_nosex", "score_all34", "score_omit_32_0006", "score_omit_01_0025"]
 SCORE_TABLE = "de_score_slope.csv.gz"
-AUTOSOMES = [f"chr{i}" for i in range(1, 23)]
 PLOT_FITS = {"primary", "ladder_none", "ladder_batch"}
 TABLE = "de_FSHD_vs_Control.csv.gz"
 
@@ -255,8 +253,8 @@ def preflight(x: pd.DataFrame, meta: pd.DataFrame) -> list[str]:
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str, out) -> None:
     """MA and volcano plots, each with the full scale (left) and a zoom (right): a few
     low-count features with extreme fold changes would otherwise squeeze every other point.
-    The zoom spans the fold changes of the genes with padj < ALPHA; points outside it are
-    counted in the panel. Red = padj < ALPHA; the ten genes with the smallest padj labelled."""
+    The zoom spans the fold changes of the genes with padj < config.ALPHA; points outside it are
+    counted in the panel. Red = padj < config.ALPHA; the ten genes with the smallest padj labelled."""
     label = res["gene_name"].fillna(res.index.to_series())
     lfc = res["log2FoldChange"]
     limit = 1.05 * float(sig["log2FoldChange"].abs().max()) if len(sig) else float(lfc.abs().max())
@@ -277,7 +275,7 @@ def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str, out) -> None:
 
     def legend(ax):
         ax.scatter([], [], s=8, c="lightgrey", label="other genes")
-        ax.scatter([], [], s=8, c="tab:red", label=f"padj < {ALPHA}")
+        ax.scatter([], [], s=8, c="tab:red", label=f"padj < {config.ALPHA}")
         ax.legend(fontsize=6, loc="lower right")
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.8))
@@ -292,7 +290,7 @@ def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str, out) -> None:
             ax.set_title(f"zoom on ±{limit:.1f}", fontsize=9)
             ax.text(0.01, 0.01, ma_note, transform=ax.transAxes, fontsize=6, va="bottom")
         else:
-            ax.set_title(f"MA plot, full scale ({len(sig)} genes with padj < {ALPHA})", fontsize=9)
+            ax.set_title(f"MA plot, full scale ({len(sig)} genes with padj < {config.ALPHA})", fontsize=9)
         if not zoom:   # one legend, on the full-scale panel, clear of the zoom's note
             legend(ax)
     fig.tight_layout()
@@ -319,7 +317,7 @@ def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str, out) -> None:
                             textcoords="data", fontsize=6, ha="right", va="center",
                             arrowprops=dict(arrowstyle="-", lw=0.4, color="0.5"))
         else:
-            ax.set_title(f"volcano plot, full scale ({len(sig)} genes with padj < {ALPHA})",
+            ax.set_title(f"volcano plot, full scale ({len(sig)} genes with padj < {config.ALPHA})",
                          fontsize=9)
         if not zoom:   # one legend, on the full-scale panel, clear of the zoom's note
             legend(ax)
@@ -405,7 +403,7 @@ def run_fit(name: str, x: pd.DataFrame, meta: pd.DataFrame, annot: pd.DataFrame)
         contrasts = [(f"{level}_vs_{ref}", [factor, level, ref])
                      for level, ref in pairs + EXTRA_CONTRASTS.get(name, [])]
     for tag, contrast in contrasts:
-        stats = DeseqStats(dds, contrast=contrast, alpha=ALPHA, quiet=True)
+        stats = DeseqStats(dds, contrast=contrast, alpha=config.ALPHA, quiet=True)
         stats.summary()
         res = annot.reindex(stats.results_df.index).join(stats.results_df)
         if factor == "score":
@@ -416,14 +414,14 @@ def run_fit(name: str, x: pd.DataFrame, meta: pd.DataFrame, annot: pd.DataFrame)
             res = res.join(convergence)
         res = res.sort_values("padj")
         res.to_csv(out / f"de_{tag}.csv.gz", float_format="%.6g", index_label="gene_id")
-        sig = res[res["padj"] < ALPHA]
+        sig = res[res["padj"] < config.ALPHA]
         n_up = int((sig["log2FoldChange"] > 0).sum())
         cooks_na = int((res["pvalue"].isna() & (res["baseMean"] > 0)).sum())
         filtered = int((res["pvalue"].notna() & res["padj"].isna()).sum())
         lines.append(
             f"  {tag}: finite p-value {int(res['pvalue'].notna().sum())}, finite padj "
             f"{int(res['padj'].notna().sum())}, Cook's-filtered {cooks_na}, independently "
-            f"filtered {filtered}; padj < {ALPHA}: {len(sig)} "
+            f"filtered {filtered}; padj < {config.ALPHA}: {len(sig)} "
             f"(up {n_up}, down {len(sig) - n_up}); also |log2FC| >= 1: "
             f"{int((sig['log2FoldChange'].abs() >= 1).sum())}, >= 2: "
             f"{int((sig['log2FoldChange'].abs() >= 2).sum())}"
@@ -442,7 +440,7 @@ def robustness() -> list[str]:
         return [f"robustness: skipped, fits not run yet: {', '.join(missing)}"]
     tables = {f: pd.read_csv(OUT / f / TABLE, index_col=0) for f in needed}
     primary = tables["primary"]
-    sig = primary[primary["padj"] < ALPHA]
+    sig = primary[primary["padj"] < config.ALPHA]
     table = sig[["gene_name", "chromosome", "gene_type", "baseMean", "log2FoldChange", "padj"]].copy()
     table = table.rename(columns={"log2FoldChange": "lfc_primary", "padj": "padj_primary"})
     for f in ROBUSTNESS_FITS + INFO_FITS:
@@ -453,13 +451,13 @@ def robustness() -> list[str]:
         table[f"holds_{f}"] = ok
     table["robust_planned"] = table[[f"holds_{f}" for f in PLANNED_FITS]].all(axis=1)
     table["robust_with_rochester"] = table["robust_planned"] & table["holds_rochester"]
-    table["autosomal"] = table["chromosome"].isin(AUTOSOMES)
+    table["autosomal"] = table["chromosome"].isin(config.AUTOSOMES)
     table["biomarker"] = table["gene_name"].isin(config.BIOMARKERS)
     table.to_csv(OUT / "robustness.csv.gz", float_format="%.6g", index_label="gene_id",
                  compression=GZIP)
 
     omit = tables["omit_32_0016"]
-    only = omit.index[(omit["padj"] < ALPHA) & ~(primary["padj"].reindex(omit.index) < ALPHA)]
+    only = omit.index[(omit["padj"] < config.ALPHA) & ~(primary["padj"].reindex(omit.index) < config.ALPHA)]
     cols = ["log2FoldChange", "lfcSE", "dispersion", "padj"]
     masked = (omit.loc[only, ["gene_name", "chromosome"] + cols]
               .join(primary.loc[only, cols], lsuffix="_without_32_0016", rsuffix="_primary"))
@@ -468,13 +466,13 @@ def robustness() -> list[str]:
     comparison = []
     for f in ROBUSTNESS_FITS + INFO_FITS:
         other = tables[f]
-        in_primary = primary["padj"] < ALPHA
-        in_other = other["padj"].reindex(primary.index) < ALPHA
+        in_primary = primary["padj"] < config.ALPHA
+        in_other = other["padj"].reindex(primary.index) < config.ALPHA
         paired = sig.index
         comparison.append({
             "fit": f,
             "finite_padj": int(other["padj"].notna().sum()),
-            "significant": int((other["padj"] < ALPHA).sum()),
+            "significant": int((other["padj"] < config.ALPHA).sum()),
             "both": int((in_primary & in_other).sum()),
             "primary_only": int((in_primary & ~in_other).sum()),
             "fit_only": int((~in_primary & in_other).sum()),
@@ -489,7 +487,7 @@ def robustness() -> list[str]:
     comparison.to_csv(OUT / "sensitivity_comparison.csv", index=False)
 
     autosomal = table["autosomal"]
-    return [f"robustness: {len(table)} genes with padj < {ALPHA} in primary; robust (planned five) "
+    return [f"robustness: {len(table)} genes with padj < {config.ALPHA} in primary; robust (planned five) "
             f"{int(table['robust_planned'].sum())} "
             f"({int((table['robust_planned'] & autosomal).sum())} on chr1-22); with Rochester "
             f"{int(table['robust_with_rochester'].sum())} "
@@ -501,7 +499,7 @@ def robustness() -> list[str]:
             f"{int(table['holds_rochester'].sum())}; reported only: ~ condition "
             f"{int(table['holds_ladder_none'].sum())}, Rochester without Cook's replacement "
             f"{int(table['holds_rochester_norefit'].sum())}",
-            f"sensitive to 32-0016 (padj < {ALPHA} only without it): {len(masked)}",
+            f"sensitive to 32-0016 (padj < {config.ALPHA} only without it): {len(masked)}",
             "paired comparison with primary (genes significant in primary for ratios):",
             comparison.to_string(index=False)]
 
@@ -513,7 +511,7 @@ def batch_overlap() -> list[str]:
     missing = [f for f, path in paths.items() if not path.exists()]
     if missing:
         return [f"batch overlap: skipped, not run yet: {', '.join(missing)}"]
-    sig = {f: set(pd.read_csv(path, index_col=0).query("padj < @ALPHA").index)
+    sig = {f: set(pd.read_csv(path, index_col=0).query("padj < @config.ALPHA").index)
            for f, path in paths.items()}
     none, batch = sig["ladder_none"], sig["ladder_batch"]
     row = {"without_batch": len(none), "with_batch": len(batch), "both": len(none & batch),
@@ -533,7 +531,7 @@ def score_robustness() -> list[str]:
         return [f"score robustness: skipped, not run yet: {', '.join(missing)}"]
     tables = {f: pd.read_csv(path, index_col=0) for f, path in paths.items()}
     slopes = tables["score"]
-    sig = slopes[slopes["padj"] < ALPHA]
+    sig = slopes[slopes["padj"] < config.ALPHA]
     table = sig[["gene_name", "chromosome", "gene_type", "baseMean", "log2FoldChange",
                  "lfc_span", "padj"]].rename(columns={"log2FoldChange": "slope"}).copy()
     for f in SCORE_CHECKS:
@@ -545,11 +543,11 @@ def score_robustness() -> list[str]:
     table["lfc_g4_vs_g1"] = g4
     table["holds_g4_vs_g1"] = g4.notna() & (np.sign(g4) == np.sign(sig["log2FoldChange"]))
     table["robust_b"] = table[[c for c in table.columns if c.startswith("holds_")]].all(axis=1)
-    table["autosomal"] = table["chromosome"].isin(AUTOSOMES)
+    table["autosomal"] = table["chromosome"].isin(config.AUTOSOMES)
     table.to_csv(OUT / "score_robustness.csv.gz", float_format="%.6g", index_label="gene_id",
                  compression=GZIP)
     big = table["lfc_span"].abs() >= 1
-    return [f"score (view B): {len(table)} genes with padj < {ALPHA}; robust "
+    return [f"score (view B): {len(table)} genes with padj < {config.ALPHA}; robust "
             f"{int(table['robust_b'].sum())}; robust with |log2FC across the span| >= 1 "
             f"{int((table['robust_b'] & big).sum())}; holds without sex "
             f"{int(table['holds_score_nosex'].sum())}, all 34 {int(table['holds_score_all34'].sum())}"
@@ -575,7 +573,7 @@ def main() -> None:
             for table in sorted((OUT / name).glob("de_*.csv.gz")):
                 res = pd.read_csv(table, index_col=0)
                 tag = table.name.removeprefix("de_").removesuffix(".csv.gz")
-                plots(res, res[res["padj"] < ALPHA], tag, OUT / name)
+                plots(res, res[res["padj"] < config.ALPHA], tag, OUT / name)
                 print(f"redrawn: {name}/{tag}")
         return
     if not args.no_fit:  # --no-fit reads only the saved fit tables, not the counts

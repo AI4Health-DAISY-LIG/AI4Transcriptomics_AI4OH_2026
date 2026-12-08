@@ -46,7 +46,6 @@ import matplotlib.pyplot as plt  # noqa: E402
 import config  # noqa: E402
 
 OUT = config.RESULTS / "step4_comparison"
-ALPHA = 0.05
 DE = config.RESULTS / "step3_de"
 NOTES: list[str] = []          # extra summary lines written by biomarker_score()
 
@@ -183,16 +182,20 @@ def compare_claims(res: pd.DataFrame, claims: pd.DataFrame, symbol_to_id: dict[s
             rows.append({**c.to_dict(), "gene_id": g, "found_in_my_results": False})
             continue
         h = lookup.loc[g]
-        my_dir = "up" if h["log2FoldChange"] > 0 else "down"
+        effect = h["log2FoldChange"]
+        my_dir = None
+        if pd.notna(effect) and np.isfinite(effect) and effect != 0:
+            my_dir = "up" if effect > 0 else "down"
+        paper_dir = str(c.get("direction_in_paper", "")).strip().lower()
         rows.append({
             **c.to_dict(),
             "gene_id": g,
             "found_in_my_results": True,
-            "my_log2FC": round(float(h["log2FoldChange"]), 3),
+            "my_log2FC": round(float(effect), 3) if pd.notna(effect) else None,
             "my_padj": h["padj"],
-            "my_significant": bool(h["padj"] < ALPHA) if pd.notna(h["padj"]) else False,
+            "my_significant": bool(h["padj"] < config.ALPHA) if pd.notna(h["padj"]) else False,
             "my_direction": my_dir,
-            "direction_agrees": my_dir == str(c.get("direction_in_paper", "")).strip().lower(),
+            "direction_agrees": my_dir == paper_dir if my_dir is not None else None,
         })
     return pd.DataFrame(rows)
 
@@ -271,7 +274,7 @@ def main() -> None:
         found = table[table["found_in_my_results"]]
         summary += [
             f"[{tag}] claimed genes: {len(table)}  found in my results: {len(found)}",
-            f"[{tag}] significant in my results (padj < {ALPHA}): {int(found.get('my_significant', pd.Series(dtype=bool)).sum())}",
+            f"[{tag}] significant in my results (padj < {config.ALPHA}): {int(found.get('my_significant', pd.Series(dtype=bool)).sum())}",
             f"[{tag}] same direction as the paper: {int(found.get('direction_agrees', pd.Series(dtype=bool)).sum())}",
         ]
     if not claims.empty:   # Figures 4 and 5 only: their 18 genes

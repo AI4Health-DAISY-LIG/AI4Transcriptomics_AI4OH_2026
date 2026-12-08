@@ -43,8 +43,6 @@ import step3_differential_expression as de
 LISTS = config.RAW / "bonus_lists"
 OUT = config.RESULTS / "bonus" / "translator"
 TRACK_B = config.RESULTS / "step3_de" / "track_b"
-ALPHA = 0.05
-AUTOSOMES = [f"chr{i}" for i in range(1, 23)]
 IEG_ALIASES = {"CCN1": "CYR61", "CCN2": "CTGF"}       # GENCODE v24 still uses the old names
 COMPOSITION = {"HBA1", "HBA2", "HBB", "HBD", "HBE1", "HBG1", "HBG2", "HBM", "HBQ1", "HBZ",
                "ADIPOQ", "LEP", "PLIN1", "PLIN4", "CIDEA", "CIDEC", "FABP4",
@@ -78,7 +76,7 @@ def reference_lists() -> dict[str, set[str]]:
 def flags(table: pd.DataFrame, lists: dict[str, set[str]]) -> pd.DataFrame:
     name = table["gene_name"].fillna("")
     out = pd.DataFrame(index=table.index)
-    out["autosomal"] = table["chromosome"].isin(AUTOSOMES)
+    out["autosomal"] = table["chromosome"].isin(config.AUTOSOMES)
     out["protein_coding"] = table["gene_type"] == "protein_coding"
     out["biomarker"] = name.isin(config.BIOMARKERS)
     out["immediate_early"] = name.isin(lists["immediate_early"])
@@ -112,7 +110,7 @@ class Influence:
                                   metadata=m[["batch", "sex", "condition"]],
                                   design=de.MAIN, refit_cooks=True, quiet=True)
             dds.deseq2()
-            stats = de.DeseqStats(dds, contrast=["condition", "FSHD", de.REF], alpha=ALPHA,
+            stats = de.DeseqStats(dds, contrast=["condition", "FSHD", de.REF], alpha=config.ALPHA,
                                   quiet=True)
             stats.summary()
             self.fits[sample] = stats.results_df["log2FoldChange"]
@@ -158,7 +156,7 @@ def top10_by_run(runs: dict[str, pd.DataFrame], size_col: str, lists: dict[str, 
     ranks = {}
     for run, table in runs.items():
         f = flags(table, lists)
-        ok = (table["padj"] < ALPHA) & (table[size_col].abs() >= 1) & f["autosomal"] & \
+        ok = (table["padj"] < config.ALPHA) & (table[size_col].abs() >= 1) & f["autosomal"] & \
             f["protein_coding"] & ~f["biomarker"] & ~f["immediate_early"] & ~f["composition"]
         ranks[run] = pd.Series(range(1, int(ok.sum()) + 1),
                                index=ranked(table[ok], "padj", "stat").index)
@@ -276,9 +274,9 @@ def main() -> None:
     a["score_slope"] = score["log2FoldChange"]
     a["score_padj"] = score["padj"]
     a["robust_with_rochester"] = robust_a["robust_with_rochester"].reindex(a.index).fillna(False)
-    a["follows_score"] = (a["score_padj"] < ALPHA) & \
+    a["follows_score"] = (a["score_padj"] < config.ALPHA) & \
         (np.sign(a["score_slope"]) == np.sign(a["log2FoldChange"]))
-    initial_a = a[(a["padj"] < ALPHA) & (a["log2FoldChange"].abs() >= 1)
+    initial_a = a[(a["padj"] < config.ALPHA) & (a["log2FoldChange"].abs() >= 1)
                   & a["robust_with_rochester"].astype(bool) & a["follows_score"]
                   & a["autosomal"] & a["protein_coding"] & ~a["biomarker"]
                   & ~a["immediate_early"] & ~a["composition"]]
@@ -307,7 +305,7 @@ def main() -> None:
     b["primary_log2FC"] = primary["log2FoldChange"]
     b["primary_padj"] = primary["padj"]
     b["g4_vs_g1_log2FC"] = g4g1["log2FoldChange"]
-    initial_b = b[(b["padj"] < ALPHA) & (b["lfc_span"].abs() >= 1) & b["robust_b"]
+    initial_b = b[(b["padj"] < config.ALPHA) & (b["lfc_span"].abs() >= 1) & b["robust_b"]
                   & b["autosomal"] & b["protein_coding"] & ~b["biomarker"]
                   & ~b["immediate_early"] & ~b["composition"]]
     eligible_b = ranked(initial_b[~initial_b["known_regulator"]], "padj", "stat")

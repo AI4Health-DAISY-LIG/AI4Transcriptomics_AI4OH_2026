@@ -9,6 +9,10 @@ RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 RESULTS = ROOT / "results"
 
+# Shared adjusted-p-value threshold and human chromosome labels used in the Python analyses.
+ALPHA = 0.05
+AUTOSOMES = [f"chr{i}" for i in range(1, 23)]
+
 # Series-level supplementary files on GEO. The raw gene counts are the input of the Python
 # steps 2 and 3; the R object feeds the replay and reproduction scripts in r/.
 COUNTS_FILE = "GSE115650_biopsy_genecounts.csv.gz"          # raw counts, 1.6 MB

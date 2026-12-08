@@ -55,7 +55,6 @@ import config  # noqa: E402
 OUT = config.RESULTS / "step4_comparison" / "track_b"
 DE = config.RESULTS / "step3_de" / "track_b"
 BONUS = config.RESULTS / "bonus" / "translator"
-ALPHA = 0.05
 N_BOOT = 5000
 SEED = 20261124
 ENDPOINTS = {"stir": "char:stir", "t1": "char:t1", "fat_fraction": "char:fat.fraction",
@@ -88,7 +87,7 @@ def build_panel() -> pd.DataFrame:
     rows = []
     for gene, where in sources.items():
         name = primary.loc[gene, "gene_name"]
-        p_sig = primary.loc[gene, "padj"] < ALPHA
+        p_sig = primary.loc[gene, "padj"] < config.ALPHA
         if gene in yao or gene in known or name.startswith(FAMILIES):
             status = "left out: known DUX4 target, regulator or family member"
         elif p_sig and not robust_a.get(gene, False):
@@ -97,7 +96,7 @@ def build_panel() -> pd.DataFrame:
             status = "left out: fails the View B robustness rule"
         else:
             status = "panel"
-        follows = (score.loc[gene, "padj"] < ALPHA and g4g1.loc[gene, "padj"] < ALPHA
+        follows = (score.loc[gene, "padj"] < config.ALPHA and g4g1.loc[gene, "padj"] < config.ALPHA
                    and (not p_sig or np.sign(score.loc[gene, "log2FoldChange"])
                         == np.sign(primary.loc[gene, "log2FoldChange"])))
         rows.append({"gene_id": gene, "gene_name": name, "status": status,
