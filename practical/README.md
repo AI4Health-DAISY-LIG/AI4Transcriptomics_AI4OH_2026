@@ -213,10 +213,24 @@ uv run python scripts/step3_differential_expression.py
 uv run python scripts/step4_compare_with_paper.py
 ```
 
-For running additional step2 filtering analysis
+For running additional scripts:
+
+### step2 filtering analysis
 
 ```bash
 uv run python scripts/step2_view_genes_filtering_effects.py
+```
+
+### adding genes in the paper_claims.csv
+
+Because the paper claims has been already saved in the repository, there no need to do this step.
+
+If you want to do it you must have an empty `paper_claims.csv` file before running the script.
+
+Downloads manually the additional files provided with the study and saved them in the folder `/raw/ddpy364_supp`.
+
+```bash
+uv run python scripts/read_additional_table_files.py
 ```
 
 The four scripts run as they are, in a few minutes on a laptop. Commit your
@@ -243,12 +257,20 @@ practical/
 |   |-- config.py                                  accession, files, condition column, variables
 |   |-- infer_sex.py                               Infer sample sex from XIST and Y-chromosome gene expression (used in step1)
 |   |-- norm_before_pca.py                         normalisation rlog and vst (used in step2)
+|   |-- read_additional_table_files.py             Parse and load supplementary tables from the paper/GEO
 |   |-- step1_fetch_and_audit.py
 |   |-- step2_qc_exploration.py
 |   |-- step2_view_genes_filtering_effects.py      See filtering effects to predict the best min_count to use (used in step2)
 |   |-- step3_differential_expression.py
+|   |-- step4_claims.py                            Evaluate specific claims made in the reference paper
+|   |-- step4_common.py                            Shared utilities and constants for step 4 scripts
 |   |-- step4_compare_with_paper.py
 |   |-- step4_fshd_clustering.py                   Clustering each sample based on the 4 biomarkers
+|   |-- step4_metrics.py                           Compute comparison and concordance metrics against paper results
+|   |-- step4_ranking.py                           Compare gene rankings and overlap with published lists
+|   |-- step4_score.py                             Compute biomarker/disease expression scores per sample
+|   |-- step4_stir.py                              STIR-related status/inflammation analysis against paper findings
+|   |-- step4_targets.py                           Evaluate DUX4 54 target gene expression profiles
 |   |-- helpers/
 |       |-- statistics.py                          Some statistics functions to better analysed the crosstabs results
 |-- results/                                       tables and figures the scripts write, one folder per step
@@ -256,6 +278,7 @@ practical/
 |-- paper/                                         links to the paper, paper_claims.csv
 |-- data/                                          NOT in git: downloads and derived tables
 `-- doc/                                           NOT in git: the paper, your notes, your report
+
 ```
 
 ## Before you trust a result
