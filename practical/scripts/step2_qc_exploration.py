@@ -35,8 +35,10 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     counts = pd.read_csv(config.RAW / config.COUNTS_FILE, index_col=0)
     samples = pd.read_csv(AUDIT / "sample_table.csv")
     # TODO(student): read results/step1_audit/counts_header_check.txt first. This join keeps
-    # only the count columns whose name equals a GEO sample_id. If a column has no match,
-    # find out which biopsy it is and decide: rename it, or leave it out and say why.
+    # only the count columns whose name equals a GEO sample_i column has no match,
+    # find out which biopsy it is and decide: rename it, or leave it out and say why.d. If a
+    
+    #Use GEO title because all 43 count column match The sample_id field does not match sample 01-0022-1.no sample needs to be excluded.
     key = "title"
     meta = samples.set_index(key).reindex(counts.columns)
     missing = meta["condition"].isna()
@@ -79,7 +81,7 @@ def main() -> None:
     meta = meta.loc[counts.columns]
     print(f"counts: {counts.shape[0]} genes x {counts.shape[1]} samples")
 
-    # Library sizes
+    # Library sizes, nb total de comptage par biopsy
     lib = counts.sum(axis=0)
     colors = meta["condition"].map({"Control": "tab:blue", "FSHD": "tab:red"})
     fig, ax = plt.subplots(figsize=(12, 4))
@@ -98,8 +100,31 @@ def main() -> None:
     # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
     min_count = 10
     min_samples = int(meta["condition"].value_counts().min())
+    
+    # Comparaison different filtering
+    # Load gene names
+    gene_names = pd.read_csv(config.GENE_NAMES)
+    for threshold in [5, 10, 20]:
+        keep_test = (counts >= threshold).sum(axis=1) >= min_samples
+        print("Threshold:", threshold)
+        print("Genes kept:", keep_test.sum())
+
+    # Check the four biomarkers
+        for gene in config.BIOMARKERS:
+            gene_ids = gene_names[gene_names["gene_name"] == gene]["gene_id"]
+        
+            for gene_id in gene_ids:
+                if gene_id in counts.index:
+                    n_samples = (counts.loc[gene_id] >= threshold).sum()
+
+                    if n_samples >= min_samples:
+                        print(gene, n_samples, "samples - Kept")
+                    else:
+                        print(gene, n_samples, "samples - Removed")
+    
     keep = (counts >= min_count).sum(axis=1) >= min_samples
     filtered = counts.loc[keep]
+    
     (OUT / "gene_filter.txt").write_text(
         f"rule: >= {min_count} counts in >= {min_samples} samples\n"
         f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n",
@@ -112,7 +137,27 @@ def main() -> None:
     # log2 CPM and PCA on the most variable genes.
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
+    
+        # Test PCA with 1000, 2000 and 5000 genes
+    for n in [1000, 2000, 5000]:
+
+        top_genes = logcpm.var(axis=1).sort_values(ascending=False).index[:n]
+        X = logcpm.loc[top_genes].T
+
+        pca = PCA(n_components=2)
+        scores = pca.fit_transform(X)
+
+        pcs = pd.DataFrame(scores, index=X.index, columns=["PC1", "PC2"])
+        ratio = pca.explained_variance_ratio_
+
+        print("Number of genes:", n)
+        print("PC1:", round(ratio[0] * 100, 2))
+        print("PC2:", round(ratio[1] * 100, 2))
+
+        scatter_by(pcs, meta["condition"], "condition",ratio, f"PCA with {n} genes",OUT / f"pca_test_{n}.png")
+    
     n_top = 2000  # TODO(student): does the choice of n_top change the picture?
+    
     top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)
@@ -138,3 +183,20 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# analyse : 
+#plus le seuil augmente, plus le nombre de gènes conservés diminue.
+
+#Test de 3 seuils  5, 10 et 20 :
+# 5 : 21606 genes les 4 biomarqueurs sont gardés
+# 10 : 19258 genes les 4 biomarqueurs sont gardés
+# 20 : 17255 genes mais on perd LEUTX
+
+# Test PCA avec 1000, 2000 et 5000 gene
+# 1000 : PC1 = 61.80%, PC2 = 13.17%
+# 2000 : PC1 = 63.86%, PC2 = 11.17%
+# 5000 : PC1 = 64.67%, PC2 = 9.01%
+# Les graphique restent similaire
+# Les contrôles sont regrouper et les FSHD plus disperser
+# On retrouve aussi les 2 points isolés dans les 3 PCA.
+# Donc je garde 2000 gènes, car passer à 5000 ne change pas vraiment la structure du graphique.
