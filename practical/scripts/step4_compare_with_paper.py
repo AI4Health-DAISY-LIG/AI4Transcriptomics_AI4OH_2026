@@ -35,7 +35,35 @@ OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
 
 
-def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
+def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series:
+
+#using log2(CPM + 1)
+    import numpy as np
+
+    biomarkers = config.BIOMARKERS
+
+    # Mapping
+    symbol_to_id = (
+        gene_names.drop_duplicates("gene_name")
+        .set_index("gene_name")["gene_id"]
+    )
+    gene_ids = symbol_to_id.loc[biomarkers].tolist()
+
+    # Convert raw counts to counts per million (CPM)
+    library_sizes = counts.sum(axis=0)
+    cpm = counts.div(library_sizes, axis=1) * 1_000_000
+    log_expr = np.log2(cpm.loc[gene_ids] + 1)
+
+    # Calculate mean expression of each gene in controls
+    conditions = meta.reindex(counts.columns)["condition"]
+    control_mean = log_expr.loc[:, conditions.eq("Control")].mean(axis=1)
+
+    # Sum differences from the control mean
+    score = log_expr.subtract(control_mean, axis=0).sum(axis=0)
+    score.name = "my_biomarker_score"
+
+    return score
+
     """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
 
     counts      raw counts, genes (GENCODE ids) x samples
@@ -47,7 +75,7 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+    #return None
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:

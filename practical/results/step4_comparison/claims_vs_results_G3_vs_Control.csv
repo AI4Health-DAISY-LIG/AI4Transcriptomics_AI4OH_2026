@@ -1,0 +1,5 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+B1,DUX4,Group 3 vs Control,G3_vs_Control,LEUTX,up,,DUX4 biomarker,True,5.234,9.7888e-05,True,up,True
+B2,DUX4,Group 3 vs Control,G3_vs_Control,KHDC1L,up,,DUX4 biomarker,True,6.623,1.0841e-10,True,up,True
+B3,DUX4,Group 3 vs Control,G3_vs_Control,PRAMEF2,up,,DUX4 biomarker,True,7.234,1.1232e-06,True,up,True
+B4,DUX4,Group 3 vs Control,G3_vs_Control,TRIM43,up,,DUX4 biomarker,True,6.001,1.3429e-06,True,up,True
