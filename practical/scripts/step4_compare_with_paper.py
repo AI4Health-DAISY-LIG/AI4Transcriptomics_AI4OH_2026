@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import matplotlib
 import pandas as pd
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -47,7 +48,19 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+    counts_cpm = counts / counts.sum(axis=0) * 1_000_000
+    logcpm = np.log2(counts_cpm + 1)
+
+    symbol_to_id = dict(zip(
+        gene_names["gene_name"],
+        gene_names["gene_id_noversion"],
+    ))
+
+    gene_ids = [symbol_to_id[g] for g in config.BIOMARKERS
+                if g in symbol_to_id]
+
+    available = [g for g in gene_ids if g in logcpm.index]
+    return logcpm.loc[available].mean(axis=0)
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:

@@ -1,2 +1,19 @@
-[score] biomarker_score() is not written yet: part A skipped
+[score] Spearman of my score with the deposited variables:
+    variable  n  spearman
+rnaseq.score  0       NaN
+        stir  0       NaN
+      active  0       NaN
+      inflam  0       NaN
+  path.score  0       NaN
+ rnaseq.rank  0       NaN
+fat.fraction  0       NaN
+          t1  0       NaN
+[score] my score by authors' group (0 = control): min, median, max
+                 count  min  median  max
+deposited_group                         
+0                    0  NaN     NaN  NaN
+1                    0  NaN     NaN  NaN
+2                    0  NaN     NaN  NaN
+3                    0  NaN     NaN  NaN
+4                    0  NaN     NaN  NaN
 [claims] paper/paper_claims.csv has no gene rows yet: part B skipped
