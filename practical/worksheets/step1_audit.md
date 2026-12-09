@@ -94,7 +94,7 @@ Read the paper's description of the cohort and of the controls. List the
 variables the paper describes that you cannot find in the GEO record.
 
 The paper reports the clinical severity score (CSS), genotype information and the specific muscle biopsied that are not included in samples and GEO.
--
+
 
 ## FAIR score
 
@@ -105,6 +105,4 @@ R6: A reader can tell which deposited file feeds which figure of the paper.
 The files are named by data type, but the deposit does not map each figure to its input files.
 
 ## Decisions I made
-Using 'title' to match the count columns.
-?
--
+Using 'title' to match the count columns to keep 43 samples.

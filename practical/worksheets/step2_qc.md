@@ -26,11 +26,10 @@ In the scipt of paper, they also kept genes with greater than 20 counts across a
 
 Figures (in `results/step2_qc/`):
 
-- PCA coloured by condition: 
+- PCA coloured by condition: ?
 - PCA coloured by each technical variable: 
 - PCA coloured by the authors' group (`rnaseq.rank`): 
 
-?link
 
 Name the variable that separates the samples on PC1, then on PC2: the condition,
 a technical variable, the authors' group, or none you can name. Give the variance

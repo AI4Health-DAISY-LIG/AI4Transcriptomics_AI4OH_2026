@@ -64,4 +64,4 @@ Differences in the muscles sampled, age, sex might account for the differences. 
 
 ## Decisions I made
 
--?
+I used ~ batch + group for the group comparisons and ~ batch + condition for the pooled comparison

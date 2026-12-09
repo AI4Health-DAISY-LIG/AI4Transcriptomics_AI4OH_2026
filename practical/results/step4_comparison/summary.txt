@@ -16,4 +16,12 @@ deposited_group
 2                    5   3.22    6.16   6.95
 3                   13  12.48   19.12  25.07
 4                    6  28.32   31.66  35.99
-[claims] paper/paper_claims.csv has no gene rows yet: part B skipped
+[G1_vs_Control] claimed genes: 2  found in my results: 2
+[G1_vs_Control] significant in my results (padj < 0.05): 2
+[G1_vs_Control] same direction as the paper: 2
+[G3_vs_Control] claimed genes: 4  found in my results: 4
+[G3_vs_Control] significant in my results (padj < 0.05): 4
+[G3_vs_Control] same direction as the paper: 4
+[G4_vs_Control] claimed genes: 4  found in my results: 4
+[G4_vs_Control] significant in my results (padj < 0.05): 4
+[G4_vs_Control] same direction as the paper: 4
