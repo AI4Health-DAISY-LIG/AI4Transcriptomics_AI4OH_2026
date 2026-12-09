@@ -1,0 +1,4 @@
+min_count,min_samples,genes_before,genes_retained,genes_removed,percentage_retained
+5,9,27506,21606,5900,78.55
+10,9,27506,19258,8248,70.01
+20,9,27506,17255,10251,62.73
