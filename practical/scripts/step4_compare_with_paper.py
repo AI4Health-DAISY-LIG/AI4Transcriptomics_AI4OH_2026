@@ -50,49 +50,30 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     """
     from pydeseq2.dds import DeseqDataSet
 
-    # 1. Estimate the VST from all genes with counts so its trend is not based on only four targets.
-    sample_meta = meta.reindex(counts.columns)
-    if sample_meta["condition"].isna().any():
-        raise ValueError("Every sample in counts must have a condition in metadata.")
+    # 1. Fit VST on all genes with at least one read.
+    expressed = counts.loc[counts.sum(axis=1) > 0]
+    x = expressed.T.round().astype(int)
+    sample_meta = meta.loc[x.index, ["condition"]]
 
-    expressed = counts.loc[counts.gt(0).any(axis=1)]
-    if expressed.empty:
-        raise ValueError("No expressed genes found in the count matrix.")
-    sample_counts = expressed.T.round().astype(int)
-    dds = DeseqDataSet(
-        counts=sample_counts,
-        metadata=sample_meta[["condition"]],
-        design="~ condition",
-        quiet=True,)
+    dds = DeseqDataSet(counts=x, metadata=sample_meta, design="~ condition", quiet=True)
     dds.vst(use_design=False)
-    vst = pd.DataFrame(
-        dds.layers["vst_counts"], index=sample_counts.index, columns=sample_counts.columns)
+    vst = pd.DataFrame(dds.layers["vst_counts"], index=x.index, columns=x.columns)
 
-    # 2. Match the four paper gene symbols to the versioned GENCODE IDs in the count table.
-    annotations = gene_names.loc[
-        gene_names["gene_name"].isin(config.BIOMARKERS), ["gene_name", "gene_id"]]
-    repeated_symbols = annotations.loc[
-        annotations["gene_name"].duplicated(keep=False), "gene_name"].unique()
-    if len(repeated_symbols):
-        raise ValueError(f"Biomarker symbols map to multiple IDs: {repeated_symbols.tolist()}")
+    # 2. Select the four biomarkers.
+    name_to_id = dict(zip(gene_names["gene_name"], gene_names["gene_id"]))
+    ids = [name_to_id[gene] for gene in config.BIOMARKERS]
+    bio = vst[ids]
 
-    name_to_id = dict(zip(annotations["gene_name"], annotations["gene_id"]))
-    missing_symbols = [symbol for symbol in config.BIOMARKERS if symbol not in name_to_id]
-    if missing_symbols:
-        raise ValueError(f"No gene ID found for biomarker(s): {missing_symbols}")
-    ids = [name_to_id[symbol] for symbol in config.BIOMARKERS]
-    missing_ids = [gene_id for gene_id in ids if gene_id not in vst.columns]
-    if missing_ids:
-        raise ValueError(f"Biomarker gene ID(s) are absent from counts: {missing_ids}")
+    # 3. Subtract each gene's control mean and add the four differences.
+    controls = sample_meta["condition"] == config.REFERENCE_LEVEL
+    if not controls.any():
+        raise ValueError("No control samples found.")
 
-    # 3. Centre each target on its control mean and add the four centred values per sample.
-    biomarker_vst = vst[ids]
-    control_samples = sample_meta.index[
-        sample_meta["condition"] == config.REFERENCE_LEVEL]
-    if control_samples.empty:
-        raise ValueError(f"No samples found for reference condition {config.REFERENCE_LEVEL!r}.")
-    centred = biomarker_vst - biomarker_vst.loc[control_samples].mean(axis=0)
-    return centred.sum(axis=1).reindex(counts.columns)
+    control_mean = bio.loc[controls].mean(axis=0)
+    diff = bio - control_mean
+    score = diff.sum(axis=1)
+
+    return score
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
