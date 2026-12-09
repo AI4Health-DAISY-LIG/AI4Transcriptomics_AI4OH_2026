@@ -1,3 +1,7 @@
-rule: >= 10 counts in >= 9 samples
-genes before: 27506
-genes after: 19198
+Gene filtering rule:
+At least 10 counts in at least 9 samples.
+
+Genes before filtering: 27506
+Genes after filtering: 19258
+Genes removed: 8248
+Percentage retained: 70.01%

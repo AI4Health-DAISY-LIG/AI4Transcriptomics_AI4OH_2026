@@ -38,6 +38,11 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     # TODO(student): read results/step1_audit/counts_header_check.txt first. This join keeps
     # only the count columns whose name equals a GEO sample_id. If a column has no match,
     # find out which biopsy it is and decide: rename it, or leave it out and say why.
+    
+    #correcting a sample name that was not matching the GEO record (columns without a GEO record: 01-0022-1, GEO records without a column: 01-0022)
+    samples.loc[samples["gsm"] == "GSM3186680", "char:sample_id"] = "01-0022-1"
+
+
     key = "char:sample_id" if "char:sample_id" in samples.columns else "title"
     meta = samples.set_index(key).reindex(counts.columns)
     missing = meta["condition"].isna()
@@ -100,19 +105,47 @@ def main() -> None:
     min_count = 10
     min_samples = int(meta["condition"].value_counts().min())
     keep = (counts >= min_count).sum(axis=1) >= min_samples
+
+        # Check the four biomarkers from the paper.
+    print("\nBiomarker filtering assessment:")
+
+    for gene in config.BIOMARKERS:
+        if gene in counts.index:
+            status = "RETAINED" if gene in filtered.index else "FILTERED OUT"
+            print(f"{gene}: {status}")
+        else:
+            print(f"{gene}: NOT FOUND in count matrix")
     filtered = counts.loc[keep]
+    # (OUT / "gene_filter.txt").write_text(
+    #     f"rule: >= {min_count} counts in >= {min_samples} samples\n"
+    #     f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n",
+    #     encoding="utf-8",
+    # )
+    # print(f"genes kept: {len(filtered)} / {len(counts)}")
+    # filtered.to_csv(config.PROCESSED / "counts_filtered.csv")
+    # meta.to_csv(config.PROCESSED / "metadata.csv")
+
+        # Save filtering information.
     (OUT / "gene_filter.txt").write_text(
-        f"rule: >= {min_count} counts in >= {min_samples} samples\n"
-        f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n",
+        f"Gene filtering rule:\n"
+        f"At least {min_count} counts in at least {min_samples} samples.\n\n"
+        f"Genes before filtering: {len(counts)}\n"
+        f"Genes after filtering: {len(filtered)}\n"
+        f"Genes removed: {len(counts) - len(filtered)}\n"
+        f"Percentage retained: {len(filtered) / len(counts) * 100:.2f}%\n",
         encoding="utf-8",
     )
-    print(f"genes kept: {len(filtered)} / {len(counts)}")
+
+    print(f"Genes kept: {len(filtered)} / {len(counts)}")
+
     filtered.to_csv(config.PROCESSED / "counts_filtered.csv")
     meta.to_csv(config.PROCESSED / "metadata.csv")
 
     # log2 CPM and PCA on the most variable genes.
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
+
+
     #n_top = 2000  # TODO(student): does the choice of n_top change the picture?
     n_top_values = [500, 1000, 2000, 5000]
     # top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
@@ -125,7 +158,6 @@ def main() -> None:
     # pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
     #     OUT / "pca_variance.csv", index=False)
     # pcs.to_csv(OUT / "pca_scores.csv")
-    n_top_values = [500, 1000, 2000, 5000]
 
     for n_top in n_top_values:
         top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
