@@ -20,13 +20,13 @@ deposited_group
 [FSHD_vs_Control] significant in my results (padj < 0.05): 18
 [FSHD_vs_Control] same direction as the paper: 18
 [G1_vs_Control] claimed genes: 18  found in my results: 18
-[G1_vs_Control] significant in my results (padj < 0.05): 17
+[G1_vs_Control] significant in my results (padj < 0.05): 13
 [G1_vs_Control] same direction as the paper: 18
 [G2_vs_Control] claimed genes: 18  found in my results: 18
-[G2_vs_Control] significant in my results (padj < 0.05): 6
+[G2_vs_Control] significant in my results (padj < 0.05): 4
 [G2_vs_Control] same direction as the paper: 18
 [G3_vs_Control] claimed genes: 22  found in my results: 22
-[G3_vs_Control] significant in my results (padj < 0.05): 22
+[G3_vs_Control] significant in my results (padj < 0.05): 19
 [G3_vs_Control] same direction as the paper: 22
 [G4_vs_Control] claimed genes: 22  found in my results: 22
 [G4_vs_Control] significant in my results (padj < 0.05): 22
