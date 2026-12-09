@@ -37,8 +37,15 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     # TODO(student): read results/step1_audit/counts_header_check.txt first. This join keeps
     # only the count columns whose name equals a GEO sample_id. If a column has no match,
     # find out which biopsy it is and decide: rename it, or leave it out and say why.
-    key = "char:sample_id" if "char:sample_id" in samples.columns else "title"
+    key = "title"
     meta = samples.set_index(key).reindex(counts.columns)
+    #the counts_header_check.txt shows that 43 count columns macth the GEO database by title,
+    #but only 42 of them match by char:sample_id, where 01-0022-1 = unmacthed count column,
+    #01-0022 = unmatched GEO sample_id. These two unmatches must be verified before changing the join 
+    #so maybe these two labelings != same biopsy
+
+    #so after the check => GEO confirms that the title has the mentioned sample_id
+    #hence, the title can be used to consider the sample
     missing = meta["condition"].isna()
     if missing.any():
         print(f"[warn] {missing.sum()} count column(s) dropped, no GEO record under that name: "
