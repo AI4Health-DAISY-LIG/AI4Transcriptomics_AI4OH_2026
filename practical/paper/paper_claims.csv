@@ -1,1 +1,9 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+B1,DUX4,Group 3 vs Control,G3_vs_Control,LEUTX,up,,DUX4 biomarker
+B2,DUX4,Group 3 vs Control,G3_vs_Control,KHDC1L,up,,DUX4 biomarker
+B3,DUX4,Group 3 vs Control,G3_vs_Control,PRAMEF2,up,,DUX4 biomarker
+B4,DUX4,Group 3 vs Control,G3_vs_Control,TRIM43,up,,DUX4 biomarker
+B5,DUX4,Group 4 vs Control,G4_vs_Control,LEUTX,up,,DUX4 biomarker
+B6,DUX4,Group 4 vs Control,G4_vs_Control,KHDC1L,up,,DUX4 biomarker
+B7,DUX4,Group 4 vs Control,G4_vs_Control,PRAMEF2,up,,DUX4 biomarker
+B8,DUX4,Group 4 vs Control,G4_vs_Control,TRIM43,up,,DUX4 biomarker
