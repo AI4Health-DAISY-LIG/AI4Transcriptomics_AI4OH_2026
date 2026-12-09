@@ -28,6 +28,8 @@ import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from pydeseq2.preprocessing import deseq2_norm
 
 import config  # noqa: E402
 
@@ -47,7 +49,33 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+
+    # Find the four biomarker rows using the gene annotation.
+    names_by_id = gene_names.set_index("gene_id_noversion")["gene_name"]
+    gene_ids = counts.index.str.split(".", n=1).str[0]
+    symbols = gene_ids.map(names_by_id.to_dict())
+    is_marker = symbols.isin(config.BIOMARKERS)
+
+    marker_counts = counts.loc[is_marker].copy()
+    marker_counts.index = symbols[is_marker]
+
+    # Estimate one size factor per sample using all genes.
+    _, size_factors = deseq2_norm(counts.T)
+
+    # Normalize the four biomarkers and take log2.
+    marker_normalized = marker_counts.div(size_factors, axis=1)
+    marker_log = np.log2(marker_normalized + 0.5)
+
+    # Subtract each gene's control mean and sum the four differences.
+    control_ids = meta.index[meta["condition"] == config.REFERENCE_LEVEL]
+
+    print(marker_counts.loc[:, control_ids].to_string())  # print the counts of the four biomarkers for control samples
+
+    control_mean = marker_log.loc[:, control_ids].mean(axis=1)
+    differences = marker_log.sub(control_mean, axis=0)
+
+    return differences.loc[config.BIOMARKERS].sum(axis=0)
+    
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
