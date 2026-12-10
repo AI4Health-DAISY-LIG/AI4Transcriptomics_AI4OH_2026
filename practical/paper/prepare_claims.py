@@ -1,14 +1,14 @@
 import pandas as pd
 
-g3 = pd.read_excel("paper/Supplemental Table S8.xlsx",
+g3 = pd.read_excel("doc/Supplemental Table S8.xlsx",
                    sheet_name="All biomarkers statistics",
                    index_col=0)
 
-g4 = pd.read_excel("paper/Supplemental Table S10.xlsx",
+g4 = pd.read_excel("doc/Supplemental Table S10.xlsx",
                    sheet_name="All biomarkers statistics",
                    index_col=0)
 
-g1 = pd.read_excel("paper/Supplemental Table S5.xlsx",
+g1 = pd.read_excel("doc/Supplemental Table S5.xlsx",
                    header=1,
                    index_col=0)
 
@@ -27,8 +27,8 @@ def prepare_table(table, group, source):
     claims["comparison"] = group + " vs Control"
     claims["my_contrast"] = group + "_vs_Control"
     claims["direction_in_paper"] = [
-    "up" if fc > 0 else "down" if fc < 0 else "unchanged"
-    for fc in table["log2FoldChange"]
+        "up" if fc > 0 else "down" if fc < 0 else "unchanged"
+        for fc in table["log2FoldChange"]
     ]
     claims["value_in_paper"] = table["log2FoldChange"].values
     claims["notes"] = table["gene_name"].values
