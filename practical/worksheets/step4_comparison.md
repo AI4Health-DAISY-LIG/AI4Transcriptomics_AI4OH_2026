@@ -16,11 +16,13 @@ The paper uses rlog-transformed expression values. I used VST instead because th
 |------|--------------|-----|--------|
 | Biopsies in groups 1, 2, 3 and 4 |10, 5, 13 and 6 |10, 5, 13 and 6 |Yes |
 | My score against the deposited score (Spearman) |Deposited score in GEO |0.996 (n = 34) |Yes |
-| Biomarker expression in the controls |Very low expression |Very low counts, with a maximum of 3 counts per biomarker |yes |
-| STIR-positive biopsies that express DUX4 targets |20/23 (87%)	 |20/23 (87%) |yes |
-| Mean score in MRI-normal and in STIR-positive muscles |1.4 (SD 2.4) and 7.7 (SD 5.7) |Deposited score: 1.8 (SD 2.9) and 7.7 (SD 5.9). My score: 2.4 and 10.0 |Similar pattern, but different values |
+| Biomarker counts in the controls |Very low expression |Very low counts, with a maximum of 3 counts per biomarker |yes |
+| STIR-positive biopsies classified in groups 2–4 |20/23 (87%) |20/23 (87%) |Yes |
+| Mean score in MRI-normal and in STIR-positive muscles |Deposited score: 1.4 (SD 2.4) and 7.7 (SD 5.7) |Deposited score: 1.38 (SD 2.58) and 7.67 (SD 5.85). My VST-based score: 1.71 (SD 3.54) and 10.03 (SD 7.05) |Close pattern; deposited values closely match |
 | Score against STIR rating (Spearman) |0.61 |0.577 |similar |
 | Score against pathology score (Spearman) |0.63 |0.571 |similar |
+
+I initially defined MRI-normal biopsies using STIR = 0 alone. However, this included one biopsy with an abnormal T1 score (STIR = 0, T1 = 3), which increased the mean deposited score. I therefore used both STIR = 0 and T1 = 0 to define MRI-normal biopsies. This gave a mean deposited score of 1.38 (SD 2.58), close to the paper's 1.4 (SD 2.4). The STIR-positive group also showed similar values to the paper. This suggests that the initial difference was mainly due to the definition of MRI-normal biopsies.
 
 The paper gives several of its correlations a p-value. Count the correlations it
 reports, and say whether the authors corrected for that number.
@@ -34,19 +36,25 @@ versions, which thresholds, which genes. Then the same items from your own
 
 The paper compared FSHD samples with controls, as well as each of the four FSHD groups with controls. It also looked separately at the two Group 1 outliers.
 
+I did not reproduce the separate analysis of the two Group 1 outliers; my Group 1 comparison included all 10 samples.
+
 The authors used DESeq2 for differential expression and GOSeq for enrichment analysis. They report using R 3.4 and Bioconductor 3.5. In the supplementary tables, the reported genes were selected using an adjusted p-value below 0.05 and a log2 fold-change threshold of 2.
 
-`results/`.
+For RNA-seq processing, the authors filtered unqualified reads, removed Illumina universal adapters using Trimmomatic 0.32, and aligned the reads to the human reference genome (hg38) using TopHat 2.1.0 and Bowtie2 2.2.6. Gene features and annotation were based on GENCODE v24.
+
 
 | Item | Paper | Me | Agree? |
 |------|-------|-----|--------|
 | Samples used |34 FSHD and 9 controls |34 FSHD and 9 controls |yes |
-| Filtering |Not clear |At least 10 counts in at least 9 samples. I kept 19,258 genes out of 27,506 |Different (The paper's supplementary DE tables use an adjusted p-value below 0.05 and a log2 fold-change threshold of 2. In my analysis, I used an adjusted p-value below 0.05 without requiring a minimum fold change of 2.) |
+| Filtering | Not clearly specified | At least 10 counts in at least 9 samples. I kept 19,258 genes out of 27,506. | Cannot compare directly |
+| DE significance threshold | Adjusted p-value < 0.05 and log2 fold change threshold of 2 | Adjusted p-value < 0.05, without a minimum fold-change threshold | Different |
 | DE method and version |DESeq2, R 3.4, Bioconductor 3.5 |PyDESeq2 0.5.4 |same method, different implementation |
 | Design and covariates |not clear |I used batch + condition and batch + group for the main analysis |Not comparable |
 | DUX4 target genes that differ in group 3 |Four biomarkers are increased |All four are significantly increased |yes |
 | DUX4 target genes that differ in group 4 |Four biomarkers are increased |All four are significantly increased | yes|
 | Other genes the paper highlights, and their direction |Immune and extracellular-matrix-related genes are increased; MYF5 and MYOD1 are decreased in the two outliers |All 18 highlighted genes (Figure 4: C1QA, C1QB, C2, C3, C7, CCL18, CD44, CTLA4 and TIMP1. Figure 5: CDKN1A, CIDEC, COL1A1, COL1A2, COL3A1, COMP, PLA2G2A, SAA1 and SFRP2.) are increased in the overall FSHD comparison. 13/18 are significant in G1, 4/18 in G2, 15/18 in G3 and 18/18 in G4 |in general agree |
+
+For G1, neither of the two claimed genes was significant in my analysis (padj < 0.05), and only one showed the same direction as reported in the paper. In contrast, all four claimed genes in G3 and G4 were significant and showed the same direction as the paper.
 
 ## What is missing to reproduce the paper
 
@@ -69,6 +77,7 @@ List each missing element and classify it:
 
 . The paper uses rlog, while I used VST because it was available in my workflow.
 . The paper uses DESeq2, while I used PyDESeq2 0.5.4.
+. - I did not repeat the original read-level processing pipeline (Trimmomatic, TopHat/Bowtie2), because I used the gene-count matrix deposited on GEO rather than processing raw sequencing reads myself.
 . I did not reproduce the complete GOSeq analysis. I used the published enrichment tables to compare the biological results.
 
 ## What the design allows the paper to claim
@@ -80,11 +89,11 @@ whether you could adjust for it with the deposited data.
 -The FSHD and control samples are not exactly the same apart from the disease. There are other differences that could influence gene expression.
 
 | Difference | Could I adjust for it? |
- |Age: FSHD patients were older on average than controls|Not properly, because most control ages were missing|
- |Gender: the proportions of males and females were different|Not properly, because control gender information was incomplete|
- |Muscle type: controls were all quadriceps, while FSHD samples came from several muscle types|Not completely, because there were no control samples from the other muscle types|
- |Batch: controls were only in batches III and IV, while FSHD samples were present in all four batches|Partially. I included batch in my model, but batch and disease status are partly mixed|
- |Biopsy selection: FSHD biopsies were selected according to MRI findings|Not completely, because this is related to how the samples were selected|
+|Age: FSHD patients were older on average than controls|Not properly, because most control ages were missing|
+|Gender: the proportions of males and females were different|Not properly, because control gender information was incomplete|
+|Muscle type: controls were all quadriceps, while FSHD samples came from several muscle types|Not completely, because there were no control samples from the other muscle types|
+|Batch: controls were only in batches III and IV, while FSHD samples were present in all four batches|Partially. I included batch in my model, but batch and disease status are partly mixed|
+|Biopsy selection: FSHD biopsies were selected according to MRI findings|Not completely, because this is related to how the samples were selected|
 |Family relation: controls are spouses, parents or siblings of patients|Not adjustable because no link between samples in GEO|
 
 
