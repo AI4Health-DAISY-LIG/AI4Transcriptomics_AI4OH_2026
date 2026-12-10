@@ -85,12 +85,21 @@ def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
         "deposited_group": pd.to_numeric(meta[config.GROUP_COL], errors="coerce"),
     })
     table.to_csv(OUT / "biomarker_score.csv")
+    from scipy.stats import spearmanr
+
     rows = []
     for var in [config.SCORE_COL] + [v for v in config.PATHOLOGY_VARS if v != config.SCORE_COL]:
         other = pd.to_numeric(meta[var], errors="coerce")
         both = score.notna() & other.notna()
-        rows.append({"variable": var.replace("char:", ""), "n": int(both.sum()),
-                     "spearman": round(score[both].corr(other[both], method="spearman"), 3)})
+
+        rho, p_value = spearmanr(score[both], other[both])
+
+        rows.append({
+            "variable": var.replace("char:", ""),
+            "n": int(both.sum()),
+            "spearman": round(rho, 3),
+            "p_value": p_value
+        })
     corr = pd.DataFrame(rows)
     corr.to_csv(OUT / "score_correlations.csv", index=False)
 
