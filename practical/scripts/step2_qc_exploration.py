@@ -100,7 +100,7 @@ def main() -> None:
     
     # Because one sample has a different ID (01-0022-1 vs 01-0022) I used the title column to match the counts and GEO metadata
     min_count = 10
-    min_samples = int(meta["condition"].value_counts().min())
+    min_samples = 5
     keep = (counts >= min_count).sum(axis=1) >= min_samples
     filtered = counts.loc[keep]
 

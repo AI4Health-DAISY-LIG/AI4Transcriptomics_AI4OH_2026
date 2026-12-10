@@ -19,9 +19,9 @@ deposited_group
 [G1_vs_Control] claimed genes: 5  found in my results: 5
 [G1_vs_Control] significant in my results (padj < 0.05): 5
 [G1_vs_Control] same direction as the paper: 5
-[G3_vs_Control] claimed genes: 54  found in my results: 34
-[G3_vs_Control] significant in my results (padj < 0.05): 34
-[G3_vs_Control] same direction as the paper: 34
-[G4_vs_Control] claimed genes: 54  found in my results: 34
-[G4_vs_Control] significant in my results (padj < 0.05): 34
-[G4_vs_Control] same direction as the paper: 34
+[G3_vs_Control] claimed genes: 54  found in my results: 50
+[G3_vs_Control] significant in my results (padj < 0.05): 45
+[G3_vs_Control] same direction as the paper: 50
+[G4_vs_Control] claimed genes: 54  found in my results: 50
+[G4_vs_Control] significant in my results (padj < 0.05): 50
+[G4_vs_Control] same direction as the paper: 50
