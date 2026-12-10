@@ -16,6 +16,7 @@ Outputs (results/step4_comparison/):
   score_mine_vs_deposited.png
   score_correlations.csv              Spearman of your score with the deposited variables
   claims_vs_results_<contrast>.csv    each claimed gene with your padj, log2FC, direction check
+  progressive_expression_C4_C5.csv
   summary.txt
 
 Run:  uv run python scripts/step4_compare_with_paper.py
@@ -132,6 +133,46 @@ def compare_claims(res: pd.DataFrame, claims: pd.DataFrame, symbol_to_id: dict[s
         })
     return pd.DataFrame(rows)
 
+def compare_progressive_claims(claims, symbol_to_id):
+    genes = claims[claims["claim_id"].isin(["C4", "C5"])].copy()
+    results = genes[["claim_id", "gene", "direction_in_paper"]].copy()
+
+    for group in ["G2", "G3", "G4"]:
+        path = config.RESULTS / "step3_de_with_batch" / f"de_{group}_vs_Control.csv"
+        de = pd.read_csv(path, index_col=0)
+        de.index = de.index.astype(str).str.split(".").str[0]
+        de = de[~de.index.duplicated()]
+
+        log2fc = []
+        padj = []
+
+        for gene in results["gene"]:
+            gene_id = str(symbol_to_id.get(gene, gene)).split(".")[0]
+
+            if gene_id in de.index:
+                log2fc.append(de.loc[gene_id, "log2FoldChange"])
+                padj.append(de.loc[gene_id, "padj"])
+            else:
+                log2fc.append(float("nan"))
+                padj.append(float("nan"))
+
+        results[f"{group}_log2FC"] = log2fc
+        results[f"{group}_padj"] = padj
+
+    results["progressive"] = (
+        (results["G2_log2FC"] < results["G3_log2FC"]) &
+        (results["G3_log2FC"] < results["G4_log2FC"])
+    )
+
+    results.to_csv(OUT / "progressive_expression_C4_C5.csv", index=False)
+
+    return [
+        f"[C4/C5] genes assessed: {len(results)}",
+        f"[C4/C5] progressively increasing: {results['progressive'].sum()}",
+        f"[C4/C5] significant in G2: {(results['G2_padj'] < ALPHA).sum()}",
+        f"[C4/C5] significant in G3: {(results['G3_padj'] < ALPHA).sum()}",
+        f"[C4/C5] significant in G4: {(results['G4_padj'] < ALPHA).sum()}",
+    ]
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
@@ -166,6 +207,8 @@ def main() -> None:
             f"[{tag}] significant in my results (padj < {ALPHA}): {int(found.get('my_significant', pd.Series(dtype=bool)).sum())}",
             f"[{tag}] same direction as the paper: {int(found.get('direction_agrees', pd.Series(dtype=bool)).sum())}",
         ]
+    summary += compare_progressive_claims(claims, symbol_to_id)
+
     (OUT / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
     print("\n".join(summary))
     print("\nNext: fill worksheets/step4_comparison.md, then write your report")

@@ -25,3 +25,8 @@ deposited_group
 [G4_vs_Control] claimed genes: 4  found in my results: 4
 [G4_vs_Control] significant in my results (padj < 0.05): 4
 [G4_vs_Control] same direction as the paper: 4
+[C4/C5] genes assessed: 18
+[C4/C5] progressively increasing: 12
+[C4/C5] significant in G2: 4
+[C4/C5] significant in G3: 15
+[C4/C5] significant in G4: 18

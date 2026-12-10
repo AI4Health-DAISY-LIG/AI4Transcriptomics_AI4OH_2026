@@ -10,7 +10,7 @@ The paper uses four genes (LEUTX, KHDC1L, PRAMEF2 and TRIM43) to calculate a DUX
 
 What you could not apply as stated, and the substitute you chose: 
 
-The paper uses rlog-transformed expression values. I used VST instead because this was available in my PyDESeq2 workflow. I calculated the difference between each gene's expression and its average expression in controls, then added the four values. My scores are not on exactly the same scale as the paper's, but they give almost the same ranking of the samples (Spearman = 0.996).
+The paper uses rlog-transformed expression values. I used VST instead because PyDESeq2 does not provide the same rlog transformation. I calculated the difference between each gene's expression and its average expression in controls, then added the four values. My scores are not on exactly the same scale as the paper's, but they give almost the same ranking of the samples (Spearman = 0.996, n = 34).
 
 | Item | Paper or GEO | Me | Agree? |
 |------|--------------|-----|--------|
@@ -55,6 +55,10 @@ For RNA-seq processing, the authors filtered unqualified reads, removed Illumina
 | Other genes the paper highlights, and their direction |Immune and extracellular-matrix-related genes are increased; MYF5 and MYOD1 are decreased in the two outliers |All 18 highlighted genes (Figure 4: C1QA, C1QB, C2, C3, C7, CCL18, CD44, CTLA4 and TIMP1. Figure 5: CDKN1A, CIDEC, COL1A1, COL1A2, COL3A1, COMP, PLA2G2A, SAA1 and SFRP2.) are increased in the overall FSHD comparison. 13/18 are significant in G1, 4/18 in G2, 15/18 in G3 and 18/18 in G4 |in general agree |
 
 For G1, neither of the two claimed genes was significant in my analysis (padj < 0.05), and only one showed the same direction as reported in the paper. In contrast, all four claimed genes in G3 and G4 were significant and showed the same direction as the paper.
+
+Figures 4 and 5:
+
+I also checked the 18 genes highlighted in Figures 4 and 5 across groups G2, G3 and G4. All 18 had positive log2 fold changes in all three groups. For 12 genes, expression increased progressively from G2 to G3 to G4. The number of significant genes also increased: 4 in G2, 15 in G3 and 18 in G4. This supports the general pattern described in the paper, although I did not perform a formal statistical trend test.
 
 ## What is missing to reproduce the paper
 
