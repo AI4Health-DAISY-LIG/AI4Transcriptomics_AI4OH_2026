@@ -40,9 +40,8 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     key = "title"
     meta = samples.set_index(key).reindex(counts.columns)
     missing = meta["condition"].isna()
-    if missing.any():
-        print(f"[warn] {missing.sum()} count column(s) dropped, no GEO record under that name: "
-              f"{list(counts.columns[missing])}")
+    assert not missing.any(), "Some samples are missing in the metadata"
+
     return counts, meta
 
 
