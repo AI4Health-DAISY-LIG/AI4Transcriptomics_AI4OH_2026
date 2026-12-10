@@ -26,7 +26,10 @@ def prepare_table(table, group, source):
     claims["figure_or_table"] = source
     claims["comparison"] = group + " vs Control"
     claims["my_contrast"] = group + "_vs_Control"
-    claims["direction_in_paper"] = "up"
+    claims["direction_in_paper"] = [
+    "up" if fc > 0 else "down" if fc < 0 else "unchanged"
+    for fc in table["log2FoldChange"]
+    ]
     claims["value_in_paper"] = table["log2FoldChange"].values
     claims["notes"] = table["gene_name"].values
 
