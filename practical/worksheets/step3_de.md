@@ -9,6 +9,7 @@ Input matrix (which file, which filter): I used data/processed/counts_filtered.c
 Design formula: I used batch + condition to compare FSHD with controls and batch + group to compare each FSHD group with controls. I also ran the analysis without batch to see how it affected the results.
 
 Covariates included and why, or why not: I included batch because it is a technical factor that can affect gene expression. The samples were not equally distributed between batches, so I wanted to check whether adjusting for batch would change the results.
+Batch distribution was not balanced across conditions. Batches I and II contained only FSHD samples, while batches III and IV contained both FSHD and Control samples. This association between batch and condition means that batch adjustment should be interpreted cautiously. However, the overlap in batches III and IV allows some estimation of the condition effect.
 
 Covariates you wanted and could not include, and why: I considered age and gender, but these information were missing for some samples, especially the Controls. I therefore did not include them.
 Number of samples per group:
@@ -42,9 +43,9 @@ Results without batch adjustment
 | Group 3 vs Control |19 258 |3 809|2 929 |880 |
 | Group 4 vs Control |19 258 |9 615 |5 231 |4 384 |
 
-Figures: MA plot, volcano plot, p-value histogram (in `results/step3_de/`).
-results/step3_de_no_batch/ (without batch adjustment)
-results/step3_de_with_batch/ (with batch adjustment)
+Figures: MA plots, volcano plots and p-value histograms are saved separately:
+- results/step3_de_with_batch/ (with batch adjustment)
+- results/step3_de_no_batch/ (without batch adjustment)
 
 Top 10 genes by adjusted p-value for one comparison of your choice, with log2
 fold change:
@@ -87,9 +88,14 @@ I compared the results from the analyses with and without batch adjustment
 
 Most genes identified in the batch-adjusted analysis were also significant without batch adjustment. However, the analysis without batch adjustment identified many additional significant genes, especially for FSHD vs Control and G4 vs Control. This shows that including batch in the design has a clear effect on the results
 
-- Group 1 biopsies show almost no expression of the biomarkers. Count the genes
-  that differ between group 1 and the controls, and list the explanations you can
-  think of other than the disease.
+- ### Group 1 biopsies
+
+For G1 compared with the controls, I found 787 significant genes with batch adjustment and 3,146 without batch adjustment.
+
+Apart from the disease itself, differences between the biopsies could explain the low expression of the biomarkers. For example, the proportion of muscle cells and other cell types may vary between samples. The biopsies may also come from different muscles. Individual differences and technical factors, including batch effects, could also influence gene expression.
+
+An additional limitation is that the FSHD groups were defined using the expression of DUX4-related biomarkers. Therefore, comparing these groups for the same biomarkers involves a degree of circularity, because their expression contributed to the group classification in the first place.
+
 
 For G1 compared with the Controls, I found 787 significant genes with batch adjustment and 3,146 without batch adjustment.
 
