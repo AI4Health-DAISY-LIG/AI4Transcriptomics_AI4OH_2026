@@ -1,0 +1,5 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C1,Fig 1; Results: DUX4 candidate biomarkers,FSHD group 3 vs controls,G3_vs_Control,LEUTX,up,,"Biomarker used to define the groups, so circular",True,4.718,0.00058201,True,up,True
+C1,Fig 1; Results: DUX4 candidate biomarkers,FSHD group 3 vs controls,G3_vs_Control,KHDC1L,up,,"Biomarker used to define the groups, so circular",True,6.272,5.3197e-10,True,up,True
+C1,Fig 1; Results: DUX4 candidate biomarkers,FSHD group 3 vs controls,G3_vs_Control,PRAMEF2,up,,"Biomarker used to define the groups, so circular",True,7.158,5.104e-06,True,up,True
+C1,Fig 1; Results: DUX4 candidate biomarkers,FSHD group 3 vs controls,G3_vs_Control,TRIM43,up,,"Biomarker used to define the groups, so circular",True,5.942,7.852e-06,True,up,True

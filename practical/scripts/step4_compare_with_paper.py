@@ -16,6 +16,7 @@ Outputs (results/step4_comparison/):
   score_mine_vs_deposited.png
   score_correlations.csv              Spearman of your score with the deposited variables
   claims_vs_results_<contrast>.csv    each claimed gene with your padj, log2FC, direction check
+  progressive_expression_C4_C5.csv
   summary.txt
 
 Run:  uv run python scripts/step4_compare_with_paper.py
@@ -35,20 +36,46 @@ OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
 
 
-def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
-    """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
 
-    counts      raw counts, genes (GENCODE ids) x samples
-    meta        one row per sample, with `condition`
-    gene_names  gene_id, gene_id_noversion, gene_name, gene_type
+def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series:
+    """Calculate the FSHD score using the four DUX4 target genes."""
 
-    TODO(student): read "RNA-Seq analysis" in the paper's Methods and implement the score
-    for config.BIOMARKERS. The paper names a DESeq2 transformation that PyDESeq2 does not
-    have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
-    indexed like counts.columns.
-    """
-    return None
+    from pydeseq2.dds import DeseqDataSet
 
+    # genes at least one read
+    expressed = counts.loc[counts.sum(axis=1) > 0]
+    x = expressed.T.round().astype(int)
+
+    # Apply VST instead of the rlog transformation used in the paper
+    dds = DeseqDataSet(
+        counts=x,
+        metadata=meta[["condition"]],
+        design="~ condition",
+        quiet=True
+    )
+    dds.vst(use_design=False)
+
+    vst = pd.DataFrame(
+        dds.layers["vst_counts"],
+        index=x.index,
+        columns=x.columns
+    )
+
+    #IDs of the four biomarker genes
+    name_to_id = dict(zip(gene_names["gene_name"], gene_names["gene_id"]))
+    ids = [name_to_id[gene] for gene in config.BIOMARKERS]
+
+    # expression values of genes
+    biomarker_values = vst[ids]
+
+    # Calculate average expression in control samples
+    controls = meta.index[meta["condition"] == config.REFERENCE_LEVEL]
+    control_average = biomarker_values.loc[controls].mean(axis=0)
+
+    # Calculate score by adding differences from control average
+    score = (biomarker_values - control_average).sum(axis=1)
+
+    return score.reindex(counts.columns)
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
     table = pd.DataFrame({
@@ -58,12 +85,21 @@ def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
         "deposited_group": pd.to_numeric(meta[config.GROUP_COL], errors="coerce"),
     })
     table.to_csv(OUT / "biomarker_score.csv")
+    from scipy.stats import spearmanr
+
     rows = []
     for var in [config.SCORE_COL] + [v for v in config.PATHOLOGY_VARS if v != config.SCORE_COL]:
         other = pd.to_numeric(meta[var], errors="coerce")
         both = score.notna() & other.notna()
-        rows.append({"variable": var.replace("char:", ""), "n": int(both.sum()),
-                     "spearman": round(score[both].corr(other[both], method="spearman"), 3)})
+
+        rho, p_value = spearmanr(score[both], other[both])
+
+        rows.append({
+            "variable": var.replace("char:", ""),
+            "n": int(both.sum()),
+            "spearman": round(rho, 3),
+            "p_value": p_value
+        })
     corr = pd.DataFrame(rows)
     corr.to_csv(OUT / "score_correlations.csv", index=False)
 
@@ -106,6 +142,46 @@ def compare_claims(res: pd.DataFrame, claims: pd.DataFrame, symbol_to_id: dict[s
         })
     return pd.DataFrame(rows)
 
+def compare_progressive_claims(claims, symbol_to_id):
+    genes = claims[claims["claim_id"].isin(["C4", "C5"])].copy()
+    results = genes[["claim_id", "gene", "direction_in_paper"]].copy()
+
+    for group in ["G2", "G3", "G4"]:
+        path = config.RESULTS / "step3_de_with_batch" / f"de_{group}_vs_Control.csv"
+        de = pd.read_csv(path, index_col=0)
+        de.index = de.index.astype(str).str.split(".").str[0]
+        de = de[~de.index.duplicated()]
+
+        log2fc = []
+        padj = []
+
+        for gene in results["gene"]:
+            gene_id = str(symbol_to_id.get(gene, gene)).split(".")[0]
+
+            if gene_id in de.index:
+                log2fc.append(de.loc[gene_id, "log2FoldChange"])
+                padj.append(de.loc[gene_id, "padj"])
+            else:
+                log2fc.append(float("nan"))
+                padj.append(float("nan"))
+
+        results[f"{group}_log2FC"] = log2fc
+        results[f"{group}_padj"] = padj
+
+    results["progressive"] = (
+        (results["G2_log2FC"] < results["G3_log2FC"]) &
+        (results["G3_log2FC"] < results["G4_log2FC"])
+    )
+
+    results.to_csv(OUT / "progressive_expression_C4_C5.csv", index=False)
+
+    return [
+        f"[C4/C5] genes assessed: {len(results)}",
+        f"[C4/C5] progressively increasing: {results['progressive'].sum()}",
+        f"[C4/C5] significant in G2: {(results['G2_padj'] < ALPHA).sum()}",
+        f"[C4/C5] significant in G3: {(results['G3_padj'] < ALPHA).sum()}",
+        f"[C4/C5] significant in G4: {(results['G4_padj'] < ALPHA).sum()}",
+    ]
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
@@ -127,9 +203,9 @@ def main() -> None:
     if claims.empty:
         summary.append("[claims] paper/paper_claims.csv has no gene rows yet: part B skipped")
     symbol_to_id = dict(zip(gene_names["gene_name"], gene_names["gene_id_noversion"]))
-    for de_file in sorted((config.RESULTS / "step3_de").glob("de_*.csv")) if not claims.empty else []:
+    for de_file in sorted((config.RESULTS / "step3_de_with_batch").glob("de_*.csv")) if not claims.empty else []:
         tag = de_file.stem.removeprefix("de_")
-        mine = claims[claims["my_contrast"].fillna("").str.strip().isin(["", tag])]
+        mine = claims[claims["my_contrast"].fillna("").str.strip() == tag]
         if mine.empty:
             continue
         table = compare_claims(pd.read_csv(de_file, index_col=0), mine, symbol_to_id)
@@ -140,6 +216,8 @@ def main() -> None:
             f"[{tag}] significant in my results (padj < {ALPHA}): {int(found.get('my_significant', pd.Series(dtype=bool)).sum())}",
             f"[{tag}] same direction as the paper: {int(found.get('direction_agrees', pd.Series(dtype=bool)).sum())}",
         ]
+    summary += compare_progressive_claims(claims, symbol_to_id)
+
     (OUT / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
     print("\n".join(summary))
     print("\nNext: fill worksheets/step4_comparison.md, then write your report")

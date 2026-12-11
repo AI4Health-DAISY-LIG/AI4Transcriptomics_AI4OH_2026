@@ -14,6 +14,7 @@ Run:  uv run python scripts/step3_differential_expression.py
 
 from __future__ import annotations
 
+import argparse
 import matplotlib
 import numpy as np
 import pandas as pd
@@ -25,13 +26,13 @@ from pydeseq2.ds import DeseqStats  # noqa: E402
 
 import config  # noqa: E402
 
-OUT = config.RESULTS / "step3_de"
+OUT = config.RESULTS / "step3_de_with_batch"
 ALPHA = 0.05
 
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
+ADJUST_FOR_BATCH = True
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
@@ -95,8 +96,17 @@ def run(x: pd.DataFrame, meta: pd.DataFrame, factor: str, names: pd.Series | Non
     return lines
 
 
+
 def main() -> None:
+    global OUT
+
+    # Keep the two analyses in separate output folders.
+    OUT = config.RESULTS / (
+        "step3_de_with_batch" if ADJUST_FOR_BATCH
+        else "step3_de_no_batch"
+    )
     OUT.mkdir(parents=True, exist_ok=True)
+
     counts = pd.read_csv(config.PROCESSED / "counts_filtered.csv", index_col=0)
     meta = pd.read_csv(config.PROCESSED / "metadata.csv", index_col=0).loc[counts.columns]
     names = None
@@ -109,11 +119,8 @@ def main() -> None:
     meta["condition"] = meta["condition"].astype(str)
     meta["batch"] = meta["char:batch"].astype(str)
 
-    # The paper does not test all FSHD biopsies against the controls. It splits them into
-    # four groups by biomarker expression and tests each group against the controls.
-    # TODO(student): the groups below are the authors' own (rnaseq.rank on GEO). They were
-    # built from DUX4 target genes. Say in your report what that does to a test of DUX4
-    # target genes between a group and the controls.
+    # The paper does not test all FSHD biopsies against the controls.
+    # It splits them into four groups by biomarker expression.
     rank = pd.to_numeric(meta[config.GROUP_COL], errors="coerce")
     meta["group"] = ("G" + rank.astype("Int64").astype(str)).where(rank.notna())
     meta.loc[meta["condition"] == config.REFERENCE_LEVEL, "group"] = config.REFERENCE_LEVEL
@@ -121,10 +128,21 @@ def main() -> None:
     summary = [f"samples: {x.shape[0]}  genes: {x.shape[1]}", ""]
     summary += run(x, meta, "condition", names) + [""]
     summary += run(x, meta, "group", names)
+
     (OUT / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
     print("\n".join(summary))
-    print("\nNext: fill worksheets/step3_de.md. Run a second design before you conclude")
+    print(f"\nResults saved in: {OUT}")
+
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--no-batch",
+        action="store_true",
+        help="Run the alternative design without batch adjustment",
+    )
+    args = parser.parse_args()
+
+    ADJUST_FOR_BATCH = not args.no_batch
     main()
