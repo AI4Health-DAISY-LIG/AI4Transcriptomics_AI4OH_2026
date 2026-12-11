@@ -30,39 +30,47 @@ Variables that have a value for one condition only (see `missing_values.csv`):
 Age and gender are missing for all 9 Control samples. The variables path.score, inflam, and active are missing for 2 FSHD samples. The other listed variables are available for all samples.
 ## Do the counts match the sample table?
 
-What `counts_header_check.txt` shows, and what you decided: 
-The count matrix contains 43 sample columns, matching the 43 GEO samples. All 43 columns matched GEO records using the sample title. However, matching by char:sample_id matched only 42 samples: the count file contains 01-0022-1, while GEO contains 01-0022.
+The count matrix contains 43 sample columns, matching the 43 GEO sample records. All 43 columns matched GEO records using the sample title. However, matching by `char:sample_id` matched only 42 samples.
 
-I kept the samples because the title-based matching was complete and documented the sample ID discrepancy for further investigation.
+The discrepancy concerns one sample: the count matrix contains `01-0022-1`, whereas the GEO metadata contains `01-0022`.
+
+I kept all 43 samples because title-based matching was complete. I documented the sample ID discrepancy rather than modifying or excluding the sample without supporting evidence.
+
+Evidence: `results/step1_audit/counts_header_check.txt`.
 
 ## Cross-tabulations: condition against the other variables
 
-Paste or link the tables from `results/step1_audit/crosstab_*.csv`. For each
-variable say in one sentence whether it is balanced across conditions and
-whether it is technical (batch, instrument, tissue of sampling) or biological
-(sex, age). A technical variable that is unbalanced across conditions is a
-confounder: name it as such.
 
-Age: Age is available only for FSHD samples and is missing for all 9 controls, so age cannot be compared between conditions.
 
-Batch: Batch is unbalanced across conditions. Controls are present only in batches III and IV, while FSHD samples are present in all four batches. Batch is a technical variable and a potential confounder.
+The cross-tabulations are available in `results/step1_audit/crosstabs.md` and the corresponding CSV files.
 
-Gender: Gender information is available only for FSHD samples and is missing for all controls; therefore, comparison between conditions is not possible.
+**Batch:** Batch is strongly unbalanced across conditions. Controls are present only in batches III (6) and IV (3), whereas FSHD samples are present in all four batches: I (5), II (5), III (16), and IV (8). Batch is a technical variable and a potential confounder.
 
-Instrument: All 43 samples were sequenced using Illumina HiSeq 2500. This technical variable is balanced and has no variation.
+**Gender:** Gender is available for all 34 FSHD samples (12 female and 22 male), but is missing for all 9 controls. Therefore, gender differences between conditions cannot be assessed or adjusted for using the deposited metadata.
 
-Tissue: All 43 samples are muscle biopsies. This variable is balanced and has no variation.
+**Age:** Age is available only for FSHD samples. The distribution is: 2 samples aged 0–30, 5 aged 30–45, 14 aged 45–60, and 13 aged 60–120. Age is missing for all 9 controls, so its effect cannot be assessed between conditions.
+
+**Instrument:** All 43 samples were sequenced using an Illumina HiSeq 2500. This technical variable has no variation in the dataset and cannot explain differences between conditions.
+
+**Tissue:** All 43 samples are recorded as muscle biopsies. This broad metadata category is balanced, but it does not establish that the same specific muscle was sampled in both conditions. Differences in the anatomical muscle sampled require examination of the paper and supplementary information.
 
 ## What the paper says about the samples and GEO does not
 
-Read the paper's description of the cohort and of the controls. List the
-variables the paper describes that you cannot find in the GEO record.
 
-The GEO metadata states that muscle biopsy samples were obtained from 34 of 36 FSHD subjects and from 9 control quadriceps muscle biopsies from unaffected individuals. Age and gender information are missing for all Control samples in the GEO metadata.
+The paper provides several cohort and experimental details that are missing or incomplete in the GEO sample metadata.
 
-Further comparison with the paper and supplementary tables is needed to identify additional cohort or biopsy characteristics described in the publication but absent from GEO.
+ **Disease subtype:** The paper reports 34 FSHD1 and 2 FSHD2 subjects among the 36 recruited participants. The GEO metadata does not provide the FSHD genetic subtype for each sample.
+ **Clinical severity:** The paper reports a mean Clinical Severity Score (CSS) of 5 (range 0–9), but CSS is not included in the GEO sample metadata.
+ **Control demographics:** The paper describes the nine controls as six females and three males, with a mean age of 35 years (range 19–56). However, age and gender are missing for all nine controls in the GEO metadata. The paper also states that controls were unaffected spouses, parents or siblings of FSHD participants and were genetically confirmed as unaffected.
+ **Muscle type:** The paper identifies the specific muscles biopsied: quadriceps, gastrocnemius, anterior tibialis and hamstring. GEO records the samples only as muscle biopsies, without providing this anatomical detail in the `char:tissue` field.
+ **Recruitment information:** The paper states that 36 FSHD subjects were recruited, with 18 at each study site. This site-level information is not clearly available as a sample-level variable in GEO.
+ **Clinical and experimental protocols:** The paper describes inclusion and exclusion criteria, MRI acquisition parameters, muscle biopsy procedures and histopathological scoring methods. These methodological details are not fully represented in the GEO sample metadata.
 
--
+The paper also explains that three histopathological samples were inadequate for scoring and that RNA extraction and sequencing were unsuccessful for two subjects. This helps explain why the RNA-seq dataset contains 34 FSHD samples rather than all 36 recruited subjects.
+
+These differences limit the amount of clinical and experimental context that can be recovered from GEO alone. The publication is therefore necessary to interpret the deposited data correctly.
+
+
 
 ## FAIR score
 
@@ -79,5 +87,3 @@ Identified batch as a potential confounder because its distribution differs betw
 Documented missing demographic information for Control samples.
 
 Deferred the FAIR score until the end of the project, when all reproducibility issues can be assessed.
-
--
