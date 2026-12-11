@@ -1,0 +1,4 @@
+G1 vs Control (with batch)
+Significant genes (padj < 0.05): 786
+Higher expression in G1: 736
+Lower expression in G1: 50
