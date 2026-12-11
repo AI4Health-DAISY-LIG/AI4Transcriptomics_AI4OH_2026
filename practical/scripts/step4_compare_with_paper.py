@@ -23,6 +23,8 @@ Run:  uv run python scripts/step4_compare_with_paper.py
 
 from __future__ import annotations
 
+import numpy as np
+
 import matplotlib
 import pandas as pd
 
@@ -35,19 +37,63 @@ OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
 
 
-def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
-    """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
 
-    counts      raw counts, genes (GENCODE ids) x samples
-    meta        one row per sample, with `condition`
-    gene_names  gene_id, gene_id_noversion, gene_name, gene_type
 
-    TODO(student): read "RNA-Seq analysis" in the paper's Methods and implement the score
-    for config.BIOMARKERS. The paper names a DESeq2 transformation that PyDESeq2 does not
-    have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
-    indexed like counts.columns.
+def biomarker_score(
+    counts: pd.DataFrame,
+    meta: pd.DataFrame,
+    gene_names: pd.DataFrame
+) -> pd.Series:
+    """Calculate the four-gene relative DUX4 biomarker score.
+
+    Substitute for DESeq2 rlog: log2(CPM + 1).
     """
-    return None
+
+    annotation = gene_names.copy()
+    annotation["gene_id_noversion"] = (
+        annotation["gene_id_noversion"].astype(str)
+    )
+
+    count_data = counts.copy()
+    count_data.index = (
+        count_data.index.astype(str).str.split(".").str[0]
+    )
+
+    library_sizes = count_data.sum(axis=0)
+    cpm = count_data.div(library_sizes, axis=1) * 1_000_000
+    log_expression = np.log2(cpm + 1)
+
+    control_samples = meta.index[
+        meta["condition"] == config.REFERENCE_LEVEL
+    ]
+
+    relative_expression = []
+
+    for gene in config.BIOMARKERS:
+        matching = annotation.loc[
+            annotation["gene_name"] == gene,
+            "gene_id_noversion"
+        ]
+
+        if matching.empty:
+            raise ValueError(f"Gene not found: {gene}")
+
+        gene_id = matching.iloc[0]
+
+        if gene_id not in log_expression.index:
+            raise ValueError(f"Gene missing from counts: {gene}")
+
+        expression = log_expression.loc[gene_id]
+        control_mean = expression.loc[control_samples].mean()
+
+        relative_expression.append(expression - control_mean)
+
+    score = pd.concat(relative_expression, axis=1).sum(axis=1)
+    score.name = "biomarker_score"
+
+    return score.reindex(counts.columns)
+
+
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
@@ -66,6 +112,36 @@ def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
                      "spearman": round(score[both].corr(other[both], method="spearman"), 3)})
     corr = pd.DataFrame(rows)
     corr.to_csv(OUT / "score_correlations.csv", index=False)
+    
+    # Compare STIR-positive and MRI-normal FSHD biopsies
+    stir = pd.to_numeric(meta["char:stir"], errors="coerce")
+    t1 = pd.to_numeric(meta["char:t1"], errors="coerce")
+
+    fshd = meta["condition"] == "FSHD"
+
+    stir_positive = fshd & (stir > 0)
+    mri_normal = fshd & (stir == 0) & (t1 == 0)
+
+    # DUX4 target expression: authors' groups 2, 3 and 4
+    expresses_dux4 = table["deposited_group"].isin([2, 3, 4])
+
+    stir_total = int(stir_positive.sum())
+    stir_expressing = int((stir_positive & expresses_dux4).sum())
+
+    normal_mean = score[mri_normal].mean()
+    normal_sd = score[mri_normal].std()
+
+    stir_mean = score[stir_positive].mean()
+    stir_sd = score[stir_positive].std()
+
+    stir_summary = [
+        "[MRI/STIR] STIR-positive biopsies expressing DUX4 targets:",
+        f"{stir_expressing}/{stir_total}",
+        "[MRI/STIR] Mean biomarker score:",
+        f"MRI-normal: {normal_mean:.3f} (SD={normal_sd:.3f}, n={int(mri_normal.sum())})",
+        f"STIR-positive: {stir_mean:.3f} (SD={stir_sd:.3f}, n={stir_total})",
+    ]
+
 
     fig, ax = plt.subplots(figsize=(5, 5))
     for group, part in table.dropna(subset=["deposited_score"]).groupby("deposited_group"):
@@ -77,9 +153,12 @@ def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
     fig.savefig(OUT / "score_mine_vs_deposited.png", dpi=150)
     plt.close(fig)
     by_group = table.groupby(table["deposited_group"].fillna(0).astype(int))["my_score"]
-    return (["[score] Spearman of my score with the deposited variables:", corr.to_string(index=False),
-             "[score] my score by authors' group (0 = control): min, median, max",
-             by_group.agg(["count", "min", "median", "max"]).round(2).to_string()])
+    return (["[score] Spearman of my score with the deposited variables:",
+         corr.to_string(index=False),
+         "[score] my score by authors' group (0 = control): min, median, max",
+         by_group.agg(["count", "min", "median", "max"]).round(2).to_string()]
+        + stir_summary)
+
 
 
 def compare_claims(res: pd.DataFrame, claims: pd.DataFrame, symbol_to_id: dict[str, str]) -> pd.DataFrame:
@@ -127,19 +206,41 @@ def main() -> None:
     if claims.empty:
         summary.append("[claims] paper/paper_claims.csv has no gene rows yet: part B skipped")
     symbol_to_id = dict(zip(gene_names["gene_name"], gene_names["gene_id_noversion"]))
-    for de_file in sorted((config.RESULTS / "step3_de").glob("de_*.csv")) if not claims.empty else []:
-        tag = de_file.stem.removeprefix("de_")
-        mine = claims[claims["my_contrast"].fillna("").str.strip().isin(["", tag])]
-        if mine.empty:
-            continue
-        table = compare_claims(pd.read_csv(de_file, index_col=0), mine, symbol_to_id)
-        table.to_csv(OUT / f"claims_vs_results_{tag}.csv", index=False)
-        found = table[table["found_in_my_results"]]
-        summary += [
-            f"[{tag}] claimed genes: {len(table)}  found in my results: {len(found)}",
-            f"[{tag}] significant in my results (padj < {ALPHA}): {int(found.get('my_significant', pd.Series(dtype=bool)).sum())}",
-            f"[{tag}] same direction as the paper: {int(found.get('direction_agrees', pd.Series(dtype=bool)).sum())}",
-        ]
+    
+    de_directories = [
+        config.RESULTS / "step3_de_with_batch",
+        config.RESULTS / "step3_de_without_batch",
+    ]
+
+    for de_dir in de_directories:
+        for de_file in sorted(de_dir.glob("de_*.csv")) if not claims.empty else []:
+            tag = f"{de_dir.name}_{de_file.stem.removeprefix('de_')}"
+            mine = claims[
+                claims["my_contrast"].fillna("").str.strip().isin(
+                    ["", de_file.stem.removeprefix("de_")]
+                )
+            ]
+
+            if mine.empty:
+                continue
+
+            table = compare_claims(
+                pd.read_csv(de_file, index_col=0),
+                mine,
+                symbol_to_id
+            )
+            table.to_csv(
+                OUT / f"claims_vs_results_{tag}.csv",
+                index=False
+            )
+
+            found = table[table["found_in_my_results"]]
+            summary += [
+                f"[{tag}] claimed genes: {len(table)}  found: {len(found)}",
+                f"[{tag}] significant: {int(found.get('my_significant', pd.Series(dtype=bool)).sum())}",
+                f"[{tag}] same direction: {int(found.get('direction_agrees', pd.Series(dtype=bool)).sum())}",
+            ]
+
     (OUT / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
     print("\n".join(summary))
     print("\nNext: fill worksheets/step4_comparison.md, then write your report")
