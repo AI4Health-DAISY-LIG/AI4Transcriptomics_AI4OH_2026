@@ -73,6 +73,10 @@ variables the paper describes that you cannot find in the GEO record.
 
 Total: 23/30 (see `fair_score.md`). The two weakest criteria and why:
 
+- R1 (0/2): I did not find an explicit licence or reuse terms for this dataset in the GEO record or the paper.
+
+-R6 (1/2): GEO provides raw counts, normalized counts and FPKM files, but the paper does not clearly say which file and processing settings were used for each figure. This made it difficult to reproduce the figures exactly.
+
 
 ## Decisions I made
 

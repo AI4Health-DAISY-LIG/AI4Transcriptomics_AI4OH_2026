@@ -47,12 +47,35 @@ Top 10 genes by adjusted p-value for FSHD vs Control (`~ batch + condition`):
 ## Checks
 
 - Describe the p-value histogram: a flat part with a spike near 0, or another shape?
+
+All five raw p-value histograms showed a spike near zero, followed by a decline and a relatively flat tail at higher p-values. Among the subgroup comparisons, the spike was most pronounced in G4 vs Control and least pronounced in G2 vs Control.
+
 - Run the analysis with and without batch in the design. Report how many genes
   are significant in both, and in one only.
+
+I matched the results by Ensembl gene ID and used `padj < 0.05` for both models.
+
+| Contrast | With batch | Without batch | Both models | With batch only | Without batch only |
+|----------|-----------:|--------------:|------------:|----------------:|-------------------:|
+| FSHD vs Control | 3,543 | 6,558 | 3,498 | 45 | 3,060 |
+| G1 vs Control | 786 | 3,150 | 776 | 10 | 2,374 |
+| G2 vs Control | 209 | 366 | 179 | 30 | 187 |
+| G3 vs Control | 1,888 | 3,808 | 1,859 | 29 | 1,949 |
+| G4 vs Control | 6,107 | 9,615 | 5,912 | 195 | 3,703 |
+
+Batch adjustment reduced the number of significant genes in all five comparisons. G1 vs Control showed the largest proportional decrease, from 3,150 to 786. Of the 786 genes significant after adjustment, 776 were also significant without adjustment.
+
 - Group 1 biopsies show almost no expression of the biomarkers. Count the genes
   that differ between group 1 and the controls, and list the explanations you can
   think of other than the disease.
 
+Despite low DUX4 biomarker expression in G1, 786 genes differed from controls in the batch adjusted model (`padj < 0.05`). Of these, 736 had higher expression and 50 had lower expression in G1. 
+Possible contributors include the muscle sampled, differences in biopsy tissue composition, and age or sex differences. Age and sex were missing for all nine controls, so I could not adjust for them.
+  
+
 ## Decisions I made
 
--
+- I used batch adjusted models for the main results because batch was unevenly distributed across conditions.
+- I ran models without batch as a sensitivity check and used `padj < 0.05` for both designs.
+- I used the authors' G1–G4 assignments and kept Control as the reference group.
+- I kept all 43 samples in the main analysis, including the two G1 samples that stood out in the PCA.

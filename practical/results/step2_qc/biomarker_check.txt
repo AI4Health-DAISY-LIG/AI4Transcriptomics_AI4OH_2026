@@ -1,0 +1,5 @@
+Filter: at least 10 raw counts in at least 9 samples
+LEUTX: 10/43 samples with >= 10 raw counts (passes)
+TRIM43: 14/43 samples with >= 10 raw counts (passes)
+PRAMEF2: 17/43 samples with >= 10 raw counts (passes)
+KHDC1L: 20/43 samples with >= 10 raw counts (passes)
