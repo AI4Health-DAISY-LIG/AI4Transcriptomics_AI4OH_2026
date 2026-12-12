@@ -1,0 +1,91 @@
+=================================================================
+STEP 3.3: DIFFERENTIAL EXPRESSION INPUT VALIDATION
+=================================================================
+
+1. INPUT FILES
+Counts: data\processed\counts_filtered.csv
+Metadata: data\processed\metadata.csv
+Gene names: data\processed\gene_names.csv
+
+2. MATRIX DIMENSIONS
+[PASS] Number of genes: 19258 (expected: 19258)
+[PASS] Number of count samples: 43 (expected: 43)
+[PASS] Number of metadata samples: 43 (expected: 43)
+
+3. IDENTIFIER UNIQUENESS
+[PASS] Duplicate gene IDs: 0 (expected: 0)
+[PASS] Duplicate count sample IDs: 0 (expected: 0)
+[PASS] Duplicate metadata sample IDs: 0 (expected: 0)
+
+4. RAW COUNT INTEGRITY
+[PASS] Missing or non-numeric counts: 0 (expected: 0)
+[PASS] Infinite counts: 0 (expected: 0)
+[PASS] Negative counts: 0 (expected: 0)
+[PASS] Fractional counts: 0 (expected: 0)
+Minimum count: 0
+Maximum count: 5836153
+[PASS] All-zero genes: 0 (expected: 0)
+
+5. FILTERING CRITERION
+Required filter: >= 10 counts in >= 9 samples
+[PASS] Genes failing selected filter: 0 (expected: 0)
+
+6. SAMPLE ALIGNMENT
+[PASS] Samples found only in counts: 0 (expected: 0)
+[PASS] Samples found only in metadata: 0 (expected: 0)
+Count-only sample IDs: []
+Metadata-only sample IDs: []
+Identical original sample order: True
+[PASS] Sample alignment after reordering: True (expected: True)
+
+7. CONDITION AND BATCH
+[PASS] Missing required metadata columns: 0 (expected: 0)
+[PASS] Missing condition values: 0 (expected: 0)
+[PASS] Invalid condition labels: 0 (expected: 0)
+[PASS] FSHD samples: 34 (expected: 34)
+[PASS] Control samples: 9 (expected: 9)
+
+Condition distribution:
+condition
+FSHD       34
+Control     9
+[PASS] Missing batch values: 0 (expected: 0)
+
+Batch distribution:
+char:batch
+III    22
+IV     11
+II      5
+I       5
+
+8. AUTHORS' RNA-SEQ RANKS
+FSHD samples with missing rank: 0
+[PASS] Invalid non-missing FSHD ranks: 0 (expected: 0)
+
+FSHD RNA-seq rank distribution:
+char:rnaseq.rank
+1.0    10
+2.0     5
+3.0    13
+4.0     6
+
+9. DUX4 BIOMARKER RETENTION
+[PASS] Biomarker LEUTX retained: True (expected: True)
+[PASS] Biomarker KHDC1L retained: True (expected: True)
+[PASS] Biomarker PRAMEF2 retained: True (expected: True)
+[PASS] Biomarker TRIM43 retained: True (expected: True)
+
+10. PYDESEQ2 INPUT ORIENTATION
+Original matrix: (19258, 43)
+Transposed matrix: (43, 19258)
+[PASS] PyDESeq2 input dimensions: (43, 19258) (expected: (43, 19258))
+
+11. FINAL VALIDATION SUMMARY
+Total validation checks: 27
+Passed checks: 27
+Failed checks: 0
+OVERALL STATUS: PASS
+Input validation checks passed.
+
+Validation reports saved in:
+C:\Users\hp\Documents\GitHub\AI4Transcriptomics_AI4OH_2026\practical\results\step3_de\input_validation
