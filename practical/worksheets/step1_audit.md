@@ -74,8 +74,16 @@ These differences limit the amount of clinical and experimental context that can
 
 ## FAIR score
 
-Total: /30 (see `fair_score.md`). The two weakest criteria and why:
-Not completed yet. The FAIR score will be assessed at the end of the project after reviewing the dataset, GEO record, paper and reproducibility issues.
+
+
+Total: 24/30 (see `fair_score.md`).
+
+The two weakest criteria are:
+
+ **R1 – Licence or usage terms:** No explicit dataset licence or specific usage terms were identified in the examined GEO series record.
+ **R6 – File-to-figure mapping:** The supplementary files are described, but the GEO record does not explicitly identify which deposited file was used for each figure in the paper.
+
+These limitations reduce the reusability and traceability of the dataset.
 
 ## Decisions I made
 Kept all 43 samples because sample titles matched all GEO records.
@@ -86,4 +94,4 @@ Identified batch as a potential confounder because its distribution differs betw
 
 Documented missing demographic information for Control samples.
 
-Deferred the FAIR score until the end of the project, when all reproducibility issues can be assessed.
+Completed the FAIR assessment after reviewing the GEO record, deposited files, publication and reproducibility limitations.
