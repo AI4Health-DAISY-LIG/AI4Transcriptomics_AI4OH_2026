@@ -1,0 +1,106 @@
+=================================================================
+STEP 3.4: BATCH CONFOUNDING ASSESSMENT
+=================================================================
+
+Total samples: 43
+Filtered genes: 19258
+
+1. CONDITION BY BATCH
+condition  Control  FSHD
+batch                   
+I                0     5
+II               0     5
+III              6    16
+IV               3     8
+
+Condition by batch with totals:
+condition  Control  FSHD  All
+batch                        
+I                0     5    5
+II               0     5    5
+III              6    16   22
+IV               3     8   11
+All              9    34   43
+
+2. RNA-SEQ GROUP BY BATCH
+group  Control  G1  G2  G3  G4
+batch                         
+I            0   0   0   1   4
+II           0   2   1   2   0
+III          6   4   4   6   2
+IV           3   4   0   4   0
+
+RNA-seq group by batch with totals:
+group  Control  G1  G2  G3  G4  All
+batch                              
+I            0   0   0   1   4    5
+II           0   2   1   2   0    5
+III          6   4   4   6   2   22
+IV           3   4   0   4   0   11
+All          9  10   5  13   6   43
+
+3. CONDITION PERCENTAGES WITHIN EACH BATCH
+condition  Control    FSHD
+batch                     
+I             0.00  100.00
+II            0.00  100.00
+III          27.27   72.73
+IV           27.27   72.73
+
+4. CONDITION OVERLAP ACROSS BATCHES
+Batch I: Control=0, FSHD=5, both conditions present=False
+Batch II: Control=0, FSHD=5, both conditions present=False
+Batch III: Control=6, FSHD=16, both conditions present=True
+Batch IV: Control=3, FSHD=8, both conditions present=True
+
+Batches containing both conditions: 2/4
+
+5. RNA-SEQ GROUP REPRESENTATION
+Control: n=9, present in batches ['III', 'IV'], shared with controls=['III', 'IV']
+G1: n=10, present in batches ['II', 'III', 'IV'], shared with controls=['III', 'IV']
+G2: n=5, present in batches ['II', 'III'], shared with controls=['III']
+G3: n=13, present in batches ['I', 'II', 'III', 'IV'], shared with controls=['III', 'IV']
+G4: n=6, present in batches ['I', 'III'], shared with controls=['III']
+
+6. METADATA COMPLETENESS
+         variable  total_samples  non_missing  missing  missing_percent  missing_control  missing_FSHD  unique_non_missing
+        condition             43           43        0             0.00                0             0                   2
+       char:batch             43           43        0             0.00                0             0                   4
+ instrument_model             43           43        0             0.00                0             0                   1
+      char:tissue             43           43        0             0.00                0             0                   1
+      char:gender             43           34        9            20.93                9             0                   2
+         char:age             43           34        9            20.93                9             0                  23
+        char:stir             43           34        9            20.93                9             0                   5
+      char:active             43           32       11            25.58                9             2                   4
+      char:inflam             43           32       11            25.58                9             2                   4
+  char:path.score             43           32       11            25.58                9             2                  10
+ char:rnaseq.rank             43           34        9            20.93                9             0                   4
+char:rnaseq.score             43           34        9            20.93                9             0                  34
+char:fat.fraction             43           34        9            20.93                9             0                  34
+          char:t1             43           34        9            20.93                9             0                   5
+
+7. DESCRIPTIVE BATCH ASSOCIATION
+
+batch_vs_condition
+Chi-square statistic: 3.4492
+Cramer's V: 0.2832
+Asymptotic p-value: 0.327411
+Expected cells below 5: 6/8 (75.00%)
+
+batch_vs_group
+Chi-square statistic: 27.2915
+Cramer's V: 0.4600
+Asymptotic p-value: 0.00701392
+Expected cells below 5: 18/20 (90.00%)
+
+Interpretation caution: sparse contingency tables can make asymptotic chi-square p-values unreliable. Use the cross-tabulations and Cramer's V descriptively.
+
+8. GENERATING FIGURES
+
+9. ASSESSMENT COMPLETED
+No samples or genes were removed.
+No differential expression model was fitted.
+Statistical design rank will be checked in Step 3.5.
+
+Results saved in:
+C:\Users\hp\Documents\GitHub\AI4Transcriptomics_AI4OH_2026\practical\results\step3_de\batch_assessment

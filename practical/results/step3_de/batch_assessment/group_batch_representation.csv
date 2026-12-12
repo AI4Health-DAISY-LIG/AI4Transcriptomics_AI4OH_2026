@@ -1,0 +1,6 @@
+group,n_samples,n_batches,batches_present,batches_absent,batches_shared_with_control
+Control,9,2,III;IV,I;II,III;IV
+G1,10,3,II;III;IV,I,III;IV
+G2,5,2,II;III,I;IV,III
+G3,13,4,I;II;III;IV,,III;IV
+G4,6,2,I;III,II;IV,III
