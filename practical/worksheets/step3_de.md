@@ -21,7 +21,9 @@ batch was included in the primary model as a technical covariate because the Ste
 
 Covariates you wanted and could not include, and why: 
 
-Age and gender were considered, but values are available for only 34 of the 43 samples. Several pathology-related variables are also incomplete. They were not added to these models because missing values would reduce the number of samples and the group sizes are already small, especially for G2 (5) and G4 (6). Tissue was not included because all samples have the same tissue annotation (muscle biopsy), so it cannot explain variation between samples. rnaseq.rank was used to define the four groups rather than being added as a separate covariate.
+Age and gender were considered, but values are available for only 34 of the 43 samples. Several pathology-related variables are also incomplete. They were not added to these models because missing values would reduce the number of samples and the group sizes are already small, especially for G2 (5) and G4 (6). The available tissue annotation was the same for all samples ("muscle biopsy"), so it could not be used as a covariate. However, the GEO metadata does not provide a sufficiently detailed and complete muscle-site variable for reliable adjustment across all samples.
+
+ Therefore, potential differences in the specific muscle sampled remain a limitation.  rnaseq.rank was used to define the four groups rather than being added as a separate covariate.
 
 There is also an important limitation to batch adjustment: batches I and II contain no Control samples. Batch and condition are therefore not fully crossed, so the batch-adjusted results should be interpreted with this limitation in mind.
 
@@ -119,8 +121,9 @@ These are possible explanations, not conclusions established by this differentia
 2-I retained the Step 2 filter: at least 10 counts in at least 9 samples. This left 19,258 genes and all 43 samples.
 3-I used Control as the reference level for all contrasts.
 4-I used ~ batch + condition and ~ batch + group as the primary designs because batch may contribute technical variation. I also ran ~ condition and ~ group without batch as sensitivity analyses.
-5-I did not add age, gender or pathology variables because several are missing for 9 or more samples, and adding multiple covariates would further reduce the available sample size. Tissue was constant across all samples. The author-defined rnaseq.rank was used to create G1–G4.
-6-I saved the two model outputs separately in results/step3_de_without_batch/ and results/step3_de_with_batch/ so that the second run would not overwrite the first.
+5-I did not add age, gender or pathology variables because several are missing for 9 or more samples, and adding multiple covariates would further reduce the available sample size. 
+The GEO metadata records all samples as "muscle biopsy", but it does not provide sufficiently detailed and complete muscle-type information for reliable adjustment across all samples. Therefore, specific muscle-type differences could not be included as a covariate and remain a limitation.
+
 7-I selected FSHD vs Control in the batch-adjusted model for the top-10-gene table and reported genes in order of adjusted p-value.
 8-I interpreted the batch-adjusted results cautiously because batches I and II have no Control samples, meaning batch and condition are not fully crossed.
 9-I noted that the author-defined groups are based on DUX4 target-gene expression. Therefore, differential-expression results for these groups, especially DUX4 target genes, should be interpreted with care because the grouping is related to the expression signal being studied.
