@@ -50,22 +50,26 @@ Name the variable that separates the samples on PC1, then on PC2: the condition,
 a technical variable, the authors' group, or none you can name. Give the variance
 PC1 and PC2 explain.
 
-PC1 (63.86%): The strongest separation is associated with the technical variable batch.
+PC1 (63.86%): The plot shows some association with batch, particularly among samples with extreme PC1 values. However, the batches are not clearly separated, so batch cannot be identified as the sole or definitive driver of PC1.
 
-PC2 (11.17%): The strongest separation is associated with the authors' group variable rnaseq.rank.
+PC2 (11.17%): The authors' group variable, rnaseq.rank, shows a clearer association with PC2. Rank 4 samples tend to have higher PC2 values, while Rank 1 samples are generally located lower on the axis.
 
-Together, PC1 and PC2 explain approximately 75.03% of the total variance.
+Together, PC1 and PC2 explain approximately 75.03% of the total variance. These observations are descriptive and do not establish causality.
 
-The PCA also shows some separation between FSHD and Control samples, but the condition is not the only factor associated with the observed variation.
+The PCA shows partial separation between FSHD and Control samples, mainly along PC2. Control samples are mostly located in the lower-left region, while FSHD samples show greater dispersion. However, the two conditions are not completely separated, indicating that disease status is not the only source of variation.
 
 
 
 
 Compare your PCA with Figure 3 of the paper. The same or not, and why:
 
-The PCA plots show some similarities, particularly the partial separation between FSHD and Control samples. However, they are not exactly the same.
+The PCA results show some similarities to Figure 3 of the paper, particularly the clustering of control samples in the lower-left region and the greater dispersion of FSHD samples.
 
-One important reason is that the samples used in this analysis are baseline samples, whereas Figure 3 of the paper uses follow-up visit samples and controls. In addition, technical and sample-related variables, especially batch and rnaseq.rank, are associated with the variation observed in our PCA.
+However, the results are not directly identical. The paper presents PCA based on total RNA-seq data and colours samples according to the four FSHD groups defined by DUX4 target gene expression, together with controls. In this analysis, PCA was performed using log2(CPM) values from the 2,000 most variable genes after filtering, and the main plot was coloured by disease condition.
+
+When coloured by the authors' rnaseq.rank variable, the samples show an association between group rank and PC2, although the groups are not completely separated.
+
+Differences in the PCA approach, gene selection and data transformation may contribute to the differences between the plots.
 
 ## Samples I excluded, and why
 
@@ -74,12 +78,17 @@ One important reason is that the samples used in this analysis are baseline samp
 
 ## Decisions I made
 
-I matched count columns to GEO metadata using title instead of char:sample_id, because all 43 samples matched by title, while one sample (01-0022-1) did not match by sample_id. This allowed us to retain all 43 samples without dropping any.
 
-I selected a gene filtering threshold of at least 10 counts in at least 9 samples. This removed low-expression genes while retaining 19,258 genes for downstream analysis.
+I matched the count matrix columns to the GEO metadata using sample titles rather than `char:sample_id`. All 43 samples matched by title. One sample ID (`01-0022-1`) did not match the corresponding GEO sample ID (`01-0022`), so I documented this discrepancy rather than changing the identifiers without evidence.
 
-I retained all 43 samples because the metadata and count data could be matched successfully using the sample titles.
+I retained all 43 samples because their titles could be matched successfully between the count matrix and GEO metadata.
 
-For PCA, I used the 2,000 most variable genes after filtering. This allowed the main sources of variation between samples to be explored.
+For gene filtering, I selected a threshold of at least 10 counts in at least 9 samples. This removed low-expression genes while retaining genes expressed in a sufficient number of samples. The number of genes decreased from 27,506 to 19,258.
 
-I examined PCA plots using condition, technical variables, and the authors' rnaseq.rank grouping to distinguish biological variation from possible technical effects.
+I checked that all four biomarker genes used in the paper (LEUTX, KHDC1L, PRAMEF2 and TRIM43) passed the filtering threshold.
+
+For PCA, I used the 2,000 most variable genes after filtering and log2-transformed CPM values. I examined the first two principal components, which explained 63.86% and 11.17% of the variance, respectively.
+
+I generated PCA plots coloured by condition, batch, instrument model and the authors' `rnaseq.rank` variable. This allowed me to examine biological and potential technical sources of variation.
+
+I retained the PCA results as descriptive evidence and avoided interpreting the observed associations as proof of causality.
