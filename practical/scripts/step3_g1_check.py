@@ -35,8 +35,7 @@ def main():
         "G1 vs Control (with batch)\n"
         f"Significant genes (padj < {ALPHA}): {len(significant)}\n"
         f"Higher expression in G1: {higher}\n"
-        f"Lower expression in G1: {lower}\n"
-    )
+        f"Lower expression in G1: {lower}\n")
 
     output = RESULTS / "g1_check.txt"
     output.write_text(summary, encoding="utf-8")
