@@ -136,6 +136,14 @@ Overall, the deposited metadata allows adjustment for some potential confounding
 
 Therefore, the observed differences in gene expression are associated with FSHD status in this dataset, but they cannot all be attributed exclusively to the disease.
 
+**How far my analysis supports one conclusion of the paper**
+
+The paper concludes that the four-gene DUX4 biomarker score is associated with MRI evidence of muscle involvement, particularly STIR signal.
+
+My analysis supports this conclusion. The correlation between my biomarker score and the deposited STIR rating was 0.603 (Spearman, n = 34), which is close to the value reported in the paper (0.61). In addition, 20 of the 23 STIR-positive FSHD biopsies (87%) showed DUX4 target expression according to the deposited groups.
+
+However, this is a partial reproduction rather than an exact replication. I used log2(CPM + 1) as a substitute for the paper's DESeq2-based transformation, and the analysis relies on the deposited MRI measurements. Therefore, the results support an association but do not establish causality.
+
 
 
 
@@ -151,8 +159,7 @@ Therefore, the observed differences in gene expression are associated with FSHD 
 
 ## Choices I made and would defend
 
--
-## Choices I made and would defend
+
 
 1. *Using the deposited count matrix:* I used the raw count matrix provided by GEO rather than repeating the complete RNA-seq preprocessing pipeline. This made the analysis reproducible from the available dataset and avoided introducing differences from a new read-alignment pipeline.
 
