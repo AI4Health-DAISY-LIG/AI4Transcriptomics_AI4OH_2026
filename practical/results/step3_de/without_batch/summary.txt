@@ -1,0 +1,35 @@
+STEP 3: DIFFERENTIAL EXPRESSION SUMMARY
+=================================================================
+Analysis mode: without_batch
+PyDESeq2 version: 0.5.4
+Samples: 43
+Filtered raw count genes: 19258
+Reference category: Control
+Adjusted p-value threshold: 0.05
+Additional fold-change threshold: None
+Cook's distance filtering: Enabled
+Independent filtering: Enabled
+Log2 fold-change shrinkage: Not applied
+
+MODEL FORMULAS
+~ condition
+    ~ group
+
+DIFFERENTIAL EXPRESSION RESULTS
+     comparison  genes_input  genes_with_pvalue  genes_with_padj  significant  upregulated  downregulated
+FSHD_vs_Control        19258              19258            19258         6557         4656           1901
+  G1_vs_Control        19258              19225            19225         3150         2773            377
+  G2_vs_Control        19258              19225            19225          366          330             36
+  G3_vs_Control        19258              19225            19225         3808         2929            879
+  G4_vs_Control        19258              19225            19225         9615         5231           4384
+
+Genes with pvalue: non-missing raw p-values.
+Genes with padj: non-missing adjusted p-values.
+Significant: padj < 0.05.
+Upregulated: significant with positive log2FC.
+Downregulated: significant with negative log2FC.
+
+Total runtime: 2.64 minutes
+Output directory: C:\Users\hp\Documents\GitHub\AI4Transcriptomics_AI4OH_2026\practical\results\step3_de\without_batch
+
+ANALYSIS COMPLETED SUCCESSFULLY

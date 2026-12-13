@@ -1,0 +1,6 @@
+comparison,design,model_samples,contrast_case_samples,contrast_control_samples,genes_input,genes_with_pvalue,genes_with_padj,genes_without_pvalue,genes_without_padj,significant,upregulated,downregulated,significant_zero_lfc,significant_other_lfc
+FSHD_vs_Control,~ condition,43,34,9,19258,19258,19258,0,0,6557,4656,1901,0,0
+G1_vs_Control,~ group,43,10,9,19258,19225,19225,33,33,3150,2773,377,0,0
+G2_vs_Control,~ group,43,5,9,19258,19225,19225,33,33,366,330,36,0,0
+G3_vs_Control,~ group,43,13,9,19258,19225,19225,33,33,3808,2929,879,0,0
+G4_vs_Control,~ group,43,6,9,19258,19225,19225,33,33,9615,5231,4384,0,0
