@@ -101,6 +101,27 @@ def main(optional: bool) -> None:
     with gzip.open(config.RAW / config.COUNTS_FILE, "rt") as fh:
         header = fh.readline().rstrip("\n").split(",")
     cols = [c.strip('"') for c in header[1:]]
+        # Reproducibility check: every count column must match one GEO sample title.
+    count_ids = pd.Index(cols).astype(str).str.strip()
+    sample_ids = samples["title"].astype(str).str.strip()
+
+    if sample_ids.duplicated().any():
+        raise SystemExit("ERROR: duplicate sample titles found in GEO metadata.")
+
+    if count_ids.duplicated().any():
+        raise SystemExit("ERROR: duplicate sample columns found in counts file.")
+
+    missing_from_counts = sorted(set(sample_ids) - set(count_ids))
+    missing_from_metadata = sorted(set(count_ids) - set(sample_ids))
+
+    if missing_from_counts or missing_from_metadata:
+        raise SystemExit(
+            "ERROR: sample matching failed.\n"
+            f"GEO samples missing from counts: {missing_from_counts}\n"
+            f"Count columns missing from GEO metadata: {missing_from_metadata}"
+        )
+
+    print(f"PASS: all {len(count_ids)} count columns match unique GEO sample titles.")
     report = [f"columns in counts file: {len(cols)}", f"GSM records in GEO: {len(samples)}"]
     for key in ["title", "char:sample_id"]:
         ids = set(samples[key].astype(str)) if key in samples.columns else set()
