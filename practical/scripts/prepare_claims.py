@@ -11,7 +11,8 @@ g4 = pd.read_excel("doc/Supplemental Table S10.xlsx",
 g1 = pd.read_excel("doc/Supplemental Table S5.xlsx",
                    header=1,
                    index_col=0)
-
+                   
+# First five genes listed in supplementary table S5
 genes = ["PRG4", "COMP", "MARCO", "TNMD", "TNC"]
 
 g1 = g1[g1["gene_name"].isin(genes)]
