@@ -1,0 +1,35 @@
+[score] Spearman of my score with the deposited variables:
+    variable  n  spearman
+rnaseq.score 34     0.991
+        stir 34     0.603
+      active 32     0.679
+      inflam 32     0.671
+  path.score 32     0.585
+ rnaseq.rank 34     0.953
+fat.fraction 34     0.278
+          t1 34     0.431
+[score] my score by authors' group (0 = control): min, median, max
+                 count   min  median    max
+deposited_group                            
+0                    9 -0.01   -0.01   0.06
+1                   10 -0.01    0.02   0.19
+2                    5  0.17    0.27   0.42
+3                   13  0.74    2.23   5.61
+4                    6  6.13    9.92  13.02
+[MRI/STIR] STIR-positive biopsies expressing DUX4 targets:
+20/23
+[MRI/STIR] Mean biomarker score:
+MRI-normal: 0.304 (SD=0.777, n=10)
+STIR-positive: 3.667 (SD=3.977, n=23)
+[step3_de_with_batch_G3_vs_Control] claimed genes: 18  found: 18
+[step3_de_with_batch_G3_vs_Control] significant: 15
+[step3_de_with_batch_G3_vs_Control] same direction: 18
+[step3_de_with_batch_G4_vs_Control] claimed genes: 18  found: 18
+[step3_de_with_batch_G4_vs_Control] significant: 18
+[step3_de_with_batch_G4_vs_Control] same direction: 18
+[step3_de_without_batch_G3_vs_Control] claimed genes: 18  found: 18
+[step3_de_without_batch_G3_vs_Control] significant: 18
+[step3_de_without_batch_G3_vs_Control] same direction: 18
+[step3_de_without_batch_G4_vs_Control] claimed genes: 18  found: 18
+[step3_de_without_batch_G4_vs_Control] significant: 18
+[step3_de_without_batch_G4_vs_Control] same direction: 18
