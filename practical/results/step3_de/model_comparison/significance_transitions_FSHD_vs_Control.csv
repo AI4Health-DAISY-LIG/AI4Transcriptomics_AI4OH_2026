@@ -1,0 +1,4 @@
+without_batch,significant,not_significant,unavailable
+significant,3498,3047,12
+not_significant,45,12630,26
+unavailable,0,0,0

@@ -1,0 +1,185 @@
+=================================================================
+STEP 3.8: GENE-LEVEL MODEL COMPARISON
+=================================================================
+Adjusted p-value threshold: 0.05
+Expected genes per comparison: 19258
+Matching variable: Ensembl gene ID
+Original differential expression files preserved.
+
+-----------------------------------------------------------------
+COMPARISON: FSHD_vs_Control
+-----------------------------------------------------------------
+genes_matched: 19258
+significant_without: 6557
+significant_with: 3543
+shared_significant: 3498
+unadjusted_only: 3059
+adjusted_only: 45
+neither_significant: 12656
+significant_union: 6602
+jaccard_similarity: 0.529839
+retention_percent: 53.347567
+net_reduction_percent: 45.966143
+finite_lfc_pairs: 19258
+pearson_lfc: 0.979111
+spearman_lfc: 0.975435
+shared_same_direction: 3498
+shared_opposite_direction: 0
+shared_direction_not_evaluable: 0
+shared_direction_agreement_percent: 100.000000
+missing_padj_without: 0
+missing_padj_with: 38
+lost_significance: 3047
+gained_significance: 45
+significant_to_unavailable: 12
+unavailable_to_significant: 0
+Validation status: PASS
+
+-----------------------------------------------------------------
+COMPARISON: G1_vs_Control
+-----------------------------------------------------------------
+genes_matched: 19258
+significant_without: 3150
+significant_with: 786
+shared_significant: 776
+unadjusted_only: 2374
+adjusted_only: 10
+neither_significant: 16098
+significant_union: 3160
+jaccard_similarity: 0.245570
+retention_percent: 24.634921
+net_reduction_percent: 75.047619
+finite_lfc_pairs: 19258
+pearson_lfc: 0.960281
+spearman_lfc: 0.965019
+shared_same_direction: 776
+shared_opposite_direction: 0
+shared_direction_not_evaluable: 0
+shared_direction_agreement_percent: 100.000000
+missing_padj_without: 33
+missing_padj_with: 78
+lost_significance: 2318
+gained_significance: 9
+significant_to_unavailable: 56
+unavailable_to_significant: 1
+Validation status: PASS
+
+-----------------------------------------------------------------
+COMPARISON: G2_vs_Control
+-----------------------------------------------------------------
+genes_matched: 19258
+significant_without: 366
+significant_with: 209
+shared_significant: 179
+unadjusted_only: 187
+adjusted_only: 30
+neither_significant: 18862
+significant_union: 396
+jaccard_similarity: 0.452020
+retention_percent: 48.907104
+net_reduction_percent: 42.896175
+finite_lfc_pairs: 19258
+pearson_lfc: 0.963621
+spearman_lfc: 0.956784
+shared_same_direction: 179
+shared_opposite_direction: 0
+shared_direction_not_evaluable: 0
+shared_direction_agreement_percent: 100.000000
+missing_padj_without: 33
+missing_padj_with: 78
+lost_significance: 177
+gained_significance: 22
+significant_to_unavailable: 10
+unavailable_to_significant: 8
+Validation status: PASS
+
+-----------------------------------------------------------------
+COMPARISON: G3_vs_Control
+-----------------------------------------------------------------
+genes_matched: 19258
+significant_without: 3808
+significant_with: 1888
+shared_significant: 1859
+unadjusted_only: 1949
+adjusted_only: 29
+neither_significant: 15421
+significant_union: 3837
+jaccard_similarity: 0.484493
+retention_percent: 48.818277
+net_reduction_percent: 50.420168
+finite_lfc_pairs: 19258
+pearson_lfc: 0.973382
+spearman_lfc: 0.979521
+shared_same_direction: 1859
+shared_opposite_direction: 0
+shared_direction_not_evaluable: 0
+shared_direction_agreement_percent: 100.000000
+missing_padj_without: 33
+missing_padj_with: 78
+lost_significance: 1899
+gained_significance: 27
+significant_to_unavailable: 50
+unavailable_to_significant: 2
+Validation status: PASS
+
+-----------------------------------------------------------------
+COMPARISON: G4_vs_Control
+-----------------------------------------------------------------
+genes_matched: 19258
+significant_without: 9615
+significant_with: 6106
+shared_significant: 5912
+unadjusted_only: 3703
+adjusted_only: 194
+neither_significant: 9449
+significant_union: 9809
+jaccard_similarity: 0.602712
+retention_percent: 61.487259
+net_reduction_percent: 36.495060
+finite_lfc_pairs: 19258
+pearson_lfc: 0.971517
+spearman_lfc: 0.966715
+shared_same_direction: 5912
+shared_opposite_direction: 0
+shared_direction_not_evaluable: 0
+shared_direction_agreement_percent: 100.000000
+missing_padj_without: 33
+missing_padj_with: 78
+lost_significance: 3649
+gained_significance: 188
+significant_to_unavailable: 54
+unavailable_to_significant: 6
+Validation status: PASS
+
+=================================================================
+SIGNIFICANT GENE OVERLAP SUMMARY
+=================================================================
+     comparison  significant_without  significant_with  shared_significant  unadjusted_only  adjusted_only  jaccard_similarity
+FSHD_vs_Control                 6557              3543                3498             3059             45              0.5298
+  G1_vs_Control                 3150               786                 776             2374             10              0.2456
+  G2_vs_Control                  366               209                 179              187             30              0.4520
+  G3_vs_Control                 3808              1888                1859             1949             29              0.4845
+  G4_vs_Control                 9615              6106                5912             3703            194              0.6027
+
+=================================================================
+FOLD-CHANGE AGREEMENT SUMMARY
+=================================================================
+     comparison  pearson_lfc  spearman_lfc  shared_same_direction  shared_opposite_direction  shared_direction_agreement_percent
+FSHD_vs_Control       0.9791        0.9754                   3498                          0                               100.0
+  G1_vs_Control       0.9603        0.9650                    776                          0                               100.0
+  G2_vs_Control       0.9636        0.9568                    179                          0                               100.0
+  G3_vs_Control       0.9734        0.9795                   1859                          0                               100.0
+  G4_vs_Control       0.9715        0.9667                   5912                          0                               100.0
+
+INTERPRETATION NOTES
+Unadjusted-only and adjusted-only categories may include genes with unavailable adjusted p-values.
+Significance transitions distinguish unavailable tests from tested but nonsignificant genes.
+Fold-change correlations use all matched genes with finite estimates in both models.
+Direction agreement is calculated among shared significant genes with finite nonzero fold changes.
+High correlation does not establish absence of confounding or model validity.
+The comparison does not fit new differential expression models.
+
+Comparisons completed: 5/5
+OVERALL VALIDATION STATUS: PASS
+Results saved in: C:\Users\hp\Documents\GitHub\AI4Transcriptomics_AI4OH_2026\practical\results\step3_de\model_comparison
+=================================================================
