@@ -17,6 +17,7 @@ from __future__ import annotations
 import matplotlib
 import numpy as np
 import pandas as pd
+import os
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -31,7 +32,7 @@ ALPHA = 0.05
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = True
+ADJUST_FOR_BATCH = os.environ.get("ADJUST_FOR_BATCH", "1") == "1"
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
