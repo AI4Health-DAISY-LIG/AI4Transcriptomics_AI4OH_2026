@@ -16,3 +16,9 @@ deposited_group
 2                    5   1.32    2.42   3.06
 3                   13   5.55    8.97  13.29
 4                    6  15.95   18.96  23.10
+[G3_vs_Control] claimed genes: 62  found in my results: 62
+[G3_vs_Control] significant in my results (padj < 0.05): 60
+[G3_vs_Control] same direction as the paper: 62
+[G4_vs_Control] claimed genes: 72  found in my results: 72
+[G4_vs_Control] significant in my results (padj < 0.05): 68
+[G4_vs_Control] same direction as the paper: 72
