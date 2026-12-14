@@ -1,0 +1,58 @@
+STEP 3.12: BIOMARKER ANALYSIS REPORT
+======================================================================
+Primary models: batch-adjusted
+Sensitivity models: unadjusted
+Significance threshold: 0.05
+Matching: exact Ensembl gene identifiers
+Biomarker records: 40/40
+Top-gene records: 100/100
+
+PRIMARY BIOMARKER RESULTS
+     comparison gene_name  baseMean  log2FoldChange    lfcSE         padj    significance
+FSHD_vs_Control     LEUTX 15.540026        4.736291 1.533470 1.858199e-02     Significant
+FSHD_vs_Control    KHDC1L 39.117138        5.886585 1.261707 3.380065e-04     Significant
+FSHD_vs_Control   PRAMEF2 29.385938        6.737705 1.582201 1.075171e-03     Significant
+FSHD_vs_Control    TRIM43 43.131286        5.621254 1.453379 3.033792e-03     Significant
+  G1_vs_Control     LEUTX 15.540026       -0.610339 1.437062 8.393543e-01 Not significant
+  G1_vs_Control    KHDC1L 39.117138       -0.228025 1.130162 9.292910e-01 Not significant
+  G1_vs_Control   PRAMEF2 29.385938        0.529978 1.530468 8.717070e-01 Not significant
+  G1_vs_Control    TRIM43 43.131286        0.796225 1.230475 7.426587e-01 Not significant
+  G2_vs_Control     LEUTX 15.540026       -0.494135 1.608563 9.486542e-01 Not significant
+  G2_vs_Control    KHDC1L 39.117138        4.060077 0.901617 2.518524e-03     Significant
+  G2_vs_Control   PRAMEF2 29.385938        3.364062 1.387826 2.655011e-01 Not significant
+  G2_vs_Control    TRIM43 43.131286        2.326545 1.249210 4.462827e-01 Not significant
+  G3_vs_Control     LEUTX 15.540026        4.718461 1.033990 5.820112e-04     Significant
+  G3_vs_Control    KHDC1L 39.117138        6.271800 0.840144 5.319720e-10     Significant
+  G3_vs_Control   PRAMEF2 29.385938        7.157978 1.246432 5.104013e-06     Significant
+  G3_vs_Control    TRIM43 43.131286        5.942371 1.052400 7.851958e-06     Significant
+  G4_vs_Control     LEUTX 15.540026        8.043366 1.104633 3.015619e-10     Significant
+  G4_vs_Control    KHDC1L 39.117138        8.486173 0.930832 4.948590e-16     Significant
+  G4_vs_Control   PRAMEF2 29.385938        9.517294 1.418185 9.703725e-09     Significant
+  G4_vs_Control    TRIM43 43.131286        8.756853 1.314382 1.260800e-08     Significant
+
+SIGNIFICANT BIOMARKERS PER COMPARISON
+comparison
+FSHD_vs_Control    4
+G1_vs_Control      0
+G2_vs_Control      1
+G3_vs_Control      4
+G4_vs_Control      4
+
+TOP 10 GENES: FSHD VS CONTROL
+ rank gene_name            gene_id  log2FoldChange         padj
+    1      COMP ENSG00000105664.10        7.698337 1.487584e-11
+    2    CDKN1A ENSG00000124762.13        3.273520 3.043692e-09
+    3   PLA2G2A ENSG00000188257.10        5.968945 9.262349e-08
+    4      PRG4 ENSG00000116690.12        4.667968 9.262349e-08
+    5       TNC ENSG00000041982.15        3.352875 1.146875e-07
+    6      TNMD  ENSG00000000005.5        5.114174 1.484868e-07
+    7   EPB41L3 ENSG00000082397.16        1.642169 3.429301e-07
+    8      MYL4  ENSG00000198336.9        3.919724 2.458473e-06
+    9   TNFAIP6  ENSG00000123610.4        1.752063 2.549214e-06
+   10      CTGF  ENSG00000118523.5        2.111337 2.549214e-06
+
+Ranking: adjusted p-value, raw p-value, gene ID.
+No additional fold-change threshold.
+Original DE files preserved.
+No statistical models refitted.
+VALIDATION STATUS: PASS
