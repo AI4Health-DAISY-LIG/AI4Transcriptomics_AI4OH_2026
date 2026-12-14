@@ -98,7 +98,7 @@ The paper reports the clinical severity score (CSS), genotype information and th
 
 ## FAIR score
 
-Total: 27/30 (see `fair_score.md`). The two weakest criteria and why:
+Total: 28/30 (see `fair_score.md`). The two weakest criteria and why:
 
 F2: Sample metadata are rich: condition, donor, sex, age, tissue, batch are present for every sample. Some age and gender values in sample are missing.
 R6: A reader can tell which deposited file feeds which figure of the paper. 

@@ -26,9 +26,12 @@ In the scipt of paper, they also kept genes with greater than 20 counts across a
 
 Figures (in `results/step2_qc/`):
 
-- PCA coloured by condition: ?
+- PCA coloured by condition: 
+Controls and FSHDs cluster separately, while FSHD samples are more widely distributed but partially mixed with controls; PC1 and PC2 explained 58% and 16% of the variance.
 - PCA coloured by each technical variable: 
+Batch I shows little separation, but samples from other batches largely overlap(All samples have the same instrument model).
 - PCA coloured by the authors' group (`rnaseq.rank`): 
+Groups with higher RNA-seq ranks generally lie further from the controls. Group 4 shows clear separation, while two Group 1 samples (01-0037 and 32-0016) appear as potential outliers(they are still kept in downstream analysis).
 
 
 Name the variable that separates the samples on PC1, then on PC2: the condition,
@@ -50,6 +53,6 @@ no samples are excluded.
 ## Decisions I made
 
 min counts: 12
-Regarding to the counts of 4 biomarkers,  min_counts = 12 is the largest threshold that the 4 biomarkers could still remain after gene filtering and genes with low counts could be filtered.
+I chose a minimum count threshold of 12 raw counts in at least 9 samples because it was the highest value that retained all four DUX4 biomarkers while removing more low-count genes.
 keep sample '01-0022-1' by identifying samples using 'title';
 The number of n_top was changed to 500, aimed to make PCA using the most variable 500 genes, and the grouping might be clearer. 
