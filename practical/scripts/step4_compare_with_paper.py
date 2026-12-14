@@ -248,4 +248,66 @@ if __name__ == "__main__":
 
 
 
+# Figure 2 reproduction using my calculated biomarker scores
+meta_fig2 = pd.read_csv(
+    config.PROCESSED / "metadata_no_outliers.csv", index_col=0
+)
+scores_fig2 = pd.read_csv(OUT / "biomarker_score.csv", index_col=0)
+
+df_fig2 = meta_fig2.join(scores_fig2[["my_score"]], validate="one_to_one")
+df_fig2 = df_fig2.loc[
+    df_fig2["condition"].astype(str).str.strip().str.upper().eq("FSHD")
+].copy()
+
+for column in ["char:stir", "char:t1", "my_score"]:
+    df_fig2[column] = pd.to_numeric(df_fig2[column], errors="coerce")
+
+# MRI normal: STIR = 0 and T1 = 0; STIR+: STIR > 0.
+groups_fig2 = {
+    "MRI normal": df_fig2.loc[
+        df_fig2["char:stir"].eq(0) & df_fig2["char:t1"].eq(0),
+        "my_score"
+    ].dropna(),
+    "STIR+": df_fig2.loc[
+        df_fig2["char:stir"].gt(0), "my_score"
+    ].dropna(),
+}
+
+fig, ax = plt.subplots(figsize=(5, 5))
+
+for position, (label, values) in enumerate(groups_fig2.items()):
+    ax.errorbar(
+        position,
+        values.mean(),
+        yerr=values.std(ddof=1),
+        fmt="o",
+        color="black",
+        markersize=8,
+        capsize=8,
+        linewidth=2,
+    )
+
+ax.set_xticks([0, 1])
+ax.set_xticklabels([
+    f"{label}\n(n={len(values)})"
+    for label, values in groups_fig2.items()
+])
+ax.set_ylabel("Four-gene FSHD biomarker score (VST)")
+ax.set_title("Mean ± SD")
+ax.set_xlim(-0.5, 1.5)
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+
+fig.tight_layout()
+fig.savefig(OUT / "figure2.png", dpi=300, bbox_inches="tight")
+plt.close(fig)
+
+for label, values in groups_fig2.items():
+    print(
+        f"{label}: n = {len(values)}, "
+        f"mean = {values.mean():.6f}, "
+        f"SD = {values.std(ddof=1):.6f}"
+    )
+
+
 # Gene results comparison

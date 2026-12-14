@@ -19,7 +19,7 @@ rlog not available, substitute variance-stabilizing transformation (VST) (ref: L
 | My score against the deposited score (Spearman) | |0.997 | YES|
 | Biomarker expression in the controls |either not detected or expressed at extremely low levels | Median -0.30   [-0.30;1.12]|YES |
 | STIR-positive biopsies that express DUX4 targets |20 out of 23 (87%)  |20 out of 22 (91%) |YES |
-| Mean score in MRI-normal and in STIR-positive muscles |1.4 (SD 2.4) vs 7.7 (SD 5.7) | 1.4 (SD 2.6) VS 7.99 (SD 5.78)| YES|
+| Mean score in MRI-normal and in STIR-positive muscles |1.4 (SD 2.4) vs 7.7 (SD 5.7) | 1.6 (SD 3.4) VS 10.1 (SD 6.7)| Value NO, Direction YES|
 | Score against STIR rating (Spearman) |0.61 | 0.606|YES |
 | Score against pathology score (Spearman) |0.63 | 0.571| YES|
 
