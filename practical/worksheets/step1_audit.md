@@ -7,6 +7,7 @@ Keep it short and factual. Take each number from `results/step1_audit/`.
 ## What I downloaded
 
 | File | Size | What it holds | Why I need it (or not) |
+|------|------|---------------|------------------------|
 |Gene_names.cvs|3.38MB|Gene identity, names, and types|identify genes studied in the RNA-seq analysis with role in the disease; to audit the biopsy gene counts; quality check before running all tasks|
 |Gencode.v24.annotation.gtf.gz|36.9MB|gene ID names, genomic position, transcript isoform, exon position, gene biotype |to audit the annotation and the biopsy gene counts; quality check before running all tasks|
 |GSE115650_all.soft.txt|12.8MB |every FSHD sample characteristics, site, age , gender, clinical variables, batch, etc |to audit characteristics of patients and detect potential confounders |
@@ -23,17 +24,20 @@ Keep it short and factual. Take each number from `results/step1_audit/`.
 Number of samples: 43 (34 FSHD and 9 Controls)
 
 Condition groups and counts: 
-condition,I,II,III,IV,All
-Control,0,0,6,3,9
-FSHD,5,5,16,8,34
+condition,I,II,III,IV,All\
+Control,0,0,6,3,9\
+FSHD,5,5,16,8,34\
 All,5,5,22,11,43
 
-Variables available per sample (list the columns of `sample_table.csv`): (I'm having difficulties writing a code to extract the list so I opened the file in excel and copied the first title row => should write code to extract list)
+Variables available per sample (list the columns of `sample_table.csv`): (I'm having difficulties writing a code to extract the list so I opened the file in excel and copied the first title row)
+
 gsm	title;	geo_accession;	status	submission_date;	last_update_date;	type;	channel_count;	source_name_ch1;	organism_ch1;	taxid_ch1;	char:subject status;	char:age;	char:gender;	char:path.score;	char:inflam;	char:active;	char:stir;	char:t1;	char:fat.fraction;	char:tissue;	char:rnaseq.score;	char:rnaseq.rank;	char:sample_id;	char:batch;	growth_protocol_ch1;	molecule_ch1;	extract_protocol_ch1;	data_processing;	platform_id;	contact_name;	contact_email;	contact_laboratory;	contact_department;	contact_institute;	contact_address;	contact_city;	contact_state;	contact_zip/postal_code;	contact_country;	instrument_model;	library_selection;	library_source;	library_strategy;	relation;	supplementary_file_1;	series_id;	data_row_count;	condition
+
 Controls miss the following variable: char:age;	char:gender;	char:path.score;	char:inflam;	char:active;	char:stir;	char:t1;	char:fat.fraction;	char:rnaseq.score;	char:rnaseq.rank;
 
 
 Variables that have a value for one condition only (see `missing_values.csv`): 
+
 Variable,Control,FSHD,n_samples_total
 char:subject status,9,34,43
 char:age,0,34,43
@@ -57,6 +61,7 @@ ALL Controls miss the following variables: age, gender, path.score, inflam, acti
 Yes
 
 What `counts_header_check.txt` shows, and what you decided: 
+
 It shows if the columns in counts file match the columns in the GEO records:
 columns in counts file: 43
 GSM records in GEO: 43
@@ -67,6 +72,7 @@ GSM records in GEO: 43
 [char:sample_id] columns without a GEO record: 01-0022-1
 [char:sample_id] GEO records without a column: 01-0022
 first columns: 01-0021, 01-0022-1, 01-0023, 01-0024, 01-0025, 01-0026, 01-0027, 01-0029
+
 Sample_id 01-0022-1 doesn't have a GEO record ; and sample_id 01-0022 in GEO records doesn't have a column. 
 
 char:sample_id 01-0022 in sample_table.csv should be replaced with 01-0022-1
@@ -80,7 +86,7 @@ whether it is technical (batch, instrument, tissue of sampling) or biological
 (sex, age). A technical variable that is unbalanced across conditions is a
 confounder: name it as such.
 
-## char:batch  >> Technical; Unbalanced between controls and FSHD so considered as confounder
+## char:batch  >> Technical; Unbalanced between controls and FSHD so considered as confounder. Controls come only from batches III and IV, whereas as FSHD patients come from the 4 batches. Is it possible to remove confounding for batches I and II? Or better conduct sensitivity analyses?
 
 | condition   |   I |   II |   III |   IV |   All |
 |:------------|----:|-----:|------:|-----:|------:|
@@ -136,7 +142,7 @@ Variables not found in the GEO record (Age and Gender are recorded for patients 
 -Size in KB of chromosome Short4q reported for patients
 -Other MRI measures: Quantitative DIXON fat/water maps; Fat saturated T2
 -Needle technique to extract biopsies (Biopsies were obtained under sterile condition using either UCH modified Bergstrom needles (Rochester) or regular Bergstrom needles (Seattle))
--The muscle biopsy pathology score is found in the GEO records however the 4 variables to compute the score are not found (variability in fiber size, percent of centrally located nuclei, interstitial fibrosis and muscle fiber)
+-The muscle biopsy pathology score is found in the GEO records however the 4 variables to compute the score are not found (variability in fiber size, percent of centrally located nuclei, interstitial fibrosis and muscle fiber).
 
 
 ## FAIR score
@@ -144,6 +150,7 @@ Variables not found in the GEO record (Age and Gender are recorded for patients 
 Total: 25/30 (see `fair_score.md`). The two weakest criteria and why:
 F2 (important variabes are missing and cannot be assessed to reproduce all paper results, compare groups for balance, and confounders )
 R1 (we don't have a legal permission to reuse the data)
+
 
 ## Decisions I made
 
@@ -155,7 +162,7 @@ R1 (we don't have a legal permission to reuse the data)
 -Should I perform feature selection top 2000 genes ?
 -How many principal components ? screeplot
 -What covariates should I consider: batch
-- I should plot PCA 4 times colored by condition, batch, age , sex?
+-I should plot PCA 4 times colored by condition, batch, age , sex?
 
 
 

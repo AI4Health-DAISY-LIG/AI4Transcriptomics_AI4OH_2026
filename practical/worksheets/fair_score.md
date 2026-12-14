@@ -24,7 +24,7 @@ evidence, so do not round up.
 | R4 | The sample table lets you rebuild the groups compared in the paper without guessing |2 |in "sample_table.csv" Column source_name_ch1|
 | R5 | The deposited files and the paper agree on the number of samples |2 |34 patients and 9 controls in deposited files, similar to paper |
 | R6 | A reader can tell which deposited file feeds which figure of the paper |1 | Not explicitly stated by the authors in the GEO series or the paper; in GEO https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE115650 we have statements such as Raw count matrices may be suitable for input into differential expression analysis tools. GSE115650_raw_counts_GRCh38.p13_NCBI.tsv.gz|
-| **Total** || **25/30** | |
+| **Total** || **25/30** | | Findable 7 points; Accessible 4 points; Interoperable 6 points; Reusable 8 points. Accessibility and interoperability are the strongest aspects, while reusability has the greatest room for improvement, particularly regarding licensing, processing provenance, and links between deposited files and paper figures.
 
 ## What blocks the reproduction
 

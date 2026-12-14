@@ -6,7 +6,7 @@
 
 Input matrix (which file, which filter): counts_no_outliers.csv; outlier 32-0016 removed; no filter appliied.
 Design formula:  ~ batch + condition; ~ batch + group
-Covariates included and why, or why not: I adjusted for Batch because there was a batch effect detected on PCA exploration that was recoverable;
+Covariates included and why, or why not: I adjusted for Batch because there was a batch effect detected on PCA exploration that could be partially recoverable;
 Covariates you wanted and could not include, and why: I wanted to include Gender and age which were missing for the controls although differences were reported by the authors. I wanted also to include or at least test for differences in site (rochester vs seattle) but I couldn't find this variable in the dataset. I wanted to include a term for parental dependency between samples but data were not available; Same for muscle type which was missing. I think these variables could be important confounders in the comparison between FSHD and controls.
 Number of samples per group: Control=9, G1=9, G2=5, G3=13, G4=6
 
@@ -42,8 +42,10 @@ Volcano plot:
 
 Top 10 genes by adjusted p-value for one comparison of your choice, with log2
 fold change:
+
 FSHD vs controls comparison: 
 Ensemble , gene_name, log2FoldChange, padj
+-------------------------------------------
 ENSG00000204505.4,PRAMEF9,23.578,7.2814e-71
 ENSG00000274764.5,PRAMEF27,23.153,2.8238e-67
 ENSG00000182330.10,PRAMEF8,22.374,6.2035e-46
