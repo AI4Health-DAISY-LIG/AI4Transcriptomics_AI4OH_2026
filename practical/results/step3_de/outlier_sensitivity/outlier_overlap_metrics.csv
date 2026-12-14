@@ -1,0 +1,2 @@
+primary_significant,reduced_significant,shared_significant,primary_only,reduced_only,jaccard_similarity,primary_retention_percent,finite_lfc_pairs,pearson_lfc,spearman_lfc,shared_direction_agreement,shared_direction_disagreement,shared_direction_unavailable
+786,19,18,768,1,0.0228716645489199,2.29007633587786,19258,0.883932818952629,0.856274232877729,18,0,0

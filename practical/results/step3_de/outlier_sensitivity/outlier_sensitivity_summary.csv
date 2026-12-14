@@ -1,0 +1,3 @@
+analysis,total_samples,group1_samples,control_samples,input_genes,valid_pvalue,valid_padj,missing_padj,significant,upregulated,downregulated
+Primary,43,10,9,19258,19180,19180,78,786,736,50
+Outliers excluded,41,8,9,19258,19228,19228,30,19,19,0

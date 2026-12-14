@@ -1,0 +1,64 @@
+STEP 3.13: OUTLIER SENSITIVITY REPORT
+======================================================================
+Design: ~ batch + group
+Contrast: G1 versus Control
+Temporarily excluded: 32-0016, 01-0037
+Primary samples: 43
+Reduced samples: 41
+Primary G1 samples: 10
+Reduced G1 samples: 8
+Control samples: 9
+Input genes: 19258
+Pre-fit design rank: 8/8
+Actual fitted design rank: 8/8
+
+DIFFERENTIAL EXPRESSION SUMMARY
+         analysis  total_samples  group1_samples  control_samples  input_genes  valid_pvalue  valid_padj  missing_padj  significant  upregulated  downregulated
+          Primary             43              10                9        19258         19180       19180            78          786          736             50
+Outliers excluded             41               8                9        19258         19228       19228            30           19           19              0
+
+OVERLAP AND FOLD-CHANGE AGREEMENT
+primary_significant              786.000000
+reduced_significant               19.000000
+shared_significant                18.000000
+primary_only                     768.000000
+reduced_only                       1.000000
+jaccard_similarity                 0.022872
+primary_retention_percent          2.290076
+finite_lfc_pairs               19258.000000
+pearson_lfc                        0.883933
+spearman_lfc                       0.856274
+shared_direction_agreement        18.000000
+shared_direction_disagreement      0.000000
+shared_direction_unavailable       0.000000
+
+SIGNIFICANCE STATUS TRANSITIONS
+status_reduced   Not significant  Significant  Unavailable
+status_primary                                            
+Not significant            18392            1            1
+Significant                  765           18            3
+Unavailable                   52            0           26
+
+DUX4 BIOMARKER COMPARISON
+gene_name           gene_id  log2FoldChange_primary  log2FoldChange_reduced  padj_primary  padj_reduced  status_primary  status_reduced
+    LEUTX ENSG00000213921.6               -0.610339               -0.436869      0.839354      0.942541 Not significant Not significant
+   KHDC1L ENSG00000256980.4               -0.228025                0.080156      0.929291      0.988297 Not significant Not significant
+  PRAMEF2 ENSG00000120952.4                0.529978                0.756157      0.871707      0.895926 Not significant Not significant
+   TRIM43 ENSG00000144015.4                0.796225                0.254614      0.742659      0.966374 Not significant Not significant
+
+TOP 10 REDUCED-MODEL GENES
+ rank gene_name            gene_id  log2FoldChange     padj
+    1      MYH8  ENSG00000133020.4        3.379760 0.007877
+    2      SNCA ENSG00000145335.15        3.028906 0.022071
+    3   EPB41L3 ENSG00000082397.16        1.282432 0.022071
+    4      PRG4 ENSG00000116690.12        3.445055 0.022071
+    5      COMP ENSG00000105664.10        4.281200 0.022071
+    6      SAA1 ENSG00000173432.10        5.014916 0.022071
+    7      TJP3 ENSG00000105289.14        2.906648 0.022071
+    8      MYL4  ENSG00000198336.9        2.888905 0.022071
+    9     GPR37  ENSG00000170775.2        2.114590 0.023576
+   10     SERP2 ENSG00000151778.10        1.356932 0.023576
+
+Primary input and DE files preserved.
+No permanent sample exclusion.
+VALIDATION STATUS: PASS
