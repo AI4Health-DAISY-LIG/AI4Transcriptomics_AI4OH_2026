@@ -28,6 +28,7 @@ batch: the overlaps are noticed (like iii and iv groups, for instance), but sepa
 Name the variable that separates the samples on PC1, then on PC2: the condition,
 a technical variable, the authors' group, or none you can name. Give the variance
 PC1 and PC2 explain.
+PC1 (63.86% of variance) shows partial separation by condition, with control samples mainly on the left and FSHD samples more widely distributed towards the right. PC2 (11.17% of variance) shows a clearer separation of the authors' groups, particularly group 4, which is shifted towards higher PC2 values. The groups partially overlap, and a possible batch effect should also be considered.
 
 Compare your PCA with Figure 3 of the paper. The same or not, and why:
 Regarding the similarties: Both PCA plots show some structure in the distribution of samples. The control samples tend to cluster together, while FSHD samples show more variability. The authors' groups also show differences in their distribution, with group 4 appearing more clearly separated (in comparison to group 3)
