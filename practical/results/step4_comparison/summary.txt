@@ -1,0 +1,37 @@
+[score] Spearman of my score with the deposited variables:
+    variable  n  spearman  deposited_spearman
+rnaseq.score 34     0.996               1.000
+        stir 34     0.577               0.555
+      active 32     0.686               0.691
+      inflam 32     0.665               0.670
+  path.score 32     0.571               0.584
+ rnaseq.rank 34     0.955               0.954
+fat.fraction 34     0.241               0.226
+          t1 34     0.398               0.392
+[score] my score by authors' group (0 = control): min, median, max
+                 count    min  median    max
+deposited_group                             
+0                    9  -0.32   -0.32   1.19
+1                   10  -0.32    0.37   1.08
+2                    5   1.40    2.56   3.23
+3                   13   5.82    9.41  13.82
+4                    6  16.51   19.58  23.73
+[score] MRI-normal FSHD (stir==0 & t1==0, n=10): my_score mean=1.71 (SD 3.54), deposited mean=1.38 (SD 2.58)
+[score] STIR+ FSHD (stir>0, n=23): my_score mean=10.03 (SD 7.05), deposited mean=7.67 (SD 5.85)
+[score] MRI-normal vs STIR+ tests on my_score: Mann-Whitney p=0.000747, Welch t-test p=9.27e-05
+[score] STIR+ biopsies in authors' groups 2-4: 20/23 (87.0%); above control max (1.19): 20/23 (87.0%)
+[FSHD_vs_Control] claimed genes: 20  found in my results: 20
+[FSHD_vs_Control] significant in my results (padj < 0.05): 18
+[FSHD_vs_Control] same direction as the paper: 19
+[G1_vs_Control] claimed genes: 8  found in my results: 8
+[G1_vs_Control] significant in my results (padj < 0.05): 4
+[G1_vs_Control] same direction as the paper: 7
+[G2_vs_Control] claimed genes: 4  found in my results: 4
+[G2_vs_Control] significant in my results (padj < 0.05): 1
+[G2_vs_Control] same direction as the paper: 3
+[G3_vs_Control] claimed genes: 4  found in my results: 4
+[G3_vs_Control] significant in my results (padj < 0.05): 4
+[G3_vs_Control] same direction as the paper: 4
+[G4_vs_Control] claimed genes: 4  found in my results: 4
+[G4_vs_Control] significant in my results (padj < 0.05): 4
+[G4_vs_Control] same direction as the paper: 4
