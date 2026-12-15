@@ -37,7 +37,9 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     # TODO(student): read results/step1_audit/counts_header_check.txt first. This join keeps
     # only the count columns whose name equals a GEO sample_id. If a column has no match,
     # find out which biopsy it is and decide: rename it, or leave it out and say why.
-    key = "char:sample_id" if "char:sample_id" in samples.columns else "title"
+    # Decision (worksheets/step1_audit.md): join on title, 43/43 matches; sample_id misses
+    # column 01-0022-1, which is the same biopsy as sample_id 01-0022 (GSM3186680).
+    key = "title"
     meta = samples.set_index(key).reindex(counts.columns)
     missing = meta["condition"].isna()
     if missing.any():
@@ -116,7 +118,7 @@ def main() -> None:
     top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)
-    pca = PCA(n_components=10)
+    pca = PCA(n_components=10, svd_solver="full")  # exact: the default solver is random here
     names = [f"PC{i + 1}" for i in range(10)]
     pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
     ratio = pca.explained_variance_ratio_

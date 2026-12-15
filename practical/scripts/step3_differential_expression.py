@@ -31,7 +31,9 @@ ALPHA = 0.05
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
+# Decision (worksheets/step3_de.md): batch is a confounder (batches I and II have no control),
+# so it goes in the design. The run with False is kept in results/step3_de/summary_no_batch.txt.
+ADJUST_FOR_BATCH = True
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:

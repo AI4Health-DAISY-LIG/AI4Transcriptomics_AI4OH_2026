@@ -1,0 +1,15 @@
+parameter,stated_in_paper,in_authors_code,value_stated,where,my_choice
+Read trimming,yes,yes,Trimmomatic 0.32,Methods,not redone (deposited counts)
+Aligner version,unclear,no,"""Tophat-21.0"" / Bowtie2 2.2.6; no TopHat release has this number",Methods,not redone (deposited counts)
+Genome and annotation,yes,yes,hg38 and GENCODE v24,Methods,GENCODE v24
+Counting method,yes,yes,summarizeOverlaps with IntersectionStrict,Methods,not redone (deposited counts)
+R and Bioconductor versions,yes,yes,"R 3.4 and Bioconductor 3.5 in the paper; R 3.5 and Bioconductor 3.7 in the authors' Readme.md",Methods,Python 3.12 (uv.lock)
+DESeq2 version,no,yes,DESeq2 1.16.1,scripts/about_cluster_deseq.nb.html (session info),PyDESeq2 0.5.4
+Score genes,yes,yes,"LEUTX, KHDC1L, PRAMEF2, TRIM43",Methods,same
+Score transformation and formula,yes,yes,rlog then sum of differences from the control average,Methods,VST instead of rlog
+PCA transformation,no,yes,rlog,scripts/makeManuscripts_supFigs.R line 82,log2 CPM
+PCA number of genes,no,yes,default of plotPCA (500 most variable genes),scripts/makeManuscripts_supFigs.R line 82,2000 most variable genes
+Gene filter,no,yes,more than 20 counts in total,scripts/makeSE.R line 164,>= 10 counts in >= 9 samples
+DE design formula,no,yes,~ pheno_type (no batch),scripts/misc_tools.R line 325,~ batch + group
+DE thresholds,no,yes,padj < 0.05 and |log2FC| >= 2,scripts/misc_tools.R line 357,padj < 0.05
+Test behind the P value of Figure 2,no,no,not found,,Mann-Whitney

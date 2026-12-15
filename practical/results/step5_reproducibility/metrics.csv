@@ -1,0 +1,14 @@
+metric,definition,value
+score_agreement,"Spearman, my score vs deposited score",0.996
+claims_recovered_G1_vs_Control,Figure 4 and 5 genes up with padj < 0.05,13/18
+claims_recovered_G2_vs_Control,Figure 4 and 5 genes up with padj < 0.05,4/18
+claims_recovered_G3_vs_Control,Figure 4 and 5 genes up with padj < 0.05,15/18
+claims_recovered_G4_vs_Control,Figure 4 and 5 genes up with padj < 0.05,18/18
+design_stability_FSHD_vs_Control,Jaccard index of the gene lists with and without batch,0.53
+design_stability_G1_vs_Control,Jaccard index of the gene lists with and without batch,0.25
+design_stability_G2_vs_Control,Jaccard index of the gene lists with and without batch,0.45
+design_stability_G3_vs_Control,Jaccard index of the gene lists with and without batch,0.48
+design_stability_G4_vs_Control,Jaccard index of the gene lists with and without batch,0.6
+parameters_in_paper,analysis parameters stated in the paper,6/14
+parameters_in_paper_or_code,"same, with the authors' GitHub code",12/14
+fair_score,total of worksheets/fair_score.md,22/30
