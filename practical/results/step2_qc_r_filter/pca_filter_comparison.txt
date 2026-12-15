@@ -1,0 +1,8 @@
+Matched samples: 43
+PC1: Pearson r = 0.999999980; |r| = 0.999999980; variance = 63.8643% vs 63.8029%
+  Largest absolute scores (main): 32-0016, 01-0037
+  Largest absolute scores (total counts): 32-0016, 01-0037
+PC2: Pearson r = 0.999998655; |r| = 0.999998655; variance = 11.1706% vs 11.1716%
+  Largest absolute scores (main): 01-0037, 32-0016
+  Largest absolute scores (total counts): 01-0037, 32-0016
+Same nearest sample in the PC1–PC2 plane: 43/43
