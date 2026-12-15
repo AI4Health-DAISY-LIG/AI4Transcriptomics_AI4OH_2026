@@ -51,4 +51,4 @@ It can be due to differences in sampled muscles, tissue composition, age or sex.
 ## Decisions I made
 
 - After comparing both designs, I retained batch adjustment 
-- I kept all 43 samples and used padj < 0.05 to identify significant genes
+- I kept all 43 samples and used padj < 0.05 to identify significant genes. 
