@@ -86,6 +86,7 @@ def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
         "deposited_group": pd.to_numeric(meta[config.GROUP_COL], errors="coerce"),
     })
     table.to_csv(OUT / "biomarker_score.csv")
+    
     rows = []
     for var in [config.SCORE_COL] + [v for v in config.PATHOLOGY_VARS if v != config.SCORE_COL]:
         other = pd.to_numeric(meta[var], errors="coerce")

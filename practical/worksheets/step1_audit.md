@@ -4,10 +4,7 @@
 
 Keep it short and factual. Take each number from `results/step1_audit/`.
 
-## What I downloaded
 
-| File | Size | What it holds | Why I need it (or not) |
-|------|------|---------------|------------------------|
 ## What I downloaded
 
 | File | Size | What it holds | Why I need it (or not) |
@@ -77,6 +74,7 @@ These missing variables limit the clinical characterization of the samples using
 ## FAIR score
 
 Total: 23/30 (see `fair_score.md`). The two weakest criteria and why:
+The two weakest criteria were **R1 (licence, score 0)** because no licence was identified, and **F2 (metadata richness, score 1)** because age and sex were missing for all 9 control samples.
 
 ## Decisions I made
 - The sample counts and metadata for all 43 samples were checked.
