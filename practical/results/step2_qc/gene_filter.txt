@@ -1,0 +1,9 @@
+rule: >= 10 counts in >= 5 samples (smallest analyzed group: G2, n=5)
+samples: 43 (0 dropped; joined on GEO 'title')
+genes before: 27506
+genes after: 20455
+biomarkers:
+  PRAMEF2 (ENSG00000120952.4): 17/43 samples >= 10 -> kept=True
+  TRIM43 (ENSG00000144015.4): 14/43 samples >= 10 -> kept=True
+  KHDC1L (ENSG00000256980.4): 20/43 samples >= 10 -> kept=True
+  LEUTX (ENSG00000213921.6): 10/43 samples >= 10 -> kept=True

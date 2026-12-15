@@ -34,15 +34,24 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     """Raw counts (genes x samples) and metadata aligned on the sample columns."""
     counts = pd.read_csv(config.RAW / config.COUNTS_FILE, index_col=0)
     samples = pd.read_csv(AUDIT / "sample_table.csv")
-    # TODO(student): read results/step1_audit/counts_header_check.txt first. This join keeps
-    # only the count columns whose name equals a GEO sample_id. If a column has no match,
-    # find out which biopsy it is and decide: rename it, or leave it out and say why.
-    key = "char:sample_id" if "char:sample_id" in samples.columns else "title"
+    # Decision (see results/step1_audit/counts_header_check.txt and worksheets/step1_audit.md):
+    # `char:sample_id` records GSM3186680 as "01-0022" whereas both the counts header and GEO
+    # `title` record it as "01-0022-1", so joining on `char:sample_id` silently drops one Group 3
+    # FSHD biopsy. Joining on `title` aligns all 43/43 samples without loss.
+    key = "title"
+    if samples[key].duplicated().any():
+        raise ValueError(f"Duplicate sample identifiers in metadata column '{key}'")
     meta = samples.set_index(key).reindex(counts.columns)
     missing = meta["condition"].isna()
     if missing.any():
-        print(f"[warn] {missing.sum()} count column(s) dropped, no GEO record under that name: "
-              f"{list(counts.columns[missing])}")
+        raise ValueError(
+            f"Join integrity check failed: {missing.sum()} count column(s) have no GEO record "
+            f"under '{key}': {list(counts.columns[missing])}"
+        )
+    if len(meta) != len(samples):
+        raise ValueError(
+            f"Sample count mismatch after join: {len(meta)} aligned vs {len(samples)} in GEO"
+        )
     return counts, meta
 
 
@@ -93,26 +102,41 @@ def main() -> None:
     plt.close(fig)
 
     # Gene filtering.
-    # TODO(student): choose and justify the rule. The default keeps a gene when at least
-    # `min_samples` samples have `min_count` counts or more, with min_samples = smallest group.
-    # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
+    # Decision: keep genes with >= 10 raw counts in >= 5 samples. Five is the size of the
+    # smallest FSHD subgroup tested in Step 3 (Group 2, n=5; Group 4 has n=6). Using the
+    # default min_samples=9 (Control group size) would risk discarding DUX4-regulated genes
+    # expressed only in Group 4 (n=6) and puts LEUTX (10 samples >= 10) right on the boundary.
     min_count = 10
-    min_samples = int(meta["condition"].value_counts().min())
+    min_samples = 5
     keep = (counts >= min_count).sum(axis=1) >= min_samples
     filtered = counts.loc[keep]
+
+    # Verify the four DUX4 biomarker genes pass the chosen filter.
+    gene_names = pd.read_csv(config.GENE_NAMES)
+    bio_rows = gene_names[gene_names["gene_name"].isin(config.BIOMARKERS)]
+    bio_status = []
+    for _, row in bio_rows.iterrows():
+        gid = row["gene_id"]
+        n_pass = int((counts.loc[gid] >= min_count).sum()) if gid in counts.index else 0
+        kept = bool(gid in filtered.index)
+        bio_status.append(f"  {row['gene_name']} ({gid}): {n_pass}/43 samples >= {min_count} -> kept={kept}")
+
     (OUT / "gene_filter.txt").write_text(
-        f"rule: >= {min_count} counts in >= {min_samples} samples\n"
-        f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n",
+        f"rule: >= {min_count} counts in >= {min_samples} samples (smallest analyzed group: G2, n=5)\n"
+        f"samples: {counts.shape[1]} (0 dropped; joined on GEO 'title')\n"
+        f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n"
+        f"biomarkers:\n" + "\n".join(bio_status) + "\n",
         encoding="utf-8",
     )
     print(f"genes kept: {len(filtered)} / {len(counts)}")
+    print("\n".join(bio_status))
     filtered.to_csv(config.PROCESSED / "counts_filtered.csv")
     meta.to_csv(config.PROCESSED / "metadata.csv")
 
     # log2 CPM and PCA on the most variable genes.
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
-    n_top = 2000  # TODO(student): does the choice of n_top change the picture?
+    n_top = 2000  # Sensitivity checked against n_top=500, 5000, and all genes below.
     top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)
@@ -123,6 +147,23 @@ def main() -> None:
     pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
         OUT / "pca_variance.csv", index=False)
     pcs.to_csv(OUT / "pca_scores.csv")
+
+    # Sensitivity check: compare PC1/PC2 across n_top = 500, 2000, 5000, all filtered genes.
+    sens_rows = []
+    for k_top in [500, 2000, 5000, len(logcpm)]:
+        idx_k = logcpm.var(axis=1).sort_values(ascending=False).index[:k_top]
+        xk = logcpm.loc[idx_k].T
+        xk = xk - xk.mean(axis=0)
+        pk = PCA(n_components=2).fit(xk)
+        sc = pk.transform(xk)
+        sens_rows.append({
+            "n_top": k_top,
+            "pc1_var": round(float(pk.explained_variance_ratio_[0]), 4),
+            "pc2_var": round(float(pk.explained_variance_ratio_[1]), 4),
+            "abs_corr_pc1_vs_2000": round(abs(float(np.corrcoef(sc[:, 0], pcs["PC1"])[0, 1])), 4),
+            "abs_corr_pc2_vs_2000": round(abs(float(np.corrcoef(sc[:, 1], pcs["PC2"])[0, 1])), 4),
+        })
+    pd.DataFrame(sens_rows).to_csv(OUT / "pca_ntop_sensitivity.csv", index=False)
 
     variables = ["condition"] + config.TECHNICAL_VARS + config.BIOLOGICAL_VARS + config.PATHOLOGY_VARS
     for var in variables:
