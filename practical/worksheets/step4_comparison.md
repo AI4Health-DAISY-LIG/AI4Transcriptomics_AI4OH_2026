@@ -85,3 +85,4 @@ My results support the authors’ conclusion that higher STIR ratings are associ
 - I adjusted for sequencing batch because its distribution differed between FSHD and controls.
 - I reused the GEO groups to compare the same biopsies as the paper.
 - I used Spearman correlations to compare rankings despite the different score scales.
+
