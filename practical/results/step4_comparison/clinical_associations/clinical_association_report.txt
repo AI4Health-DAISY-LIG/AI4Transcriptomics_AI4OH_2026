@@ -1,0 +1,106 @@
+========================================================================
+STEP 4: CLINICAL ASSOCIATIONS
+========================================================================
+
+1. INPUT VALIDATION
+Total biopsies: 43
+FSHD biopsies: 34
+Input validation: PASS
+
+2. MRI CLASSIFICATION
+mri_category
+STIR-positive       23
+MRI-normal          10
+T1-positive only     1
+
+Clinical variable availability:
+                        available  missing
+deposited_group                34        0
+score_control_centered         34        0
+deposited_score                34        0
+score_minimum_shifted          34        0
+char:stir                      34        0
+char:t1                        34        0
+char:path.score                32        2
+char:fat.fraction              34        0
+char:active                    32        2
+char:inflam                    32        2
+
+3. BIOMARKER POSITIVITY
+       subset             definition  n_biopsies  n_positive  percentage_positive
+     All FSHD     deposited_positive          34          24            70.588235
+     All FSHD reconstructed_positive          34          20            58.823529
+STIR-positive     deposited_positive          23          20            86.956522
+STIR-positive reconstructed_positive          23          18            78.260870
+STIR-negative     deposited_positive          11           4            36.363636
+STIR-negative reconstructed_positive          11           2            18.181818
+   MRI-normal     deposited_positive          10           3            30.000000
+   MRI-normal reconstructed_positive          10           1            10.000000
+
+4. CLINICAL CORRELATIONS
+BH correction family: 12 correlations
+        score clinical_variable  n_pairs  spearman_rho      pvalue  paper_rho  difference_from_paper     padj_bh  significant_bh
+    Deposited       STIR rating       34       0.55541 0.000650247       0.61             -0.0545899 0.000975371            True
+    Deposited         T1 rating       34      0.392307   0.0217431       0.49             -0.0976926   0.0260917            True
+    Deposited   Pathology score       32      0.584203 0.000447039       0.63             -0.0457974 0.000894078            True
+    Deposited      Fat fraction       34      0.225668    0.199397       0.34              -0.114332    0.199397           False
+    Deposited  Active pathology       32      0.691076 1.19301e-05        NaN                    NaN 8.68268e-05            True
+    Deposited      Inflammation       32      0.670017 2.73207e-05        NaN                    NaN  0.00010066            True
+Reconstructed       STIR rating       34      0.576534 0.000358667       0.61             -0.0334656   0.0008608            True
+Reconstructed         T1 rating       34      0.397634    0.019869       0.49             -0.0923658   0.0260917            True
+Reconstructed   Pathology score       32      0.571121 0.000640483       0.63             -0.0588792 0.000975371            True
+Reconstructed      Fat fraction       34      0.240826     0.17006       0.34             -0.0991742     0.18552           False
+Reconstructed  Active pathology       32      0.686319 1.44711e-05        NaN                    NaN 8.68268e-05            True
+Reconstructed      Inflammation       32      0.664523 3.35532e-05        NaN                    NaN  0.00010066            True
+
+5. MRI SCORE COMPARISON
+        score  mri_category  n      mean       sd   median       q1        q3  minimum   maximum
+    Deposited    MRI-normal 10  1.383412 2.583190 0.429665 0.214210  1.312675  0.02394  8.546470
+    Deposited STIR-positive 23  7.666025 5.854940 6.791920 3.231605 11.667500  0.03792 21.229900
+Reconstructed    MRI-normal 10  2.029109 3.537689 0.792557 0.153652  2.203759  0.00000 11.666932
+Reconstructed STIR-positive 23 10.355947 7.053872 9.733948 4.847025 15.484768  0.00000 24.055265
+
+Mann-Whitney U tests:
+        score  n_normal  n_stir_positive  mean_difference  mann_whitney_u  rank_biserial_correlation   pvalue  padj_bh
+    Deposited        10               23         6.282613           198.0                   0.721739 0.001230  0.00123
+Reconstructed        10               23         8.326838           201.5                   0.752174 0.000747  0.00123
+
+6. SENSITIVITY ANALYSIS
+Sample temporarily excluded: 32-0016
+deposited_group                1.0
+char:stir                      2.0
+char:t1                        3.0
+char:fat.fraction          0.42758
+deposited_score            0.51304
+score_minimum_shifted     1.161765
+reconstructed_positive       False
+         analysis             definition  n_stir_positive  n_biomarker_positive  percentage_positive
+All FSHD biopsies     deposited_positive               23                    20            86.956522
+All FSHD biopsies reconstructed_positive               23                    18            78.260870
+  Without 32-0016     deposited_positive               22                    20            90.909091
+  Without 32-0016 reconstructed_positive               22                    18            81.818182
+
+7. METHODOLOGICAL LIMITATIONS
+- VST is an approximation to the published rlog.
+- Deposited groups were not independently reconstructed.
+- The VST threshold is not equivalent to deposited groups.
+- Missing clinical measurements were not imputed.
+- Pairwise complete observations were used.
+- One T1-positive-only biopsy was excluded from the MRI group comparison.
+- All available FSHD biopsies were retained in primary correlations.
+- Sample 32-0016 was removed only for sensitivity analysis.
+- BH correction was applied to 12 primary clinical correlations.
+- The two MRI comparison tests form a separate BH family.
+- Sensitivity-analysis p-values are nominal and exploratory.
+- Mann-Whitney U tests compare distributions, not specifically means.
+- The exact published MRI group-comparison test is not established.
+- Correlations are unadjusted for potential confounders.
+- Biopsy-level independence has not been independently established.
+- Cross-sectional associations do not establish causality.
+- No score recalibration or threshold optimization was performed.
+- No VST or differential expression models were refitted.
+
+========================================================================
+ALL ESSENTIAL CLINICAL VALIDATION CHECKS PASSED
+Output directory: C:\Users\hp\Documents\GitHub\AI4Transcriptomics_AI4OH_2026\practical\results\step4_comparison\clinical_associations
+========================================================================

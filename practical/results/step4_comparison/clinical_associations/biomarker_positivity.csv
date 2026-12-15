@@ -1,0 +1,9 @@
+subset,definition,n_biopsies,n_positive,percentage_positive
+All FSHD,deposited_positive,34,24,70.58823529
+All FSHD,reconstructed_positive,34,20,58.82352941
+STIR-positive,deposited_positive,23,20,86.95652174
+STIR-positive,reconstructed_positive,23,18,78.26086957
+STIR-negative,deposited_positive,11,4,36.36363636
+STIR-negative,reconstructed_positive,11,2,18.18181818
+MRI-normal,deposited_positive,10,3,30
+MRI-normal,reconstructed_positive,10,1,10
