@@ -16,6 +16,8 @@ Run:  uv run python scripts/step2_qc_exploration.py
 
 from __future__ import annotations
 
+import os
+
 import matplotlib
 import numpy as np
 import pandas as pd
@@ -38,15 +40,27 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     # By title all 43 count columns match (counts_header_check.txt). By sample_id, column
     # 01-0022-1 is lost: it is the GEO title of the record whose sample_id is 01-0022
     # (GSM3186680), the second library of that participant, which the authors kept.
-    key = "title"
+    # JOIN_KEY lets anyone rerun the join with another column to see the check below fail:
+    #   JOIN_KEY=char:sample_id uv run python scripts/step2_qc_exploration.py
+    key = os.environ.get("JOIN_KEY", "title")
     meta = samples.set_index(key).reindex(counts.columns)
     # Recruitment site, read from the id prefix (01- Rochester, 32- Seattle): not a GEO
     # variable, but all controls come from one site, so I colour the PCA by it too.
     meta["site"] = pd.Series(meta.index, index=meta.index).str[:2].map({"01": "Rochester", "32": "Seattle"})
-    missing = meta["condition"].isna()
-    if missing.any():
-        print(f"[warn] {missing.sum()} count column(s) dropped, no GEO record under that name: "
-              f"{list(counts.columns[missing])}")
+    # Reproducibility check (Part 2 of the report): the join must keep every sample. Every
+    # count column needs one GEO record and every GEO record needs one count column. A silent
+    # loss here (01-0022-1 with the sample_id key) would change every result downstream, so
+    # the script stops with the names of the lost samples instead of printing a warning.
+    no_record = [str(c) for c in counts.columns[meta["condition"].isna()]]
+    no_counts = sorted(str(t) for t in set(samples[key].dropna()) - set(counts.columns))
+    duplicated = [str(c) for c in counts.columns[counts.columns.duplicated()]]
+    if no_record or no_counts or duplicated:
+        raise SystemExit(
+            f"[error] sample join on '{key}' lost samples. Count columns without a GEO record: "
+            f"{no_record}; GEO records without a count column: {no_counts}; "
+            f"duplicated columns: {duplicated}")
+    print(f"[check] sample join on '{key}': {counts.shape[1]} count columns, "
+          f"{len(samples)} GEO records, none lost")
     return counts, meta
 
 
