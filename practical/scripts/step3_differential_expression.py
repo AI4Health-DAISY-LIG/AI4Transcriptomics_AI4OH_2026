@@ -31,7 +31,7 @@ ALPHA = 0.05
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
+ADJUST_FOR_BATCH = True
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
@@ -86,6 +86,13 @@ def run(x: pd.DataFrame, meta: pd.DataFrame, factor: str, names: pd.Series | Non
         if names is not None:
             res.insert(0, "gene_name", names.reindex(res.index))
         res = res.sort_values("padj")
+
+        # sort by padj and print the top 10 genes for the FSHD vs Control comparison
+        res = res.sort_values("padj")
+        if tag == "FSHD_vs_Control":
+            top10 = res[["gene_name", "log2FoldChange", "padj"]].head(10)
+            print(top10)
+
         res.to_csv(OUT / f"de_{tag}.csv", float_format="%.5g")
         sig = res[res["padj"] < ALPHA]
         n_up = int((sig["log2FoldChange"] > 0).sum())

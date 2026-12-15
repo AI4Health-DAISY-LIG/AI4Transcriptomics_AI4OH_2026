@@ -1,1 +1,11 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+1,Supplemental Table S8,Group 3 vs controls,G3_vs_Control,LEUTX,up,5.2504,paper padj=4.71e-07
+2,Supplemental Table S8,Group 3 vs controls,G3_vs_Control,KHDC1L,up,6.6209,paper padj=2.39e-14
+3,Supplemental Table S8,Group 3 vs controls,G3_vs_Control,PRAMEF2,up,7.2348,paper padj=4.51e-14
+4,Supplemental Table S8,Group 3 vs controls,G3_vs_Control,TRIM43,up,6.0005,paper padj=5.48e-08
+5,Supplemental Table S10,Group 4 vs controls,G4_vs_Control,LEUTX,up,8.5088,paper padj=1.07e-27
+6,Supplemental Table S10,Group 4 vs controls,G4_vs_Control,KHDC1L,up,8.9428,paper padj=7.39e-32
+7,Supplemental Table S10,Group 4 vs controls,G4_vs_Control,PRAMEF2,up,9.5190,paper padj=8.81e-29
+8,Supplemental Table S10,Group 4 vs controls,G4_vs_Control,TRIM43,up,9.3756,paper padj=4.19e-30
+9,Supplemental Table S5,Group 1 vs controls,G1_vs_Control,PRG4,up,5.8270,paper padj=1.21e-05
+10,Supplemental Table S5,Group 1 vs controls,G1_vs_Control,COMP,up,4.2674,paper padj=1.83e-05

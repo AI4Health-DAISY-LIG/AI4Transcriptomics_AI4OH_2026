@@ -1,0 +1,9 @@
+variable,n,spearman
+rnaseq.score,34,0.994
+stir,34,0.564
+active,32,0.697
+inflam,32,0.665
+path.score,32,0.588
+rnaseq.rank,34,0.955
+fat.fraction,34,0.253
+t1,34,0.412
