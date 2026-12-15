@@ -10,7 +10,7 @@ with your differential expression results.
 
 Inputs:
   data/raw/<counts>, data/processed/metadata.csv, data/processed/gene_names.csv
-  results/step3_de/de_*.csv, paper/paper_claims.csv
+  results/step3_de_batch/de_*.csv, paper/paper_claims.csv
 Outputs (results/step4_comparison/):
   biomarker_score.csv                 your score next to the authors' score and group
   score_mine_vs_deposited.png
@@ -30,6 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 import config  # noqa: E402
+import numpy as np
 
 OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
@@ -47,7 +48,22 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+    # Match the metadata to the count columns and identify the controls.
+    aligned_meta = meta.loc[counts.columns]
+    controls = aligned_meta["condition"].eq(config.REFERENCE_LEVEL)
+
+    # Map the four biomarker symbols to the Ensembl IDs in the count matrix.
+    ids_by_symbol = gene_names.set_index("gene_name")["gene_id"]
+    biomarker_ids = ids_by_symbol.loc[list(config.BIOMARKERS)].tolist()
+
+    # Use the full raw-count matrix to calculate each sample's library size.
+    library_sizes = counts.sum(axis=0)
+    biomarker_cpm = counts.loc[biomarker_ids].div(library_sizes, axis=1) * 1e6
+    biomarker_logcpm = np.log2(biomarker_cpm + 1)
+
+    # Subtract each gene's control mean, then sum the four differences.
+    control_means = biomarker_logcpm.loc[:, controls].mean(axis=1)
+    return biomarker_logcpm.sub(control_means, axis=0).sum(axis=0)
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
@@ -127,7 +143,7 @@ def main() -> None:
     if claims.empty:
         summary.append("[claims] paper/paper_claims.csv has no gene rows yet: part B skipped")
     symbol_to_id = dict(zip(gene_names["gene_name"], gene_names["gene_id_noversion"]))
-    for de_file in sorted((config.RESULTS / "step3_de").glob("de_*.csv")) if not claims.empty else []:
+    for de_file in sorted((config.RESULTS / "step3_de_batch").glob("de_*.csv")) if not claims.empty else []:
         tag = de_file.stem.removeprefix("de_")
         mine = claims[claims["my_contrast"].fillna("").str.strip().isin(["", tag])]
         if mine.empty:

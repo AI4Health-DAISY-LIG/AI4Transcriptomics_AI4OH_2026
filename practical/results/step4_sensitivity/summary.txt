@@ -1,0 +1,28 @@
+Samples: 43 (9 controls)
+
+Spearman correlations
+GEO score (n=34): logCPM=0.990673, VST=0.995566
+STIR (n=34): logCPM=0.602924, VST=0.576534
+Pathology (n=32): logCPM=0.585202, VST=0.571121
+
+logCPM
+       count       min    median        max
+group                                      
+0          9 -0.014333 -0.014333   0.058682
+1         10 -0.014333  0.015005   0.187485
+2          5  0.173375  0.271701   0.421235
+3         13  0.740923  2.231603   5.610689
+4          6  6.127949  9.923995  13.022313
+G2 minimum minus G1 maximum: -0.014110
+G1 score >= G2 score: 1/50 pairs
+
+VST
+       count        min     median        max
+group                                        
+0          9  -0.322207  -0.322207   1.185018
+1         10  -0.322207   0.367073   1.076279
+2          5   1.398356   2.556260   3.225256
+3         13   5.824381   9.411741  13.815622
+4          6  16.509499  19.584455  23.733058
+G2 minimum minus G1 maximum: 0.322077
+G1 score >= G2 score: 0/50 pairs

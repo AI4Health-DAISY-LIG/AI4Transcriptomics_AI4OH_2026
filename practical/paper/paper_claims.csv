@@ -1,1 +1,8 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+C01,Figure 1,FSHD group 4 vs controls,G4_vs_Control,LEUTX,up,,Higher expression in G4 in the published heatmap
+C02,Figure 1,FSHD group 4 vs controls,G4_vs_Control,KHDC1L,up,,Higher expression in G4 in the published heatmap
+C03,Figure 1,FSHD group 4 vs controls,G4_vs_Control,TRIM43,up,,Higher expression in G4 in the published heatmap
+C04,Figure 1,FSHD group 4 vs controls,G4_vs_Control,PRAMEF2,up,,Higher expression in G4 in the published heatmap
+C05,Figure 4,FSHD group 4 vs controls,G4_vs_Control,C1QA,up,,Higher median expression in G4 in the published boxplot
+C06,Figure 4,FSHD group 4 vs controls,G4_vs_Control,C1QB,up,,Higher median expression in G4 in the published boxplot
+C07,Figure 4,FSHD group 4 vs controls,G4_vs_Control,C3,up,,Higher median expression in G4 in the published boxplot

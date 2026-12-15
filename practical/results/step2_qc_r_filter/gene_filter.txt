@@ -1,0 +1,3 @@
+rule: > 20 total raw counts across all samples
+genes before: 27506
+genes after: 27506
