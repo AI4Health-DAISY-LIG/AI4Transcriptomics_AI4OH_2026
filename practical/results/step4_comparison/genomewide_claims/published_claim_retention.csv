@@ -1,0 +1,5 @@
+my_contrast,published_claims,present_raw,retained,excluded_by_filter,absent_raw,retention_percent
+G1_vs_Control,393,393,343,50,0,87.27735368956743
+G2_vs_Control,303,303,292,11,0,96.36963696369637
+G3_vs_Control,816,816,620,196,0,75.98039215686275
+G4_vs_Control,2826,2826,1877,949,0,66.41896673743807

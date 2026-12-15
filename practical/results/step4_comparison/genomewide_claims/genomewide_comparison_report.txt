@@ -1,0 +1,69 @@
+GENOME-WIDE PUBLISHED CLAIM COMPARISON
+========================================================================
+
+Source: Wang et al. (2019)
+DOI: 10.1093/hmg/ddy364
+Supplementary tables: S5, S6, S8, S10
+Criteria: padj < 0.05 and abs(log2FC) >= 2
+
+CLAIM RETENTION
+               published_claims  present_raw  retained  excluded_by_filter  absent_raw  retention_percent
+my_contrast                                                                                              
+G1_vs_Control               393          393       343                  50           0          87.277354
+G2_vs_Control               303          303       292                  11           0          96.369637
+G3_vs_Control               816          816       620                 196           0          75.980392
+G4_vs_Control              2826         2826      1877                 949           0          66.418967
+
+CONTRAST-SPECIFIC RESULTS
+        model      contrast  published_claims  retained  evaluable  reproduced  full_recovery_percent  retained_recovery_percent  evaluable_recovery_percent  finite_lfc_pairs  pearson_lfc  spearman_lfc  mean_absolute_lfc_error  median_signed_lfc_difference
+   with_batch G1_vs_Control               393       343        331         147              37.404580                  42.857143                   44.410876               343     0.870808      0.794899                 0.462871                     -0.399061
+   with_batch G2_vs_Control               303       292        274         108              35.643564                  36.986301                   39.416058               292     0.958345      0.870213                 0.388267                     -0.068939
+   with_batch G3_vs_Control               816       620        592         342              41.911765                  55.161290                   57.770270               620     0.922275      0.811238                 0.513690                     -0.403764
+   with_batch G4_vs_Control              2826      1877       1837        1476              52.229299                  78.636121                   80.348394              1877     0.977214      0.888884                 0.366093                     -0.020835
+without_batch G1_vs_Control               393       343        340         334              84.987277                  97.376093                   98.235294               343     0.902711      0.940965                 0.135593                      0.001630
+without_batch G2_vs_Control               303       292        290         164              54.125413                  56.164384                   56.551724               292     0.999930      0.998783                 0.014258                     -0.001364
+without_batch G3_vs_Control               816       620        616         601              73.651961                  96.935484                   97.564935               620     0.964578      0.950104                 0.098522                      0.000344
+without_batch G4_vs_Control              2826      1877       1869        1829              64.720453                  97.442728                   97.859818              1877     0.999523      0.999115                 0.022352                     -0.005551
+
+OVERALL RECOVERY
+        model      contrast  published_claims  retained  evaluable  reproduced  full_recovery_percent  retained_recovery_percent  evaluable_recovery_percent  finite_lfc_pairs  pearson_lfc  spearman_lfc  mean_absolute_lfc_error  median_signed_lfc_difference
+   with_batch ALL_CONTRASTS              4338      3132       3034        2073              47.786999                  66.187739                   68.325643              3132     0.963530      0.852330                 0.407977                     -0.119304
+without_batch ALL_CONTRASTS              4338      3132       3115        2928              67.496542                  93.486590                   93.996790              3132     0.992627      0.983587                 0.049077                     -0.001191
+
+RECOVERY TRANSITIONS
+recovery_transition  both_models  with_batch_only  without_batch_only  neither_model
+my_contrast                                                                         
+G1_vs_Control                146                1                 188             58
+G2_vs_Control                100                8                  64            131
+G3_vs_Control                340                2                 261            213
+G4_vs_Control               1463               13                 366            984
+
+STATUS TRANSITIONS
+status_with_batch       absent_from_raw  excluded_by_filter  statistics_unavailable  threshold_not_met  opposite_direction  reproduced
+status_without_batch                                                                                                                  
+absent_from_raw                       0                   0                       0                  0                   0           0
+excluded_by_filter                    0                1206                       0                  0                   0           0
+statistics_unavailable                0                   0                       5                  9                   0           3
+threshold_not_met                     0                   0                      11                155                   0          21
+opposite_direction                    0                   0                       0                  0                   0           0
+reproduced                            0                   0                      82                797                   0        2049
+
+METHODOLOGICAL LIMITATIONS
+- Exact versioned Ensembl identifiers used.
+- No statistical model refitted.
+- Original filtering strategy preserved.
+- Batch-adjusted model remains primary.
+- Unadjusted model is a sensitivity analysis.
+- Missing statistics are not nonsignificant results.
+- Published claims are selected significant records.
+- Unreported genes are not assumed nonsignificant.
+- No genome-wide Jaccard or specificity inferred.
+- Correlations use finite paired fold changes.
+- Correlations do not establish numerical identity.
+- Overall metrics pool gene-contrast records.
+- Repeated genes across contrasts are not independent.
+- Original authors' model formula remains unverified.
+- Expression-defined groups limit independent validation.
+- S4 outlier-only comparison excluded.
+
+ALL ESSENTIAL COMPARISON CHECKS PASSED
