@@ -1,0 +1,6 @@
+supplement,comparison,my_contrast,published_de,published_up,published_down,panel_size,panel_available_padj,panel_missing_padj,panel_significant,panel_significant_up,panel_significant_down,four_significant
+S4,Group 1 outliers vs Control,,5680,3066,2614,54,2,52,0,0,0,0
+S5,Group 1 vs Control,G1_vs_Control,393,382,11,54,2,52,1,1,0,0
+S6,Group 2 vs Control,G2_vs_Control,303,277,26,54,3,51,3,3,0,1
+S8,Group 3 vs Control,G3_vs_Control,816,792,24,54,48,6,47,47,0,4
+S10,Group 4 vs Control,G4_vs_Control,2826,2516,310,54,54,0,54,54,0,4

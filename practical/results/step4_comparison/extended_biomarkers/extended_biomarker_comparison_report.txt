@@ -1,0 +1,44 @@
+EXTENDED BIOMARKER REPRODUCIBILITY
+========================================================================
+
+FILTERING SENSITIVITY
+ minimum_count  minimum_samples  retained  excluded  retention_percent
+             5                9        48         6          88.888889
+            10                9        34        20          62.962963
+            20                9        25        29          46.296296
+
+PRIMARY COMPARISON
+     model group supplement  published_panel_size  retained_panel_size  paper_evaluable_full  paper_significant_full  paper_significant_retained  paper_significant_excluded  my_evaluable  my_primary_significant  my_paper_threshold_significant  jointly_evaluable  shared_significant  paper_only_significant  my_only_significant  neither_significant  significant_union  jaccard  shared_direction_agreement  direction_agreement_percent  paper_claim_recovery_percent  finite_lfc_pairs  pearson_lfc  spearman_lfc
+with_batch    G1         S5                    54                   34                     2                       1                           1                           0            34                       0                               0                  2                   0                       1                    0                    1                  1      0.0                           0                          NaN                      0.000000                29     0.984630      0.977214
+with_batch    G2         S6                    54                   34                     3                       3                           3                           0            34                       5                               5                  3                   3                       0                    0                    0                  3      1.0                           3                        100.0                    100.000000                34     0.995936      0.991672
+with_batch    G3         S8                    54                   34                    48                      47                          34                          13            34                      34                              34                 34                  34                       0                    0                    0                 34      1.0                          34                        100.0                     72.340426                34     0.979653      0.957830
+with_batch    G4        S10                    54                   34                    54                      54                          34                          20            34                      34                              34                 34                  34                       0                    0                    0                 34      1.0                          34                        100.0                     62.962963                34     0.975828      0.967914
+
+BOTH STATISTICAL MODELS
+        model group supplement  published_panel_size  retained_panel_size  paper_evaluable_full  paper_significant_full  paper_significant_retained  paper_significant_excluded  my_evaluable  my_primary_significant  my_paper_threshold_significant  jointly_evaluable  shared_significant  paper_only_significant  my_only_significant  neither_significant  significant_union  jaccard  shared_direction_agreement  direction_agreement_percent  paper_claim_recovery_percent  finite_lfc_pairs  pearson_lfc  spearman_lfc
+   with_batch    G1         S5                    54                   34                     2                       1                           1                           0            34                       0                               0                  2                   0                       1                    0                    1                  1      0.0                           0                          NaN                      0.000000                29     0.984630      0.977214
+   with_batch    G2         S6                    54                   34                     3                       3                           3                           0            34                       5                               5                  3                   3                       0                    0                    0                  3      1.0                           3                        100.0                    100.000000                34     0.995936      0.991672
+   with_batch    G3         S8                    54                   34                    48                      47                          34                          13            34                      34                              34                 34                  34                       0                    0                    0                 34      1.0                          34                        100.0                     72.340426                34     0.979653      0.957830
+   with_batch    G4        S10                    54                   34                    54                      54                          34                          20            34                      34                              34                 34                  34                       0                    0                    0                 34      1.0                          34                        100.0                     62.962963                34     0.975828      0.967914
+without_batch    G1         S5                    54                   34                     2                       1                           1                           0            34                       1                               1                  2                   1                       0                    0                    1                  1      1.0                           1                        100.0                    100.000000                29     0.997873      0.995935
+without_batch    G2         S6                    54                   34                     3                       3                           3                           0            34                       6                               6                  3                   3                       0                    0                    0                  3      1.0                           3                        100.0                    100.000000                34     0.999543      0.999007
+without_batch    G3         S8                    54                   34                    48                      47                          34                          13            34                      34                              34                 34                  34                       0                    0                    0                 34      1.0                          34                        100.0                     72.340426                34     0.999981      1.000000
+without_batch    G4        S10                    54                   34                    54                      54                          34                          20            34                      34                              34                 34                  34                       0                    0                    0                 34      1.0                          34                        100.0                     62.962963                34     0.999968      0.999389
+
+METHODOLOGICAL LIMITATIONS
+- Primary low-expression filtering was not changed.
+- All 54 published biomarkers occur in raw counts.
+- Twenty biomarkers were excluded by primary filtering.
+- Alternative filtering assesses retention, not DE significance.
+- Raw subgroup means are descriptive and unnormalized.
+- Missing adjusted p-values are not treated as nonsignificant.
+- Jaccard uses only jointly evaluable biomarkers.
+- Empty significant unions yield undefined Jaccard.
+- Fold-change correlations use finite paired estimates.
+- Correlation requires at least three nonconstant paired values.
+- Published and reconstructed models may differ.
+- Published Group 1 sample subset requires consideration.
+- Expression-defined groups are not independent validation.
+- No statistical models were refitted.
+
+ALL ESSENTIAL BIOMARKER COMPARISON CHECKS PASSED

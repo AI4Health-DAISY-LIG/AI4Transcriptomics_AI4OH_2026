@@ -1,0 +1,9 @@
+model,group,supplement,published_panel_size,retained_panel_size,paper_evaluable_full,paper_significant_full,paper_significant_retained,paper_significant_excluded,my_evaluable,my_primary_significant,my_paper_threshold_significant,jointly_evaluable,shared_significant,paper_only_significant,my_only_significant,neither_significant,significant_union,jaccard,shared_direction_agreement,direction_agreement_percent,paper_claim_recovery_percent,finite_lfc_pairs,pearson_lfc,spearman_lfc
+with_batch,G1,S5,54,34,2,1,1,0,34,0,0,2,0,1,0,1,1,0.0,0,,0.0,29,0.984629652561849,0.977213950016096
+with_batch,G2,S6,54,34,3,3,3,0,34,5,5,3,3,0,0,0,3,1.0,3,100.0,100.0,34,0.9959361726201329,0.9916723995631371
+with_batch,G3,S8,54,34,48,47,34,13,34,34,34,34,34,0,0,0,34,1.0,34,100.0,72.34042553191489,34,0.9796526213086331,0.9578304048892282
+with_batch,G4,S10,54,34,54,54,34,20,34,34,34,34,34,0,0,0,34,1.0,34,100.0,62.96296296296296,34,0.9758279199320808,0.9679144385026738
+without_batch,G1,S5,54,34,2,1,1,0,34,1,1,2,1,0,0,1,1,1.0,1,100.0,100.0,29,0.9978731270259898,0.9959354675863565
+without_batch,G2,S6,54,34,3,3,3,0,34,6,6,3,3,0,0,0,3,1.0,3,100.0,100.0,34,0.9995431469610193,0.9990068025183034
+without_batch,G3,S8,54,34,48,47,34,13,34,34,34,34,34,0,0,0,34,1.0,34,100.0,72.34042553191489,34,0.9999810126825047,1.0
+without_batch,G4,S10,54,34,54,54,34,20,34,34,34,34,34,0,0,0,34,1.0,34,100.0,62.96296296296296,34,0.9999679032830756,0.9993888464476698
