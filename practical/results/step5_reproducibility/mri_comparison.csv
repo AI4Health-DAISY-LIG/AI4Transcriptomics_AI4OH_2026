@@ -1,0 +1,3 @@
+score,n_normal,mean_normal,sd_normal,n_stir_pos,mean_stir_pos,sd_stir_pos,mannwhitney_p,spearman_stir,spearman_p
+deposited_score,10,1.38341,2.58319,23,7.66602,5.85494,0.00123,0.55541,0.00065
+my_score,10,1.7069,3.53768,23,10.03372,7.05386,0.00075,0.57653,0.00036

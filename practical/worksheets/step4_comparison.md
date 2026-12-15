@@ -13,7 +13,7 @@ What you could not apply as stated, and the substitute you chose: rlog does not 
 | My score against the deposited score (Spearman) | GEO rnaseq.score | rs = 0.996, n = 34 (`score_correlations.csv`) | yes |
 | Biomarker expression in the controls | paper: zero reads for most biomarkers, all < 0.1 RPKM | my control scores -0.32 to 1.19, overlapping group 1 (-0.32 to 1.08); at most 3 counts per biomarker (step 2) | yes |
 | STIR-positive biopsies that express DUX4 targets | paper: 20 of 23 (87 %, groups 2 to 4) | GEO stir > 0: 23 biopsies, 20 in groups 2 to 4 | yes |
-| Mean score in MRI-normal and in STIR-positive muscles | paper: 1.4 (SD 2.4) MRI-normal vs 7.7 (SD 5.7) STIR+ | deposited score: 1.8 (SD 2.9) for stir = 0 (n = 11) vs 7.7 (SD 5.9) for stir > 0 (n = 23); my score: 2.4 (SD 4.0) vs 10.0 (SD 7.1) | partly: STIR+ matches; my stir = 0 set has 11 biopsies, the paper's MRI-normal set 10, and my VST scale is larger |
+| Mean score in MRI-normal and in STIR-positive muscles | paper: 1.4 (SD 2.4) MRI-normal vs 7.7 (SD 5.7) STIR+ | MRI-normal = STIR 0 and T1 0 (n = 10), STIR+ = STIR > 0 (n = 23). Deposited score: 1.4 (SD 2.6) vs 7.7 (SD 5.9); my score: 1.7 (SD 3.5) vs 10.0 (SD 7.1), Mann-Whitney P = 0.0007 (`results/step5_reproducibility/mri_comparison.csv`) | yes. The biopsy with STIR 0 that is not MRI-normal is 01-0022-1 (T1 = 3); my VST scale is larger |
 | Score against STIR rating (Spearman) | paper: rs = 0.61, P < 0.001 | rs = 0.577, n = 34 | close |
 | Score against pathology score (Spearman) | paper: rs = 0.63, P < 0.001 | rs = 0.571, n = 32 | close |
 
@@ -32,9 +32,9 @@ The paper compares each FSHD group with the controls with DESeq2 (R 3.4, Biocond
 | Item | Paper | Me | Agree? |
 |------|-------|-----|--------|
 | Samples used | 34 FSHD + 9 controls; Table S4 uses only the 2 outlier group 1 samples vs controls | 43 samples, groups 10/5/13/6 + 9 controls | yes, except Table S4 which I cannot redo with my contrasts |
-| Filtering | not stated | >= 10 counts in >= 9 samples, 19 258 genes | cannot compare |
+| Filtering | not stated; authors' GitHub code: more than 20 counts in total | >= 10 counts in >= 9 samples, 19 258 genes | different rule |
 | DE method and version | DESeq2, R 3.4 / Bioconductor 3.5 | PyDESeq2 0.5.4 | same method, different implementation |
-| Design and covariates | not stated (the authors' code would tell) | `~ batch + group` | cannot compare |
+| Design and covariates | not stated; authors' GitHub code: `~ pheno_type`, no batch, padj < 0.05 and abs(log2FC) >= 2 | `~ batch + group` | different design; with the authors' rule I find 302 genes in group 2, a comment in their code says 306 (`step5_reproducibility.md`) |
 | DUX4 target genes that differ in group 3 | 47 of 54 candidate genes; the 4 biomarkers up | the 4 biomarkers up, padj < 0.001 (log2FC 4.7 to 7.2); the 54-gene list is in a supplementary table I did not test | yes for the 4 biomarkers (circular) |
 | DUX4 target genes that differ in group 4 | 54 of 54; the 4 biomarkers up | the 4 biomarkers up, padj < 1e-7 (log2FC 8.0 to 9.5) | yes for the 4 biomarkers (circular) |
 | Other genes the paper highlights, and their direction | Fig 4 (C1QA, C1QB, C2, C3, C7, CCL18, CD44, CTLA4, TIMP1) and Fig 5 (CDKN1A, CIDEC, COL1A1, COL1A2, COL3A1, COMP, PLA2G2A, SAA1, SFRP2): up in the 2 outliers and progressively up in groups 2 to 4; MYF5 and MYOD1 down in the outliers (Table S4) | all 18 Fig 4/5 genes up and significant in FSHD vs Control and in group 4; 13 of 18 in group 1, 4 of 18 in group 2 (n = 5), 15 of 18 in group 3; fold change largest in group 4 for most. MYF5 and MYOD1 not significant in group 1 (all 10 samples) | yes for direction; the progression is clear in group 4, weaker in groups 2 and 3 |
@@ -51,7 +51,7 @@ Stated in the paper but not matching the deposited data:
 - GEO accession: the paper says the data were "deposited to GEO series GSExxxxx"; the real accession is GSE115650 (`fair_score.md`, F3).
 - Sample 01-0022: the counts column is 01-0022-1, the GEO sample_id is 01-0022; same GEO record GSM3186680, and the authors' code keeps the "-1" library (Issue #22). I joined on title (`step1_audit.md`).
 
-Not stated anywhere, decided by me:
+Not stated in the paper, decided by me (the authors' GitHub code gives its own values, see `paper/analysis_parameters.csv`):
 - Gene filter: >= 10 counts in >= 9 samples (`step2_qc.md`).
 - PCA input: log2 CPM of the 2000 most variable genes (`step2_qc.md`).
 - DE design: `~ batch + group`, batch included because it is a confounder (`step3_de.md`).

@@ -118,7 +118,7 @@ def main() -> None:
     top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)
-    pca = PCA(n_components=10)
+    pca = PCA(n_components=10, svd_solver="full")  # exact: the default solver is random here
     names = [f"PC{i + 1}" for i in range(10)]
     pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
     ratio = pca.explained_variance_ratio_
