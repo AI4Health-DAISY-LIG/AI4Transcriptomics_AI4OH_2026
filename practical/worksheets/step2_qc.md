@@ -50,3 +50,4 @@ I did not exclude any samples. I think isolated position is not sufficient to ju
 
 I retained all 43 samples by matching them using title. I tested n_top = 1000 and obtained a similar PCA pattern, so I kept n_top = 2000 for the main analysis
 The 1000 gene analysis is here : .../results/step2_qc_1000genes/pca_by_condition.png
+
