@@ -46,7 +46,7 @@ variables the paper describes that you cannot find in the GEO record.
 
 ## FAIR score
 
-Total: 27/30 (see `fair_score.md`). The two weakest criteria and why:
+Total: 25/30 (see `fair_score.md`). The two weakest criteria and why:
 Age and sex are missing for all control (F2) ; Figure labels differ between the paper and the code (R6)
 
 ## Decisions I made
