@@ -1,0 +1,6 @@
+Contrast,With batch,Without batch,Both models,With batch only,Without batch only
+FSHD vs Control,3543,6558,3498,45,3060
+G1 vs Control,786,3150,776,10,2374
+G2 vs Control,209,366,179,30,187
+G3 vs Control,1888,3808,1859,29,1949
+G4 vs Control,6107,9615,5912,195,3703

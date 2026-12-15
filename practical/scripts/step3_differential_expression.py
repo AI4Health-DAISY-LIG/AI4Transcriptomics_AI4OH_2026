@@ -31,8 +31,10 @@ ALPHA = 0.05
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
-
+ADJUST_FOR_BATCH = True 
+# Controls are present only in batches III and IV, while FSHD samples span all four batches.
+# Adjust for batch in the primary model to account for potential batch effects.
+# Compare with the unadjusted model as a sensitivity check.
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
     label = res["gene_name"] if "gene_name" in res.columns else res.index.to_series()

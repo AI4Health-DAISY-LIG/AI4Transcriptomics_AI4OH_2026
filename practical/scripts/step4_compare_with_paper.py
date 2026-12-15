@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import matplotlib
 import pandas as pd
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -47,7 +48,32 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+    from pydeseq2.dds import DeseqDataSet
+
+    # 1. Fit VST on all genes with at least one read.
+    expressed = counts.loc[counts.sum(axis=1) > 0]
+    x = expressed.T.round().astype(int)
+    sample_meta = meta.loc[x.index, ["condition"]]
+
+    dds = DeseqDataSet(counts=x, metadata=sample_meta, design="~ condition", quiet=True)
+    dds.vst(use_design=False)
+    vst = pd.DataFrame(dds.layers["vst_counts"], index=x.index, columns=x.columns)
+
+    # 2. Select the four biomarkers.
+    name_to_id = dict(zip(gene_names["gene_name"], gene_names["gene_id"]))
+    ids = [name_to_id[gene] for gene in config.BIOMARKERS]
+    bio = vst[ids]
+
+    # 3. Subtract each gene's control mean and add the four differences.
+    controls = sample_meta["condition"] == config.REFERENCE_LEVEL
+    if not controls.any():
+        raise ValueError("No control samples found.")
+
+    control_mean = bio.loc[controls].mean(axis=0)
+    diff = bio - control_mean
+    score = diff.sum(axis=1)
+
+    return score
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
