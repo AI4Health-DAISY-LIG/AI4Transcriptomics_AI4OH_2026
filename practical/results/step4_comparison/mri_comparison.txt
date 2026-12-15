@@ -1,0 +1,6 @@
+Figure 2: comparison of mean DUX4 scores
+Normal MRI: n=10, mean=1.71, SD=3.54
+STIR+ MRI: n=23, mean=10.03, SD=7.05
+Welch t-test (two-sided): p=9.27177e-05
+Biopsies outside the two Figure 2 groups:
+01-0022-1: STIR=0, T1=3. T1 is abnormal and STIR is zero.

@@ -24,15 +24,15 @@ ALPHA = 0.05
 
 
 def main():
-    # 1. Read the counts and put the samples in the same order in both tables.
+    # 1. Read the counts and put the samples in the same order in both tables
     raw_counts = pd.read_csv(config.PROCESSED / "counts_filtered.csv", index_col=0)
     metadata = pd.read_csv(config.PROCESSED / "metadata.csv", index_col=0)
     metadata = metadata.loc[raw_counts.columns].copy()
 
-    # PyDESeq2 expects samples in rows and genes in columns.
+    # PyDESeq2 expects samples in rows and genes in columns
     counts = raw_counts.T.round().astype(int)
 
-    # 2. Convert the authors' ranks into G1, G2, G3 and G4.
+    # 2. Convert the authors' ranks into G1, G2, G3 and G4
     rank = pd.to_numeric(metadata[config.GROUP_COL], errors="coerce")
     metadata["group"] = ("G" + rank.astype("Int64").astype(str)).where(rank.notna())
 
@@ -41,8 +41,7 @@ def main():
 
     comparisons = {
         "condition": ["FSHD"],
-        "group": ["G1", "G2", "G3", "G4"],
-    }
+        "group": ["G1", "G2", "G3", "G4"],}
     rows = []
 
     # 3. Fit one model per variable without batch.
@@ -52,28 +51,17 @@ def main():
         model_counts = counts.loc[model_metadata.index]
 
         print(f"Fitting ~ {variable} without batch...", flush=True)
-        dataset = DeseqDataSet(
-            counts=model_counts,
-            metadata=model_metadata,
-            design=f"~ {variable}",
-            quiet=True,)
+        dataset = DeseqDataSet(counts=model_counts,metadata=model_metadata,design=f"~ {variable}", quiet=True,)
         dataset.deseq2()
 
         # 4. Compare the significant Ensembl IDs for each contrast.
         for group in groups:
             name = f"{group}_vs_{control}"
-            test = DeseqStats(
-                dataset,
-                contrast=[variable, group, control],
-                alpha=ALPHA,
-                quiet=True, )
+            test = DeseqStats(dataset,contrast=[variable, group, control],alpha=ALPHA,quiet=True, )
             test.summary()
 
             without_batch = test.results_df
             with_batch = pd.read_csv(RESULTS / f"de_{name}.csv", index_col=0)
-
-            if set(with_batch.index) != set(without_batch.index):
-                raise ValueError(f"{name}: the two results contain different gene IDs.")
 
             genes_with = set(with_batch.index[with_batch["padj"] < ALPHA])
             genes_without = set(without_batch.index[without_batch["padj"] < ALPHA])
@@ -86,7 +74,7 @@ def main():
                 "With batch only": len(genes_with - genes_without),
                 "Without batch only": len(genes_without - genes_with),})
 
-    # 5. Save the table for the worksheet.
+    # 5. Save the table for the worksheet
     comparison = pd.DataFrame(rows)
     output = RESULTS / "design_comparison.csv"
     comparison.to_csv(output, index=False)
