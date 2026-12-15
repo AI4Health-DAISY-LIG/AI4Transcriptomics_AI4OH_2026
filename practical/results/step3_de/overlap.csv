@@ -1,0 +1,6 @@
+comparison,no_batch,with_batch,both,no_batch_only,with_batch_only
+FSHD_vs_Control,6558,3543,3498,3060,45
+G1_vs_Control,3146,786,776,2370,10
+G2_vs_Control,366,209,179,187,30
+G3_vs_Control,3808,1888,1859,1949,29
+G4_vs_Control,9615,6106,5912,3703,194

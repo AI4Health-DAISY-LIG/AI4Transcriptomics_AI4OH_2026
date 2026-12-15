@@ -1,0 +1,5 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C01,Fig. 1; Results,FSHD vs Control,FSHD_vs_Control,LEUTX,up,not detected or <0.1 RPKM in controls; elevated in 24/34 FSHD,DUX4 target biomarker,True,6.319,0.0011338,True,up,True
+C02,Fig. 1; Results,FSHD vs Control,FSHD_vs_Control,KHDC1L,up,not detected or <0.1 RPKM in controls; elevated in 24/34 FSHD,DUX4 target biomarker,True,6.991,7.0475e-06,True,up,True
+C03,Fig. 1; Results,FSHD vs Control,FSHD_vs_Control,PRAMEF2,up,not detected or <0.1 RPKM in controls; elevated in 24/34 FSHD,DUX4 target biomarker,True,7.56,7.9796e-05,True,up,True
+C04,Fig. 1; Results,FSHD vs Control,FSHD_vs_Control,TRIM43,up,not detected or <0.1 RPKM in controls; elevated in 24/34 FSHD,DUX4 target biomarker,True,7.182,8.7575e-05,True,up,True
