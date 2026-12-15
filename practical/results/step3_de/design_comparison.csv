@@ -1,0 +1,6 @@
+contrast,sig_no_batch,sig_with_batch,sig_both,sig_no_batch_only,sig_with_batch_only,lfc_spearman
+FSHD_vs_Control,6762,3602,3553,3209,49,0.9739
+G1_vs_Control,3168,771,757,2411,14,0.9621
+G2_vs_Control,370,207,179,191,28,0.9559
+G3_vs_Control,3877,1899,1870,2007,29,0.9778
+G4_vs_Control,9953,6241,6049,3904,192,0.9629
