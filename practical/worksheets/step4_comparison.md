@@ -67,10 +67,10 @@ whether you could adjust for it with the deposited data.
 
 - Recruitment site: all controls come from Rochester, FSHD from Rochester and Seattle. Site is readable from the id prefix, but Seattle FSHD have no matching control, so site and disease cannot be fully separated.
 - Sequencing batch: batches I and II hold no control; batch I is mostly group 4. Adjustable (`char:batch`), but adjusting removes about half of the signal, because batch is confounded with group.
-- Muscle: all controls are quadriceps; FSHD are mostly gastrocnemius and tibialis anterior (only 6 quadriceps). Muscle is in GEO, but almost confounded with disease, so not adjustable in practice.
+- Muscle: all controls are quadriceps; FSHD are mostly gastrocnemius and tibialis anterior (only 6 quadriceps) (paper, Table S1). Not in GEO (`tissue` is "muscle biopsy" for all 43), so not adjustable with the deposited data.
 - MRI selection: FSHD muscles were chosen by MRI (many STIR+); the controls come from a biobank and have no MRI values in GEO. Not adjustable.
 - Family relationship: the controls are unaffected relatives of patients. Not adjustable (no pedigree deposited).
-- Age and sex: controls 6 F / 3 M, mean age 35. Deposited, so adjustable in principle, but with 9 controls the model would lose power.
+- Age and sex: controls 6 F / 3 M, mean age 35 in the paper, but on GEO age and sex are missing for all 9 controls (`step1_audit.md`), so not adjustable.
 - Library size and instrument: deposited or computable, adjustable; DESeq2 normalisation already handles library size.
 
 Then take one conclusion of the paper and say how far your analysis supports it.

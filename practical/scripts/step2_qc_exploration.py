@@ -161,7 +161,7 @@ def main() -> None:
     rows = []
     for n in (500, 2000, 5000):
         xn = logcpm.loc[ranked[:n]].T
-        pn = PCA(n_components=2).fit(xn - xn.mean(axis=0))
+        pn = PCA(n_components=2, random_state=0).fit(xn - xn.mean(axis=0))
         sc = pd.DataFrame(pn.transform(xn - xn.mean(axis=0)), index=xn.index, columns=["PC1", "PC2"])
         cond = (meta["condition"] == "FSHD").astype(float)
         rows.append({"n_top": n, "PC1_variance": round(pn.explained_variance_ratio_[0], 3),
@@ -175,7 +175,7 @@ def main() -> None:
     top = ranked[:n_top]
     x = logcpm.loc[top].T
     x = x - x.mean(axis=0)
-    pca = PCA(n_components=10)
+    pca = PCA(n_components=10, random_state=0)
     names = [f"PC{i + 1}" for i in range(10)]
     pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
     ratio = pca.explained_variance_ratio_
