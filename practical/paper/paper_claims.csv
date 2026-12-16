@@ -1,1 +1,5 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+C01,Figure 1 / Supplementary Table S2,FSHD vs Control,FSHD_vs_Control,LEUTX,up,Higher expression in most FSHD biopsies,DUX4 candidate biomarker
+C02,Figure 1 / Supplementary Table S2,FSHD vs Control,FSHD_vs_Control,KHDC1L,up,Higher expression in most FSHD biopsies,DUX4 candidate biomarker
+C03,Figure 1 / Supplementary Table S2,FSHD vs Control,FSHD_vs_Control,PRAMEF2,up,Higher expression in most FSHD biopsies,DUX4 candidate biomarker
+C04,Figure 1 / Supplementary Table S2,FSHD vs Control,FSHD_vs_Control,TRIM43,up,Higher expression in most FSHD biopsies,DUX4 candidate biomarker

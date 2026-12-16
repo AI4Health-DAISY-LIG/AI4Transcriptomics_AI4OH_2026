@@ -1,4 +1,5 @@
 Gene filtering rule:
+rule: >= 10 counts in >= 9 samples
 At least 10 counts in at least 9 samples.
 
 Genes before filtering: 27506

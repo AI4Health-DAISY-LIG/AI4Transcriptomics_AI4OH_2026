@@ -105,16 +105,28 @@ def main() -> None:
     min_count = 10
     min_samples = int(meta["condition"].value_counts().min())
     keep = (counts >= min_count).sum(axis=1) >= min_samples
+    filtered = counts.loc[keep]        
 
-        # Check the four biomarkers from the paper.
+    # Biomarker check: the count matrix is indexed by GENCODE IDs, not symbols.
+    names = pd.read_csv(config.GENE_NAMES)
+    symbol_to_ids = names.groupby("gene_name")["gene_id_noversion"].apply(list).to_dict()
+    # count-matrix index without the ".N" version suffix -> original index label
+    by_noversion = pd.Series(counts.index, index=counts.index.astype(str).str.split(".").str[0])
+
     print("\nBiomarker filtering assessment:")
-
     for gene in config.BIOMARKERS:
-        if gene in counts.index:
-            status = "RETAINED" if gene in filtered.index else "FILTERED OUT"
-            print(f"{gene}: {status}")
-        else:
-            print(f"{gene}: NOT FOUND in count matrix")
+        ids = symbol_to_ids.get(gene, [])
+        if not ids:
+            print(f"{gene}: symbol not in gene_names.csv")
+            continue
+        found = [by_noversion[i] for i in ids if i in by_noversion.index]
+        if not found:
+            print(f"{gene}: {ids} not in the count matrix")
+            continue
+        for gid in found:
+            n_pass = int((counts.loc[gid] >= min_count).sum())
+            status = "RETAINED" if gid in filtered.index else "FILTERED OUT"
+            print(f"{gene} ({gid}): {status}; >= {min_count} counts in {n_pass} samples")
     filtered = counts.loc[keep]
     # (OUT / "gene_filter.txt").write_text(
     #     f"rule: >= {min_count} counts in >= {min_samples} samples\n"
@@ -128,6 +140,7 @@ def main() -> None:
         # Save filtering information.
     (OUT / "gene_filter.txt").write_text(
         f"Gene filtering rule:\n"
+        f"rule: >= {min_count} counts in >= {min_samples} samples\n"
         f"At least {min_count} counts in at least {min_samples} samples.\n\n"
         f"Genes before filtering: {len(counts)}\n"
         f"Genes after filtering: {len(filtered)}\n"
@@ -145,40 +158,60 @@ def main() -> None:
     cpm = filtered / filtered.sum(axis=0) * 1e6
     logcpm = np.log2(cpm + 1)
 
-
-    #n_top = 2000  # TODO(student): does the choice of n_top change the picture?
-    n_top_values = [500, 1000, 2000, 5000]
-    # top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
-    # x = logcpm.loc[top].T
-    # x = x - x.mean(axis=0)
-    # pca = PCA(n_components=10)
-    # names = [f"PC{i + 1}" for i in range(10)]
-    # pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
-    # ratio = pca.explained_variance_ratio_
-    # pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
-    #     OUT / "pca_variance.csv", index=False)
-    # pcs.to_csv(OUT / "pca_scores.csv")
-
-    for n_top in n_top_values:
-        top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
-        x = logcpm.loc[top].T
-        x = x - x.mean(axis=0)
-        pca = PCA(n_components=10)
-        names = [f"PC{i + 1}" for i in range(10)]
-        pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
-        ratio = pca.explained_variance_ratio_
-        pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
-            OUT / f"pca_variance_{n_top}.csv", index=False)
-        pcs.to_csv(OUT / f"pca_scores_{n_top}.csv")
         
+    # n_top_values = [500, 1000, 2000, 5000]
+    # for n_top in n_top_values:
+    #     top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
+    #     x = logcpm.loc[top].T
+    #     x = x - x.mean(axis=0)
+    #     pca = PCA(n_components=10)
+    #     names = [f"PC{i + 1}" for i in range(10)]
+    #     pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
+    #     ratio = pca.explained_variance_ratio_
+    #     pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
+    #         OUT / f"pca_variance_{n_top}.csv", index=False)
+    #     pcs.to_csv(OUT / f"pca_scores_{n_top}.csv")
+
+    #     ratio = pca.explained_variance_ratio_
+
+    #     # Save variance explained
+    #     pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
+    #         OUT / f"pca_variance_{n_top}.csv",
+    #         index=False
+    #     )
+    #     # Generate PCA plots for n_top
+    #     variables = ["condition"] + config.TECHNICAL_VARS + config.BIOLOGICAL_VARS + config.PATHOLOGY_VARS
+    #     for var in variables:
+    #         if var not in meta.columns:
+    #             continue
+    #         safe = var.replace("char:", "").replace(" ", "_").replace(".", "_")
+    #         scatter_by(pcs, meta[var], var, ratio,
+    #                 f"PCA of log2 CPM, top {n_top} variable genes, coloured by {var}",
+    #                 OUT / f"pca_by_{safe}_{n_top}.png")
+    
+    
+    n_top = 2000  # TODO(student): does the choice of n_top change the picture?
+    
+    top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
+    x = logcpm.loc[top].T
+    x = x - x.mean(axis=0)
+    pca = PCA(n_components=10)
+    names = [f"PC{i + 1}" for i in range(10)]
+    pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
+    ratio = pca.explained_variance_ratio_
+    pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
+        OUT / "pca_variance.csv", index=False)
+    pcs.to_csv(OUT / "pca_scores.csv")
+    # Generate PCA plots for n_top
     variables = ["condition"] + config.TECHNICAL_VARS + config.BIOLOGICAL_VARS + config.PATHOLOGY_VARS
     for var in variables:
         if var not in meta.columns:
             continue
         safe = var.replace("char:", "").replace(" ", "_").replace(".", "_")
         scatter_by(pcs, meta[var], var, ratio,
-                   f"PCA of log2 CPM, top {n_top} variable genes, coloured by {var}",
-                   OUT / f"pca_by_{safe}.png")
+                f"PCA of log2 CPM, top {n_top} variable genes, coloured by {var}",
+                OUT / f"pca_by_{safe}.png")
+    
     print("figures written to", OUT)
     print("\nNext: fill worksheets/step2_qc.md")
 

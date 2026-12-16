@@ -31,7 +31,7 @@ ALPHA = 0.05
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = True
+ADJUST_FOR_BATCH = True  # Kept batch adjustment because batch is unbalanced across conditions. See worksheets/step3_de.md for details.
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
@@ -114,6 +114,8 @@ def main() -> None:
     # TODO(student): the groups below are the authors' own (rnaseq.rank on GEO). They were
     # built from DUX4 target genes. Say in your report what that does to a test of DUX4
     # target genes between a group and the controls.
+
+    
     rank = pd.to_numeric(meta[config.GROUP_COL], errors="coerce")
     meta["group"] = ("G" + rank.astype("Int64").astype(str)).where(rank.notna())
     meta.loc[meta["condition"] == config.REFERENCE_LEVEL, "group"] = config.REFERENCE_LEVEL
@@ -125,6 +127,32 @@ def main() -> None:
     print("\n".join(summary))
     print("\nNext: fill worksheets/step3_de.md. Run a second design before you conclude")
 
+    df = pd.read_csv("./results/step3_de/de_FSHD_vs_Control.csv")
+    df_g1 = pd.read_csv("./results/step3_de/de_G1_vs_Control.csv")
+    df_g2 = pd.read_csv("./results/step3_de/de_G2_vs_Control.csv")
+    df_g3 = pd.read_csv("./results/step3_de/de_G3_vs_Control.csv")
+    df_g4 = pd.read_csv("./results/step3_de/de_G4_vs_Control.csv")
+
+
+    top10 = df.sort_values("padj").head(10)
+    print("\nTop 10 genes with lowest adjusted p-values:")
+    print(top10[["gene_name", "log2FoldChange", "padj"]].to_string(index=False))  
+
+    top10_g1 = df_g1.sort_values("padj").head(10)
+    print("\nTop 10 genes with lowest adjusted p-values for G1 vs Control:")
+    print(top10_g1[["gene_name", "log2FoldChange", "padj"]].to_string(index=False))
+
+    top10_g2 = df_g2.sort_values("padj").head(10)
+    print("\nTop 10 genes with lowest adjusted p-values for G2 vs Control:")
+    print(top10_g2[["gene_name", "log2FoldChange", "padj"]].to_string(index=False))
+
+    top10_g3 = df_g3.sort_values("padj").head(10)
+    print("\nTop 10 genes with lowest adjusted p-values for G3 vs Control:")
+    print(top10_g3[["gene_name", "log2FoldChange", "padj"]].to_string(index=False))
+
+    top10_g4 = df_g4.sort_values("padj").head(10)
+    print("\nTop 10 genes with lowest adjusted p-values for G4 vs Control:")
+    print(top10_g4[["gene_name", "log2FoldChange", "padj"]].to_string(index=False))
 
 if __name__ == "__main__":
     main()
