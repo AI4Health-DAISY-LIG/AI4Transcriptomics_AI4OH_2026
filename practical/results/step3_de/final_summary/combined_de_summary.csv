@@ -1,0 +1,11 @@
+comparison,model,design,fshd_samples_in_contrast,control_samples_in_contrast,total_samples_in_fitted_model,input_genes,valid_pvalue,valid_padj,missing_padj,significant,upregulated,downregulated,significant_percent,upregulated_percent,downregulated_percent,alpha,validation
+FSHD_vs_Control,with_batch,~ batch + condition,34,9,43,19258,19220,19220,38,3543,2829,714,18.433923,79.847587,20.152413,0.050000,PASS
+G1_vs_Control,with_batch,~ batch + group,10,9,43,19258,19180,19180,78,786,736,50,4.098019,93.638677,6.361323,0.050000,PASS
+G2_vs_Control,with_batch,~ batch + group,5,9,43,19258,19180,19180,78,209,194,15,1.089677,92.822967,7.177033,0.050000,PASS
+G3_vs_Control,with_batch,~ batch + group,13,9,43,19258,19180,19180,78,1888,1509,379,9.843587,79.925847,20.074153,0.050000,PASS
+G4_vs_Control,with_batch,~ batch + group,6,9,43,19258,19180,19180,78,6106,3657,2449,31.835245,59.891910,40.108090,0.050000,PASS
+FSHD_vs_Control,without_batch,~ condition,34,9,43,19258,19258,19258,0,6557,4656,1901,34.048188,71.008083,28.991917,0.050000,PASS
+G1_vs_Control,without_batch,~ group,10,9,43,19258,19225,19225,33,3150,2773,377,16.384915,88.031746,11.968254,0.050000,PASS
+G2_vs_Control,without_batch,~ group,5,9,43,19258,19225,19225,33,366,330,36,1.903771,90.163934,9.836066,0.050000,PASS
+G3_vs_Control,without_batch,~ group,13,9,43,19258,19225,19225,33,3808,2929,879,19.807542,76.917017,23.082983,0.050000,PASS
+G4_vs_Control,without_batch,~ group,6,9,43,19258,19225,19225,33,9615,5231,4384,50.013004,54.404576,45.595424,0.050000,PASS

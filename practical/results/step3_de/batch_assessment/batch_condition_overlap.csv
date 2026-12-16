@@ -1,0 +1,5 @@
+batch,Control,FSHD,both_conditions_present
+I,0,5,False
+II,0,5,False
+III,6,16,True
+IV,3,8,True

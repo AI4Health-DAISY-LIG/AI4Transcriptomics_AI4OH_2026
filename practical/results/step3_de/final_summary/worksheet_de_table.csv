@@ -1,0 +1,6 @@
+comparison,genes_tested,significant,upregulated,downregulated
+FSHD_vs_Control,19220,3543,2829,714
+G1_vs_Control,19180,786,736,50
+G2_vs_Control,19180,209,194,15
+G3_vs_Control,19180,1888,1509,379
+G4_vs_Control,19180,6106,3657,2449

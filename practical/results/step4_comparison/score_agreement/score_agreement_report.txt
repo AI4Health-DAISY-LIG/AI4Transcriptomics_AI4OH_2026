@@ -1,0 +1,78 @@
+========================================================================
+STEP 4: QUANTITATIVE BIOMARKER SCORE AGREEMENT
+========================================================================
+
+1. INPUT VALIDATION
+Total reconstructed scores: 43
+Paired FSHD scores: 34
+Controls excluded from paired analysis: 9
+Constant score shift: 0.322207327
+Input validation: PASS
+
+2. OVERALL SCORE AGREEMENT
+score_definition          score_minimum_shifted  score_control_centered
+n_pairs                               34.000000               34.000000
+deposited_mean                         5.781576                5.781576
+reconstructed_mean                     7.879032                7.556825
+spearman_rho                           0.995566                0.995566
+spearman_pvalue                        0.000000                0.000000
+pearson_r                              0.994291                0.994291
+pearson_pvalue                         0.000000                0.000000
+concordance_ccc                        0.921136                0.934659
+mae                                    2.120995                1.876333
+rmse                                   2.607967                2.356624
+mean_signed_difference                 2.097456                1.775248
+median_signed_difference               2.388893                2.066685
+sd_difference                          1.573202                1.573202
+lower_agreement_limit                 -0.986020               -1.308227
+upper_agreement_limit                  5.180931                4.858724
+minimum_difference                    -0.197160               -0.519367
+maximum_difference                     5.109507                4.787300
+n_overestimated                       30.000000               29.000000
+n_underestimated                       4.000000                5.000000
+n_equal                                0.000000                0.000000
+regression_slope                       1.239293                1.239293
+regression_intercept                   0.713962                0.391755
+regression_r_squared                   0.988616                0.988616
+
+Correlation invariance under constant shift: PASS
+
+3. SAMPLE-LEVEL DIFFERENCES
+Five largest absolute score differences:
+           deposited_group  deposited_score  score_minimum_shifted  primary_difference
+sample_id                                                                             
+32-0003                4.0          12.7078              17.817307            5.109507
+32-0004                4.0          16.2510              20.997421            4.746421
+01-0025                4.0          15.9771              20.248952            4.271852
+32-0005                4.0          15.3363              19.564372            4.228072
+01-0029                4.0          12.8821              16.831707            3.949607
+
+4. GROUP-LEVEL AGREEMENT
+ group  n_pairs  deposited_mean  reconstructed_mean  mean_signed_difference      mae     rmse  n_overestimated  n_underestimated  n_equal
+     1       10        0.304796            0.567140                0.262344 0.342378 0.431614                6                 4        0
+     2        5        1.696504            2.794520                1.098016 1.098016 1.139739                5                 0        0
+     3       13        6.973762            9.902158                2.928396 2.928396 2.968421               13                 0        0
+     4        6       15.730700           19.919171                4.188471 4.188471 4.249372                6                 0        0
+
+5. GENERATING FIGURES
+All four figures generated.
+
+6. METHODOLOGICAL LIMITATIONS
+VST and rlog scores are not numerically equivalent.
+Only 34 FSHD biopsies have paired deposited scores.
+No missing deposited scores were imputed.
+The same four biomarkers underpin both scores.
+This is computational agreement, not independent validation.
+Correlation does not establish absolute agreement.
+The linear fit is descriptive; no score recalibration was applied.
+Bland-Altman limits are descriptive.
+Score-dependent bias may limit interpretation of constant limits.
+Correlation p-values are nominal and unadjusted.
+Biopsy-level independence has not been independently established.
+No clinical associations were tested in this script.
+No VST or differential expression models were refitted.
+
+========================================================================
+ALL ESSENTIAL SCORE AGREEMENT VALIDATIONS PASSED
+Output directory: C:\Users\hp\Documents\GitHub\AI4Transcriptomics_AI4OH_2026\practical\results\step4_comparison\score_agreement
+========================================================================

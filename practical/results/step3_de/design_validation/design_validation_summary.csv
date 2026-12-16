@@ -1,0 +1,5 @@
+model,name,formula,n_samples,n_coefficients,expected_coefficients,matrix_rank,full_column_rank,residual_degrees_of_freedom,condition_number,minimum_singular_value,maximum_singular_value,status
+M1,condition_without_batch,~ condition,43,2,2,2,True,41,4.161499,2.0502436,8.5320866,PASS
+M2,condition_with_batch,~ batch + condition,43,5,5,5,True,38,9.3116631,1.0022876,9.3329646,PASS
+M3,group_without_batch,~ group,43,5,5,5,True,38,5.8689638,1.2190858,7.1547707,PASS
+M4,group_with_batch,~ batch + group,43,8,8,8,True,35,12.012635,0.67979122,8.166084,PASS

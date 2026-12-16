@@ -1,0 +1,28 @@
+check,observed,expected,status
+Number of genes,19258,19258,PASS
+Number of count samples,43,43,PASS
+Number of metadata samples,43,43,PASS
+Duplicate gene IDs,0,0,PASS
+Duplicate count sample IDs,0,0,PASS
+Duplicate metadata sample IDs,0,0,PASS
+Missing or non-numeric counts,0,0,PASS
+Infinite counts,0,0,PASS
+Negative counts,0,0,PASS
+Fractional counts,0,0,PASS
+All-zero genes,0,0,PASS
+Genes failing selected filter,0,0,PASS
+Samples found only in counts,0,0,PASS
+Samples found only in metadata,0,0,PASS
+Sample alignment after reordering,True,True,PASS
+Missing required metadata columns,0,0,PASS
+Missing condition values,0,0,PASS
+Invalid condition labels,0,0,PASS
+FSHD samples,34,34,PASS
+Control samples,9,9,PASS
+Missing batch values,0,0,PASS
+Invalid non-missing FSHD ranks,0,0,PASS
+Biomarker LEUTX retained,True,True,PASS
+Biomarker KHDC1L retained,True,True,PASS
+Biomarker PRAMEF2 retained,True,True,PASS
+Biomarker TRIM43 retained,True,True,PASS
+PyDESeq2 input dimensions,"(43, 19258)","(43, 19258)",PASS

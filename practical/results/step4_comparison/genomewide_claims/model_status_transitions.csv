@@ -1,0 +1,7 @@
+status_without_batch,absent_from_raw,excluded_by_filter,statistics_unavailable,threshold_not_met,opposite_direction,reproduced
+absent_from_raw,0,0,0,0,0,0
+excluded_by_filter,0,1206,0,0,0,0
+statistics_unavailable,0,0,5,9,0,3
+threshold_not_met,0,0,11,155,0,21
+opposite_direction,0,0,0,0,0,0
+reproduced,0,0,82,797,0,2049

@@ -1,0 +1,3 @@
+comparison,chi_square,degrees_of_freedom,asymptotic_pvalue,cramers_v,expected_cells_below_5,percent_expected_cells_below_5
+batch_vs_condition,3.4491979,3,0.32741101,0.28322059,6,75
+batch_vs_group,27.291469,12,0.0070139157,0.45995845,18,90

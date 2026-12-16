@@ -1,0 +1,15 @@
+variable,total_samples,non_missing,missing,missing_percent,missing_control,missing_FSHD,unique_non_missing
+condition,43,43,0,0.0000,0,0,2
+char:batch,43,43,0,0.0000,0,0,4
+instrument_model,43,43,0,0.0000,0,0,1
+char:tissue,43,43,0,0.0000,0,0,1
+char:gender,43,34,9,20.9302,9,0,2
+char:age,43,34,9,20.9302,9,0,23
+char:stir,43,34,9,20.9302,9,0,5
+char:active,43,32,11,25.5814,9,2,4
+char:inflam,43,32,11,25.5814,9,2,4
+char:path.score,43,32,11,25.5814,9,2,10
+char:rnaseq.rank,43,34,9,20.9302,9,0,4
+char:rnaseq.score,43,34,9,20.9302,9,0,34
+char:fat.fraction,43,34,9,20.9302,9,0,34
+char:t1,43,34,9,20.9302,9,0,5

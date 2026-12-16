@@ -1,0 +1,25 @@
+analysis,score,clinical_variable,n_pairs,spearman_rho,nominal_pvalue
+All FSHD biopsies,Deposited,STIR rating,34,0.5554101499,0.0006502472292
+Without 32-0016,Deposited,STIR rating,33,0.5899826907,0.000301950255
+All FSHD biopsies,Deposited,T1 rating,34,0.3923074385,0.02174312054
+Without 32-0016,Deposited,T1 rating,33,0.4558186207,0.007679240508
+All FSHD biopsies,Deposited,Pathology score,32,0.5842026394,0.0004470390295
+Without 32-0016,Deposited,Pathology score,32,0.5842026394,0.0004470390295
+All FSHD biopsies,Deposited,Fat fraction,34,0.2256684492,0.1993967627
+Without 32-0016,Deposited,Fat fraction,33,0.2817513369,0.1121726487
+All FSHD biopsies,Deposited,Active pathology,32,0.6910761184,1.193005274e-05
+Without 32-0016,Deposited,Active pathology,32,0.6910761184,1.193005274e-05
+All FSHD biopsies,Deposited,Inflammation,32,0.6700166123,2.732065559e-05
+Without 32-0016,Deposited,Inflammation,32,0.6700166123,2.732065559e-05
+All FSHD biopsies,Reconstructed,STIR rating,34,0.5765344288,0.0003586668249
+Without 32-0016,Reconstructed,STIR rating,33,0.6059300072,0.0001862414833
+All FSHD biopsies,Reconstructed,T1 rating,34,0.3976342449,0.01986904402
+Without 32-0016,Reconstructed,T1 rating,33,0.4561999632,0.007622041098
+All FSHD biopsies,Reconstructed,Pathology score,32,0.5711207875,0.0006404826718
+Without 32-0016,Reconstructed,Pathology score,32,0.5711207875,0.0006404826718
+All FSHD biopsies,Reconstructed,Fat fraction,34,0.2408257585,0.1700602654
+Without 32-0016,Reconstructed,Fat fraction,33,0.2903496583,0.1011822811
+All FSHD biopsies,Reconstructed,Active pathology,32,0.6863188014,1.447112628e-05
+Without 32-0016,Reconstructed,Active pathology,32,0.6863188014,1.447112628e-05
+All FSHD biopsies,Reconstructed,Inflammation,32,0.6645229263,3.355322921e-05
+Without 32-0016,Reconstructed,Inflammation,32,0.6645229263,3.355322921e-05

@@ -1,0 +1,2 @@
+gene_id,gene_name_primary,log2FoldChange_primary,pvalue_primary,padj_primary,gene_name_reduced,log2FoldChange_reduced,pvalue_reduced,padj_reduced,gene_name,status_primary,status_reduced,delta_log2FoldChange
+ENSG00000125534.9,PPDPF,0.683948193776442,0.00686263265350053,0.0840346448956622,PPDPF,0.884996235164019,4.61600489626647e-05,0.0477712891341891,PPDPF,Not significant,Significant,0.201048041387577

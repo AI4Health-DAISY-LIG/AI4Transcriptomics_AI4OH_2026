@@ -1,0 +1,31 @@
+STEP 3.10: FINAL DE SUMMARY
+======================================================================
+Primary models: batch-adjusted
+Sensitivity models: unadjusted
+Reference category: Control
+Adjusted p-value threshold: 0.05
+Input genes per comparison: 19258
+Genes tested: available adjusted p-values
+Raw p-value availability is reported separately.
+No additional fold-change threshold.
+All 43 samples included in each fitted model.
+
+PRIMARY RESULTS
+     comparison  genes_tested  significant  upregulated  downregulated
+FSHD_vs_Control         19220         3543         2829            714
+  G1_vs_Control         19180          786          736             50
+  G2_vs_Control         19180          209          194             15
+  G3_vs_Control         19180         1888         1509            379
+  G4_vs_Control         19180         6106         3657           2449
+
+ADDITIONAL METRICS
+     comparison  missing_padj  significant_percent  upregulated_percent  downregulated_percent
+FSHD_vs_Control            38            18.433923            79.847587              20.152413
+  G1_vs_Control            78             4.098019            93.638677               6.361323
+  G2_vs_Control            78             1.089677            92.822967               7.177033
+  G3_vs_Control            78             9.843587            79.925847              20.074153
+  G4_vs_Control            78            31.835245            59.891910              40.108090
+
+VALIDATION: 10/10 comparisons passed.
+Original DE files preserved.
+No statistical models refitted.

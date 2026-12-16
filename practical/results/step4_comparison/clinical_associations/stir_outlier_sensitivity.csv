@@ -1,0 +1,5 @@
+analysis,definition,n_stir_positive,n_biomarker_positive,percentage_positive
+All FSHD biopsies,deposited_positive,23,20,86.95652174
+All FSHD biopsies,reconstructed_positive,23,18,78.26086957
+Without 32-0016,deposited_positive,22,20,90.90909091
+Without 32-0016,reconstructed_positive,22,18,81.81818182

@@ -1,0 +1,5 @@
+my_contrast,both_models,with_batch_only,without_batch_only,neither_model
+G1_vs_Control,146,1,188,58
+G2_vs_Control,100,8,64,131
+G3_vs_Control,340,2,261,213
+G4_vs_Control,1463,13,366,984

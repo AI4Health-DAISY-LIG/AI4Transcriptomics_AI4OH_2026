@@ -1,0 +1,139 @@
+=================================================================
+STEP 3.5: STATISTICAL DESIGN VALIDATION
+=================================================================
+
+1. INPUT DATA
+Samples: 43
+Filtered genes: 19258
+
+2. METADATA PREPARATION
+
+Condition distribution:
+condition
+FSHD       34
+Control     9
+
+Batch distribution:
+batch
+III    22
+IV     11
+I       5
+II      5
+
+RNA-seq group distribution:
+group
+G3         13
+G1         10
+Control     9
+G4          6
+G2          5
+
+3. CANDIDATE DESIGN MATRICES
+
+-----------------------------------------------------------------
+M1: condition_without_batch
+Formula: ~ condition
+Design matrix shape: (43, 2)
+Number of coefficients: 2
+Numerical rank: 2
+Full column rank: True
+Residual degrees of freedom: 41
+Condition number: 4.161499
+
+Design matrix columns:
+  Intercept
+  condition[T.FSHD]
+
+Singular values:
+[8.532087 2.050244]
+Validation status: PASS
+
+-----------------------------------------------------------------
+M2: condition_with_batch
+Formula: ~ batch + condition
+Design matrix shape: (43, 5)
+Number of coefficients: 5
+Numerical rank: 5
+Full column rank: True
+Residual degrees of freedom: 38
+Condition number: 9.311663
+
+Design matrix columns:
+  Intercept
+  batch[T.II]
+  batch[T.III]
+  batch[T.IV]
+  condition[T.FSHD]
+
+Singular values:
+[9.332965 3.906459 2.802818 1.942932 1.002288]
+Validation status: PASS
+
+-----------------------------------------------------------------
+M3: group_without_batch
+Formula: ~ group
+Design matrix shape: (43, 5)
+Number of coefficients: 5
+Numerical rank: 5
+Full column rank: True
+Residual degrees of freedom: 38
+Condition number: 5.868964
+
+Design matrix columns:
+  Intercept
+  group[T.G1]
+  group[T.G2]
+  group[T.G3]
+  group[T.G4]
+
+Singular values:
+[7.154771 3.386185 2.733365 2.320681 1.219086]
+Validation status: PASS
+
+-----------------------------------------------------------------
+M4: group_with_batch
+Formula: ~ batch + group
+Design matrix shape: (43, 8)
+Number of coefficients: 8
+Numerical rank: 8
+Full column rank: True
+Residual degrees of freedom: 35
+Condition number: 12.012635
+
+Design matrix columns:
+  Intercept
+  batch[T.II]
+  batch[T.III]
+  batch[T.IV]
+  group[T.G1]
+  group[T.G2]
+  group[T.G3]
+  group[T.G4]
+
+Singular values:
+[8.166084 3.98376  3.390043 2.678625 2.561296 2.279994 1.247628 0.679791]
+Validation status: PASS
+
+4. MODEL VALIDATION SUMMARY
+model             formula  n_samples  n_coefficients  matrix_rank  residual_degrees_of_freedom  condition_number status
+   M1         ~ condition         43               2            2                           41            4.1615   PASS
+   M2 ~ batch + condition         43               5            5                           38            9.3117   PASS
+   M3             ~ group         43               5            5                           38            5.8690   PASS
+   M4     ~ batch + group         43               8            8                           35           12.0126   PASS
+
+5. FINAL VALIDATION STATUS
+Candidate models: 4
+Passed models: 4
+Failed models: 0
+OVERALL STATUS: PASS
+All candidate design matrices are full rank.
+
+Interpretation notes:
+Full rank establishes mathematical identifiability of the specified design coefficients.
+It does not establish absence of confounding, adequate statistical power or good model fit.
+Condition numbers depend on variable coding and should be interpreted comparatively.
+No samples or genes were removed.
+No differential expression model was fitted.
+
+Results saved in:
+C:\Users\hp\Documents\GitHub\AI4Transcriptomics_AI4OH_2026\practical\results\step3_de\design_validation

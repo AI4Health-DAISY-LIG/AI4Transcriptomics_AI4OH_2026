@@ -1,0 +1,83 @@
+========================================================================
+STEP 4: FSHD BIOMARKER SCORE RECONSTRUCTION
+========================================================================
+PyDESeq2 version: 0.5.4
+CPU workers: 2
+VST fit type: parametric
+Size factor method: ratio
+
+1. INPUT VALIDATION
+Raw matrix: (27506, 43)
+All-zero genes removed: 0
+Genes used for VST: 27506
+Genes positive in all samples: 15904
+Controls: 9
+FSHD samples: 34
+Sample alignment: PASS
+Raw count integrity: PASS
+Original CSV header uniqueness: PASS
+
+2. BIOMARKER IDENTIFIERS
+LEUTX: ENSG00000213921.6 — PASS
+KHDC1L: ENSG00000256980.4 — PASS
+PRAMEF2: ENSG00000120952.4 — PASS
+TRIM43: ENSG00000144015.4 — PASS
+
+3. NORMALIZATION AND VST
+VST matrix shape: (43, 27506)
+Minimum size factor: 0.351006
+Maximum size factor: 2.126450
+Median size factor: 1.193674
+Dataset fit_type attribute: parametric
+VST finite-value validation: PASS
+
+4. BIOMARKER EXPRESSION
+Gene-specific control reference means:
+LEUTX      2.291032
+KHDC1L     2.384009
+PRAMEF2    2.229272
+TRIM43     2.334981
+Control centering validation: PASS
+
+5. COMPOSITE SCORE RECONSTRUCTION
+Reconstructed scores: 43
+Minimum centered score: -0.322207
+Maximum centered score: 23.733058
+Minimum shifted score: 0.000000
+Maximum shifted score: 24.055265
+Mean centered control score: 0.000000000000
+Composite score validation: PASS
+
+6. DESCRIPTIVE SCORE SUMMARIES
+               n_samples  centered_mean  centered_median  shifted_min  shifted_mean  shifted_median  shifted_max  deposited_n  deposited_mean  samples_above_threshold
+display_group                                                                                                                                                         
+Control                9       0.000000        -0.322207     0.000000      0.322207        0.000000     1.507225            0             NaN                        0
+G1                    10       0.244933         0.367073     0.000000      0.567140        0.689280     1.398486           10        0.304796                        0
+G2                     5       2.472312         2.556260     1.720563      2.794520        2.878467     3.547463            5        1.696504                        1
+G3                    13       9.579951         9.411741     6.146588      9.902158        9.733948    14.137829           13        6.973762                       13
+G4                     6      19.596963        19.584455    16.831707     19.919171       19.906662    24.055265            6       15.730700                        6
+
+Samples above relative VST threshold 2:
+           LEUTX  KHDC1L  PRAMEF2  TRIM43
+condition                                
+Control        0       0        0       0
+FSHD           9      20       15      15
+
+7. GENERATING FIGURES
+Figures generated successfully.
+
+8. METHODOLOGICAL LIMITATIONS
+VST is an approximation to the published rlog.
+Parametric fitting replaces the original local fitting.
+Normalization uses the broader raw gene matrix.
+The threshold of 2 is applied on the relative VST scale.
+Deposited groups are used, not independently reconstructed.
+No clinical values have been imputed.
+No optimization against the deposited score was performed.
+No differential expression models have been refitted.
+
+========================================================================
+ALL ESSENTIAL SCORE VALIDATION CHECKS PASSED
+Runtime: 1.14 minutes
+Output directory: C:\Users\hp\Documents\GitHub\AI4Transcriptomics_AI4OH_2026\practical\results\step4_comparison\score_reconstruction
+========================================================================
