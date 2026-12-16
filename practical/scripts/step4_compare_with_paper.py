@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import matplotlib
 import pandas as pd
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -35,19 +36,42 @@ OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
 
 
+# def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
+#     """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
+
+#     counts      raw counts, genes (GENCODE ids) x samples
+#     meta        one row per sample, with `condition`
+#     gene_names  gene_id, gene_id_noversion, gene_name, gene_type
+
+#     TODO(student): read "RNA-Seq analysis" in the paper's Methods and implement the score
+#     for config.BIOMARKERS. The paper names a DESeq2 transformation that PyDESeq2 does not
+#     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
+#     indexed like counts.columns.
+#     """
+
 def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
     """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
-
-    counts      raw counts, genes (GENCODE ids) x samples
-    meta        one row per sample, with `condition`
-    gene_names  gene_id, gene_id_noversion, gene_name, gene_type
-
-    TODO(student): read "RNA-Seq analysis" in the paper's Methods and implement the score
-    for config.BIOMARKERS. The paper names a DESeq2 transformation that PyDESeq2 does not
-    have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
-    indexed like counts.columns.
     """
-    return None
+    
+    biomarkers = gene_names[gene_names["gene_name"].isin(config.BIOMARKERS)]
+    gene_ids = counts.index.astype(str).str.split(".").str[0]
+
+    # Normalize 
+    cpm = counts.div(counts.sum(axis=0), axis=1) * 1e6
+
+    # Select  biomarkers.
+    selected = cpm.loc[gene_ids.isin(biomarkers["gene_id_noversion"])].copy()
+
+    if len(selected) != len(config.BIOMARKERS):
+        raise ValueError("Check biomarker gene matching")
+
+    # Use log2 CPM as a provisional alternative to rlog.
+    expression = np.log2(selected + 1)
+    controls = meta.index[meta["condition"] == "Control"]
+    control_mean = expression[controls].mean(axis=1)
+    score = expression.sub(control_mean, axis=0).sum(axis=0)
+
+    return score
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
