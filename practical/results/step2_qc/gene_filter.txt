@@ -1,0 +1,9 @@
+rule: >= 10 counts in >= 5 samples (smallest Step 3 subgroup: G2, n=5)
+samples: 43
+genes before: 27506
+genes after: 20455
+biomarker check:
+  LEUTX (ENSG00000213921.6): >= 10 counts in 10/43 samples -> kept=True
+  KHDC1L (ENSG00000256980.4): >= 10 counts in 20/43 samples -> kept=True
+  PRAMEF2 (ENSG00000120952.4): >= 10 counts in 17/43 samples -> kept=True
+  TRIM43 (ENSG00000144015.4): >= 10 counts in 14/43 samples -> kept=True

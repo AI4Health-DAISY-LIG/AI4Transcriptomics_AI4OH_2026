@@ -1,18 +1,4 @@
-"""Step 2: quality control and exploration of the raw counts.
-
-Outputs (results/step2_qc/):
-  library_sizes.png                 total counts per sample, coloured by condition
-  gene_filter.txt                   genes before and after filtering, with the rule used
-  pca_variance.csv                  variance explained by the first 10 components
-  pca_scores.csv                    PC1 to PC10 per sample
-  pca_by_<variable>.png             PC1 vs PC2 coloured by condition and by each variable
-  data/processed/counts_filtered.csv   filtered raw counts (genes x samples), input of step 3
-  data/processed/metadata.csv          one row per sample column of the counts, with condition
-
-Decisions marked TODO(student) are yours. Record them in worksheets/step2_qc.md.
-
-Run:  uv run python scripts/step2_qc_exploration.py
-"""
+"""Step 2: QC, gene filtering, and PCA on raw counts."""
 
 from __future__ import annotations
 
@@ -21,119 +7,187 @@ import numpy as np
 import pandas as pd
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from sklearn.decomposition import PCA  # noqa: E402
-
-import config  # noqa: E402
+import config
+import matplotlib.pyplot as plt
+from sklearn.decomposition import PCA
 
 OUT = config.RESULTS / "step2_qc"
 AUDIT = config.RESULTS / "step1_audit"
 
 
-def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Raw counts (genes x samples) and metadata aligned on the sample columns."""
-    counts = pd.read_csv(config.RAW / config.COUNTS_FILE, index_col=0)
-    samples = pd.read_csv(AUDIT / "sample_table.csv")
-    # TODO(student): read results/step1_audit/counts_header_check.txt first. This join keeps
-    # only the count columns whose name equals a GEO sample_id. If a column has no match,
-    # find out which biopsy it is and decide: rename it, or leave it out and say why.
-    key = "char:sample_id" if "char:sample_id" in samples.columns else "title"
-    meta = samples.set_index(key).reindex(counts.columns)
-    missing = meta["condition"].isna()
-    if missing.any():
-        print(f"[warn] {missing.sum()} count column(s) dropped, no GEO record under that name: "
-              f"{list(counts.columns[missing])}")
-    return counts, meta
+class QCExplorer:
+    """Runs sample alignment, library QC, low-count filtering, and PCA."""
 
+    def __init__(self, min_count: int = 10, min_samples: int = 5, n_top: int = 2000) -> None:
+        self.min_count = min_count
+        self.min_samples = min_samples
+        self.n_top = n_top
 
-def scatter_by(pcs: pd.DataFrame, values: pd.Series, var: str, ratio, title: str, path) -> None:
-    """PC1 against PC2, coloured by one variable (colour scale if numeric with many values)."""
-    fig, ax = plt.subplots(figsize=(6, 5))
-    numeric = pd.to_numeric(values, errors="coerce")
-    if numeric.notna().any() and numeric.nunique() > 8:
-        na = numeric.isna()
-        ax.scatter(pcs.loc[na, "PC1"], pcs.loc[na, "PC2"], c="lightgrey", s=35, label="no value")
-        sc = ax.scatter(pcs.loc[~na, "PC1"], pcs.loc[~na, "PC2"], c=numeric[~na], cmap="viridis", s=35)
-        fig.colorbar(sc, ax=ax, label=var.replace("char:", ""))
-        if na.any():
-            ax.legend(fontsize=7)
-    else:
-        levels = values.astype(object).where(values.notna(), "no value").astype(str)
-        for level in sorted(levels.unique()):
-            idx = levels == level
-            ax.scatter(pcs.loc[idx, "PC1"], pcs.loc[idx, "PC2"], label=level, s=35, alpha=0.8)
-        ax.legend(fontsize=7, title=var.replace("char:", ""))
-    ax.set_xlabel(f"PC1 ({ratio[0]:.0%})")
-    ax.set_ylabel(f"PC2 ({ratio[1]:.0%})")
-    ax.set_title(title, fontsize=9)
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
+    def load_counts(self) -> tuple[pd.DataFrame, pd.DataFrame]:
+        counts = pd.read_csv(config.RAW / config.COUNTS_FILE, index_col=0)
+        samples = pd.read_csv(AUDIT / "sample_table.csv")
+        # Join on title (43/43 match) so GSM3186680 (01-0022-1) is not dropped.
+        key = "title" if "title" in samples.columns else "char:sample_id"
+        meta = samples.set_index(key).reindex(counts.columns)
+        missing = meta["condition"].isna()
+        if missing.any():
+            print(f"[warn] dropped {missing.sum()} unmatched column(s): {list(counts.columns[missing])}")
+            counts = counts.loc[:, ~missing]
+            meta = meta.loc[counts.columns]
+        return counts, meta
+
+    def plot_library_sizes(self, counts: pd.DataFrame, meta: pd.DataFrame) -> None:
+        lib = counts.sum(axis=0)
+        colors = meta["condition"].map({"Control": "tab:blue", "FSHD": "tab:red"})
+        fig, ax = plt.subplots(figsize=(12, 4))
+        ax.bar(range(len(lib)), lib.values / 1e6, color=colors.values)
+        ax.set_xticks(range(len(lib)))
+        ax.set_xticklabels(lib.index, rotation=90, fontsize=6)
+        ax.set_ylabel("counts (millions)")
+        ax.set_title("Library size per sample (blue: control, red: FSHD)")
+        fig.tight_layout()
+        fig.savefig(OUT / "library_sizes.png", dpi=150)
+        plt.close(fig)
+
+    def filter_genes(self, counts: pd.DataFrame) -> pd.DataFrame:
+        # Match smallest Step 3 subgroup (G2, n=5) to retain subgroup-specific biomarkers.
+        keep = (counts >= self.min_count).sum(axis=1) >= self.min_samples
+        filtered = counts.loc[keep]
+        bm_lines = self._check_biomarkers(counts, keep)
+
+        report = (
+            f"rule: >= {self.min_count} counts in >= {self.min_samples} samples "
+            f"(smallest Step 3 subgroup: G2, n=5)\n"
+            f"samples: {counts.shape[1]}\n"
+            f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n"
+            + "\n".join(bm_lines)
+            + "\n"
+        )
+        (OUT / "gene_filter.txt").write_text(report, encoding="utf-8")
+        print(f"genes kept: {len(filtered)} / {len(counts)}")
+        print("\n".join(bm_lines))
+        return filtered
+
+    def _check_biomarkers(self, counts: pd.DataFrame, keep: pd.Series) -> list[str]:
+        gnames = pd.read_csv(config.GENE_NAMES)
+        lines = ["biomarker check:"]
+        for sym in config.BIOMARKERS:
+            match = gnames.loc[gnames["gene_name"] == sym, "gene_id"]
+            if match.empty or match.iloc[0] not in counts.index:
+                lines.append(f"  {sym}: not found in raw counts")
+                continue
+            gid = match.iloc[0]
+            n_pass = int((counts.loc[gid] >= self.min_count).sum())
+            lines.append(
+                f"  {sym} ({gid}): >= {self.min_count} counts in "
+                f"{n_pass}/{counts.shape[1]} samples -> kept={bool(keep.loc[gid])}"
+            )
+        return lines
+
+    def pca_sensitivity(self, logcpm: pd.DataFrame, meta: pd.DataFrame) -> None:
+        score = pd.to_numeric(meta[config.SCORE_COL], errors="coerce")
+        rows = []
+        for k in (500, 1000, 2000, 5000, len(logcpm)):
+            top_k = logcpm.var(axis=1).sort_values(ascending=False).index[:k]
+            xk = logcpm.loc[top_k].T
+            xk = xk - xk.mean(axis=0)
+            model = PCA(n_components=3)
+            pcs = pd.DataFrame(model.fit_transform(xk), index=xk.index, columns=["PC1", "PC2", "PC3"])
+            var = model.explained_variance_ratio_
+            rows.append({
+                "n_top": k,
+                "PC1_var": round(float(var[0]), 4),
+                "PC2_var": round(float(var[1]), 4),
+                "PC3_var": round(float(var[2]), 4),
+                "spearman_PC1_score": round(float(pcs["PC1"].corr(score, method="spearman")), 3),
+                "spearman_PC2_score": round(float(pcs["PC2"].corr(score, method="spearman")), 3),
+            })
+        pd.DataFrame(rows).to_csv(OUT / "pca_ntop_sensitivity.csv", index=False)
+
+    def run_pca(self, logcpm: pd.DataFrame, meta: pd.DataFrame) -> None:
+        top = logcpm.var(axis=1).sort_values(ascending=False).index[: self.n_top]
+        x = logcpm.loc[top].T
+        x = x - x.mean(axis=0)
+        pca = PCA(n_components=10)
+        names = [f"PC{i + 1}" for i in range(10)]
+        pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
+        ratio = pca.explained_variance_ratio_
+
+        pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
+            OUT / "pca_variance.csv", index=False
+        )
+        pcs.to_csv(OUT / "pca_scores.csv")
+
+        variables = ["condition"] + config.TECHNICAL_VARS + config.BIOLOGICAL_VARS + config.PATHOLOGY_VARS
+        for var in variables:
+            if var not in meta.columns:
+                continue
+            safe = var.replace("char:", "").replace(" ", "_").replace(".", "_")
+            self._scatter_by(
+                pcs,
+                meta[var],
+                var,
+                ratio,
+                f"PCA of log2 CPM, top {self.n_top} variable genes, coloured by {var}",
+                OUT / f"pca_by_{safe}.png",
+            )
+
+    @staticmethod
+    def _scatter_by(pcs: pd.DataFrame, values: pd.Series, var: str, ratio, title: str, path) -> None:
+        fig, ax = plt.subplots(figsize=(6, 5))
+        numeric = pd.to_numeric(values, errors="coerce")
+        if numeric.notna().any() and numeric.nunique() > 8:
+            na = numeric.isna()
+            ax.scatter(pcs.loc[na, "PC1"], pcs.loc[na, "PC2"], c="lightgrey", s=35, label="no value")
+            sc = ax.scatter(pcs.loc[~na, "PC1"], pcs.loc[~na, "PC2"], c=numeric[~na], cmap="viridis", s=35)
+            fig.colorbar(sc, ax=ax, label=var.replace("char:", ""))
+            if na.any():
+                ax.legend(fontsize=7)
+        else:
+            levels = values.astype(object).where(values.notna(), "no value").astype(str)
+            for level in sorted(levels.unique()):
+                idx = levels == level
+                ax.scatter(pcs.loc[idx, "PC1"], pcs.loc[idx, "PC2"], label=level, s=35, alpha=0.8)
+            ax.legend(fontsize=7, title=var.replace("char:", ""))
+
+        # Label extreme PC1 outliers (e.g. 01-0037, 32-0016, 32-0009).
+        for sid in pcs.index[pcs["PC1"] > 80]:
+            x_val, y_val = pcs.loc[sid, "PC1"], pcs.loc[sid, "PC2"]
+            ax.annotate(
+                str(sid),
+                (x_val, y_val),
+                xytext=(-5 if x_val > 100 else 4, 4),
+                textcoords="offset points",
+                ha="right" if x_val > 100 else "left",
+                fontsize=7,
+            )
+
+        ax.set_xlabel(f"PC1 ({ratio[0]:.0%})")
+        ax.set_ylabel(f"PC2 ({ratio[1]:.0%})")
+        ax.set_title(title, fontsize=9)
+        fig.tight_layout()
+        fig.savefig(path, dpi=150)
+        plt.close(fig)
+
+    def run(self) -> None:
+        OUT.mkdir(parents=True, exist_ok=True)
+        config.PROCESSED.mkdir(parents=True, exist_ok=True)
+        counts, meta = self.load_counts()
+        print(f"counts: {counts.shape[0]} genes x {counts.shape[1]} samples")
+
+        self.plot_library_sizes(counts, meta)
+        filtered = self.filter_genes(counts)
+        filtered.to_csv(config.PROCESSED / "counts_filtered.csv")
+        meta.to_csv(config.PROCESSED / "metadata.csv")
+
+        logcpm = np.log2(filtered / filtered.sum(axis=0) * 1e6 + 1)
+        self.pca_sensitivity(logcpm, meta)
+        self.run_pca(logcpm, meta)
+        print("figures written to", OUT)
 
 
 def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    config.PROCESSED.mkdir(parents=True, exist_ok=True)
-    counts, meta = load_counts()
-    counts = counts.loc[:, ~meta["condition"].isna()]
-    meta = meta.loc[counts.columns]
-    print(f"counts: {counts.shape[0]} genes x {counts.shape[1]} samples")
-
-    # Library sizes
-    lib = counts.sum(axis=0)
-    colors = meta["condition"].map({"Control": "tab:blue", "FSHD": "tab:red"})
-    fig, ax = plt.subplots(figsize=(12, 4))
-    ax.bar(range(len(lib)), lib.values / 1e6, color=colors.values)
-    ax.set_xticks(range(len(lib)))
-    ax.set_xticklabels(lib.index, rotation=90, fontsize=6)
-    ax.set_ylabel("counts (millions)")
-    ax.set_title("Library size per sample (blue: control, red: FSHD)")
-    fig.tight_layout()
-    fig.savefig(OUT / "library_sizes.png", dpi=150)
-    plt.close(fig)
-
-    # Gene filtering.
-    # TODO(student): choose and justify the rule. The default keeps a gene when at least
-    # `min_samples` samples have `min_count` counts or more, with min_samples = smallest group.
-    # Check what your rule does to the four biomarker genes of the paper (config.BIOMARKERS).
-    min_count = 10
-    min_samples = int(meta["condition"].value_counts().min())
-    keep = (counts >= min_count).sum(axis=1) >= min_samples
-    filtered = counts.loc[keep]
-    (OUT / "gene_filter.txt").write_text(
-        f"rule: >= {min_count} counts in >= {min_samples} samples\n"
-        f"genes before: {len(counts)}\ngenes after: {len(filtered)}\n",
-        encoding="utf-8",
-    )
-    print(f"genes kept: {len(filtered)} / {len(counts)}")
-    filtered.to_csv(config.PROCESSED / "counts_filtered.csv")
-    meta.to_csv(config.PROCESSED / "metadata.csv")
-
-    # log2 CPM and PCA on the most variable genes.
-    cpm = filtered / filtered.sum(axis=0) * 1e6
-    logcpm = np.log2(cpm + 1)
-    n_top = 2000  # TODO(student): does the choice of n_top change the picture?
-    top = logcpm.var(axis=1).sort_values(ascending=False).index[:n_top]
-    x = logcpm.loc[top].T
-    x = x - x.mean(axis=0)
-    pca = PCA(n_components=10)
-    names = [f"PC{i + 1}" for i in range(10)]
-    pcs = pd.DataFrame(pca.fit_transform(x), index=x.index, columns=names)
-    ratio = pca.explained_variance_ratio_
-    pd.DataFrame({"component": names, "variance_explained": ratio}).to_csv(
-        OUT / "pca_variance.csv", index=False)
-    pcs.to_csv(OUT / "pca_scores.csv")
-
-    variables = ["condition"] + config.TECHNICAL_VARS + config.BIOLOGICAL_VARS + config.PATHOLOGY_VARS
-    for var in variables:
-        if var not in meta.columns:
-            continue
-        safe = var.replace("char:", "").replace(" ", "_").replace(".", "_")
-        scatter_by(pcs, meta[var], var, ratio,
-                   f"PCA of log2 CPM, top {n_top} variable genes, coloured by {var}",
-                   OUT / f"pca_by_{safe}.png")
-    print("figures written to", OUT)
-    print("\nNext: fill worksheets/step2_qc.md")
+    QCExplorer().run()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,3 @@
+subset,n,my_score_mean,my_score_sd,deposited_score_mean,deposited_score_sd,mannwhitney_p,welch_t_p
+MRI_normal (STIR=0 & T1=0),10,2.86,5.751,1.383,2.583,0.0007470586970922627,8.711351981616052e-05
+STIR_positive (STIR>0),23,15.406,9.811,7.666,5.855,0.0007470586970922627,8.711351981616052e-05

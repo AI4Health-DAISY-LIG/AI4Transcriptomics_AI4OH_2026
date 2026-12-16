@@ -1,0 +1,50 @@
+[score] Spearman of my score with the deposited variables:
+    variable  n  spearman       pvalue  pvalue_bonferroni_7vars
+rnaseq.score 34    0.9953 5.754713e-34             4.028299e-33
+        stir 34    0.5731 3.965140e-04             2.775598e-03
+      active 32    0.6917 1.162371e-05             8.136595e-05
+      inflam 32    0.6645 3.355323e-05             2.348726e-04
+  path.score 32    0.5735 6.001286e-04             4.200900e-03
+ rnaseq.rank 34    0.9551 1.833896e-18             1.283727e-17
+fat.fraction 34    0.2411 1.695020e-01             1.000000e+00
+          t1 34    0.3976 1.986904e-02             1.390833e-01
+[score] my score by authors' group (0 = control): min, median, max
+                 count    min  median    max
+deposited_group                             
+0                    9  -0.51   -0.51   1.90
+1                   10  -0.51    0.56   1.67
+2                    5   2.58    4.68   5.23
+3                   13  10.00   15.83  21.43
+4                    6  24.63   27.96  32.28
+[score] MRI-normal vs STIR+ summary:
+                    subset  n  my_score_mean  my_score_sd  deposited_score_mean  deposited_score_sd  mannwhitney_p  welch_t_p
+MRI_normal (STIR=0 & T1=0) 10          2.860        5.751                 1.383               2.583       0.000747   0.000087
+    STIR_positive (STIR>0) 23         15.406        9.811                 7.666               5.855       0.000747   0.000087
+
+[FSHD_vs_Control] claimed genes: 22  found in my results: 22  sig (padj<0.05): 22  same direction: 22  sig+same direction: 22
+[G1_vs_Control] claimed genes: 24  found in my results: 24  sig (padj<0.05): 13  same direction: 21  sig+same direction: 13
+[G2_vs_Control] claimed genes: 22  found in my results: 22  sig (padj<0.05): 5  same direction: 21  sig+same direction: 5
+[G3_vs_Control] claimed genes: 22  found in my results: 22  sig (padj<0.05): 19  same direction: 22  sig+same direction: 19
+[G4_vs_Control] claimed genes: 22  found in my results: 22  sig (padj<0.05): 22  same direction: 22  sig+same direction: 22
+
+[reproducibility] Coded reproducibility scorecard:
+                                    metric  value   scale                                                                                                notes
+        geo_metadata_completeness_controls 0.2857  0 to 1           Fraction of non-missing char:* entries across 14 GEO fields in Controls (vs 0.987 in FSHD)
+            geo_metadata_completeness_fshd 0.9874  0 to 1                                  Fraction of non-missing char:* entries across 14 GEO fields in FSHD
+           biomarker_score_spearman_vs_geo 0.9953 -1 to 1 Spearman correlation between recomputed DESeq2-norm log2(x+1) score and GEO rnaseq.score (n=34 FSHD)
+       biomarker_group_boundary_separation 1.0000  0 to 1                  Fraction of adjacent group boundaries (G1<G2, G2<G3, G3<G4) with zero score overlap
+            design_jaccard_FSHD_vs_Control 0.5216  0 to 1            Jaccard overlap of padj<0.05 genes between ~factor and ~batch+factor (LFC Spearman=0.974)
+              design_jaccard_G1_vs_Control 0.2381  0 to 1            Jaccard overlap of padj<0.05 genes between ~factor and ~batch+factor (LFC Spearman=0.962)
+              design_jaccard_G2_vs_Control 0.4486  0 to 1            Jaccard overlap of padj<0.05 genes between ~factor and ~batch+factor (LFC Spearman=0.956)
+              design_jaccard_G3_vs_Control 0.4786  0 to 1            Jaccard overlap of padj<0.05 genes between ~factor and ~batch+factor (LFC Spearman=0.978)
+              design_jaccard_G4_vs_Control 0.5964  0 to 1            Jaccard overlap of padj<0.05 genes between ~factor and ~batch+factor (LFC Spearman=0.963)
+claims_direction_agreement_FSHD_vs_Control 1.0000  0 to 1                                               22/22 claimed genes match direction in FSHD_vs_Control
+  claims_sig_and_direction_FSHD_vs_Control 1.0000  0 to 1                         22/22 claimed genes are padj<0.05 with matching direction in FSHD_vs_Control
+  claims_direction_agreement_G1_vs_Control 0.8750  0 to 1                                                 21/24 claimed genes match direction in G1_vs_Control
+    claims_sig_and_direction_G1_vs_Control 0.5417  0 to 1                           13/24 claimed genes are padj<0.05 with matching direction in G1_vs_Control
+  claims_direction_agreement_G2_vs_Control 0.9545  0 to 1                                                 21/22 claimed genes match direction in G2_vs_Control
+    claims_sig_and_direction_G2_vs_Control 0.2273  0 to 1                            5/22 claimed genes are padj<0.05 with matching direction in G2_vs_Control
+  claims_direction_agreement_G3_vs_Control 1.0000  0 to 1                                                 22/22 claimed genes match direction in G3_vs_Control
+    claims_sig_and_direction_G3_vs_Control 0.8636  0 to 1                           19/22 claimed genes are padj<0.05 with matching direction in G3_vs_Control
+  claims_direction_agreement_G4_vs_Control 1.0000  0 to 1                                                 22/22 claimed genes match direction in G4_vs_Control
+    claims_sig_and_direction_G4_vs_Control 1.0000  0 to 1                           22/22 claimed genes are padj<0.05 with matching direction in G4_vs_Control
