@@ -248,7 +248,7 @@ if __name__ == "__main__":
 
 
 
-# Figure 2 reproduction using my calculated biomarker scores
+# Figure 2 reproduction using my calculated biomarker scores (statistical test for p-value not reported in paper and not implemented in the script)
 meta_fig2 = pd.read_csv(
     config.PROCESSED / "metadata_no_outliers.csv", index_col=0
 )
