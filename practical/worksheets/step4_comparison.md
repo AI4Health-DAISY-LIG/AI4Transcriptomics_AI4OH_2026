@@ -14,7 +14,7 @@ What you could not apply as stated, and the substitute you chose:
 | Item | Paper or GEO | Me | Agree? |
 |------|--------------|-----|--------|
 | Biopsies in groups 1, 2, 3 and 4 | 10 / 5 / 13 / 6| 10 / 5 / 13 / 6 | Yes with the text |
-| My score against the deposited score (Spearman) | | 0,995 | Statistically significative |
+| My score against the deposited score (Spearman) | | 0,995 | Very strong rank correlation |
 | Biomarker expression in the controls | very low close to none | very low close to none | Yes |
 | STIR-positive biopsies that express DUX4 targets | 20/23 | 20/23 | Yes |
 | Mean score in MRI-normal and in STIR-positive muscles | 1.4 and 7.7 | | |
