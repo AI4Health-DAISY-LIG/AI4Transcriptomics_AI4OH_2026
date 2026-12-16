@@ -6,10 +6,10 @@
 
 | Filter | Threshold I chose | Why | Samples and genes before | after |
 |--------|-------------------|-----|--------------------------|-------|
-|gene expression |10 counts in 9 samples as minimum | To remove genes with very low expression|43 samples, 27506 genes | 43 samples, 19258 genes|
+|gene expression |10 counts in 5 samples as minimum | To remove genes with very low expression ( the smallest subgroup has 5 samples)|43 samples, 27506 genes | 43 samples, 20455 genes|
 
 Does the paper state its thresholds? Quote them if it does, say so if it does not.
-The paper mentions filtering low-quality reads, but does not give a specific threshold for gene filtering. So I chose to keep genes with at least 10 counts in 9 samples.
+The paper does not give a specific threshold for gene filtering. I initially kept genes with at least 10 counts in 9 samples (19258 genes retained). After peer review I changed the minimum to 5 samples because my smallest subgroup contains 5 samples and so with this new filter I kept 20455 genes.
 
 Do the four biomarker genes of the paper pass your filter? 
 Yes, all four biomarkers (LEUTX, KHDC1L, PRAMEF2 and TRIM43) passed the filter. I used their Ensembl IDs because the counts file does not contain gene names.
@@ -26,7 +26,7 @@ Name the variable that separates the samples on PC1, then on PC2: the condition,
 a technical variable, the authors' group, or none you can name. Give the variance
 PC1 and PC2 explain.
 
-PC1 explains 63.9% of the variance and PC2 explains 11.2%
+PC1 explains 63.81% of the variance and PC2 explains 11.17%
 
 For PC1, the batch has a higher R² (0.31) than the condition (0.20), but the batches are quite mixed on the PCA. Inflammation is also associated with PC1 (R² = 0.40).
 
@@ -38,7 +38,7 @@ Compare your PCA with Figure 3 of the paper. The same or not, and why:
 
 my PCA is not  the same as figure 3 of the paper but the general results are similar. Controls are mostly on the left while FSHD samples are more spread out. We can see that the RNAseq groups are progressively separated and we can see the same two outliers (01-0037 and 32-0016).
 
-The position of some samples is different especially on PC2. PC1 explains 63.9% of the variance compared to 38% in the paper, and PC2 explains 11.2% compared to 14% in the paper.
+The position of some samples is different especially on PC2. PC1 explains 63.81% of the variance compared to 38% in the paper, and PC2 explains 11.17% compared to 14% in the paper.
 
 These differences could be due to my preprocessing choices (the log2 CPM normalization and the selection of the 2000 most variable genes)
 
@@ -51,13 +51,20 @@ Two samples (01-0037 and 32-0016) are outliers in my PCA, but they are also desc
 
 I used the title column to match the counts with the GEO metadata and keep all 43 samples.
 
-I chose to keep genes with at least 10 counts in 9 samples to remove genes with very low expression. All thet four biomarkers passed the filter
+I chose to keep genes with at least 10 counts in 5 samples to remove genes with very low expression. All thet four biomarkers passed the filter
 
 For the PCA, I kept the default log2 CPM normalization and the 2000 most variable genes used in the script, I also tried the PCA with 1000 genes instead of 2000 but the results were  similar so I kept 2000 genes 
-![alt text](image.png)
-![alt text](image-3.png)
-![alt text](image-1.png)
-![alt text](image-2.png)
+**PCA by condition with 2000 genes**
+![PCA by condition with 2000 genes](image.png)
+
+**PCA by condition with 1000 genes**
+![PCA by condition with 1000 genes](image-3.png)
+
+**PCA by RNA-seq group with 2000 genes**
+![PCA by RNA-seq group with 2000 genes](image-1.png)
+
+**PCA by RNA-seq group with 1000 genes**
+![PCA by RNA-seq group with 1000 genes](image-2.png)
 I kept the two outliers because they may represent biological differences
 
 I observed a possible batch effect on PC1 (R² = 0.31)

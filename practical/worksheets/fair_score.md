@@ -32,4 +32,8 @@ List here what you could not find in GEO or in the paper and needed to decide
 for yourself (thresholds, covariates, versions, sample exclusions). This list
 feeds Part 2 of your report.
 
--
+- The exact gene filtering threshold was not specified
+- The PCA parameters were not fully described
+- Some metadata are missing for controls( age and sex)
+- The differential expression model with the covariates used were not specified
+
