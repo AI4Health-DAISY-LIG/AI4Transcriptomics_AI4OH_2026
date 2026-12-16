@@ -24,7 +24,7 @@ evidence, so do not round up.
 | R4 | The sample table lets you rebuild the groups compared in the paper without guessing | 2 |  FSHD groups and controls are identified by source_name_ch1 |
 | R5 | The deposited files and the paper agree on the number of samples | 1 | 43 samples with 34 FSHD and 9 controls but there is a name differ between count file and sample table (01-0022-1 and 01-0022) |
 | R6 | A reader can tell which deposited file feeds which figure of the paper | 0 | The fgures don't associate with files  |
-| **Total** | | **19/30** | |
+| **Total** | | **21/30** | |
 
 ## What blocks the reproduction
 
