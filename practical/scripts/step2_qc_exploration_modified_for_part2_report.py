@@ -44,6 +44,7 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
     #Part I add for Part 2 of the report:
+    key = "title"
     if set(samples[key]) != set(counts.columns):
         raise ValueError("Sample IDs differ between counts and metadata.")
     meta = samples.set_index(key).reindex(counts.columns)
