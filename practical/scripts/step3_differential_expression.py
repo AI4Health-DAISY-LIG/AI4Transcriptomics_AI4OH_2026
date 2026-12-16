@@ -31,7 +31,7 @@ ALPHA = 0.05
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
+ADJUST_FOR_BATCH = True #changed to from False to True
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
@@ -123,8 +123,77 @@ def main() -> None:
     summary += run(x, meta, "group", names)
     (OUT / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
     print("\n".join(summary))
-    print("\nNext: fill worksheets/step3_de.md. Run a second design before you conclude")
+    #print("\nNext: fill worksheets/step3_de.md. Run a second design before you conclude")
+
+
+#if __name__ == "__main__":
+    #main()
+
+
+def main_both_designs() -> None:
+    global OUT, ADJUST_FOR_BATCH
+
+    original_out = OUT
+    original_adjust = ADJUST_FOR_BATCH
+
+    try:
+        # Run without batch adjustment
+        ADJUST_FOR_BATCH = False
+        OUT = config.RESULTS / "step3_de_no_batch_2026-12-09"
+        main()
+
+        # Run with batch adjustment
+        ADJUST_FOR_BATCH = True
+        OUT = config.RESULTS / "step3_de_batch_adjusted_2026-12-09"
+        main()
+
+        # Compare the saved results
+        comparison = []
+        batch_dir = config.RESULTS / "step3_de_batch_adjusted_2026-12-09"
+        no_batch_dir = config.RESULTS / "step3_de_no_batch_2026-12-09"
+
+        for tag in [
+            "FSHD_vs_Control",
+            "G1_vs_Control",
+            "G2_vs_Control",
+            "G3_vs_Control",
+            "G4_vs_Control",
+        ]:
+            batch = pd.read_csv(batch_dir / f"de_{tag}.csv", index_col=0)
+            no_batch = pd.read_csv(no_batch_dir / f"de_{tag}.csv", index_col=0)
+
+            batch_sig = set(batch.index[batch["padj"] < ALPHA])
+            no_batch_sig = set(no_batch.index[no_batch["padj"] < ALPHA])
+
+            comparison.append({
+                "comparison": tag,
+                "significant_in_both": len(batch_sig & no_batch_sig),
+                "only_without_batch": len(no_batch_sig - batch_sig),
+                "only_with_batch": len(batch_sig - no_batch_sig),
+            })
+
+        comparison_df = pd.DataFrame(comparison)
+        comparison_df.to_csv(
+            config.RESULTS / "step3_batch_comparison.csv", index=False
+        )
+        print("\nComparison of models:")
+        print(comparison_df.to_string(index=False))
+
+        # Top 10 genes for batch-adjusted FSHD vs Control
+        results = pd.read_csv(
+            batch_dir / "de_FSHD_vs_Control.csv", index_col=0
+        )
+        top10 = results.dropna(subset=["padj"]).sort_values("padj").head(10)
+        top10[["gene_name", "log2FoldChange", "padj"]].to_csv(
+            config.RESULTS / "top10_FSHD_vs_Control.csv"
+        )
+        print("\nTop 10 genes:")
+        print(top10[["gene_name", "log2FoldChange", "padj"]].to_string())
+
+    finally:
+        OUT = original_out
+        ADJUST_FOR_BATCH = original_adjust
 
 
 if __name__ == "__main__":
-    main()
+    main_both_designs()

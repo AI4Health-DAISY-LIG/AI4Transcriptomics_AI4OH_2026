@@ -101,6 +101,8 @@ def main(optional: bool) -> None:
     with gzip.open(config.RAW / config.COUNTS_FILE, "rt") as fh:
         header = fh.readline().rstrip("\n").split(",")
     cols = [c.strip('"') for c in header[1:]]
+    if len(cols) != len(set(cols)):
+        print("Attention! Duplicate sample IDs are detected")  #a simple check for duplicate sample IDs in the count file
     report = [f"columns in counts file: {len(cols)}", f"GSM records in GEO: {len(samples)}"]
     for key in ["title", "char:sample_id"]:
         ids = set(samples[key].astype(str)) if key in samples.columns else set()
