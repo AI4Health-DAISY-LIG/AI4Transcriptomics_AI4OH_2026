@@ -1,1 +1,7 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+C1,Results/Methods (4-gene DUX4 biomarker panel),FSHD Group 4 vs Control,G4_vs_Control,LEUTX,up,,DUX4 target biomarker gene strongly upregulated in active FSHD biopsies
+C2,Results/Methods (4-gene DUX4 biomarker panel),FSHD Group 4 vs Control,G4_vs_Control,KHDC1L,up,,DUX4 target biomarker gene strongly upregulated in active FSHD biopsies
+C3,Results/Methods (4-gene DUX4 biomarker panel),FSHD Group 4 vs Control,G4_vs_Control,PRAMEF2,up,,DUX4 target biomarker gene strongly upregulated in active FSHD biopsies
+C4,Results/Methods (4-gene DUX4 biomarker panel),FSHD Group 4 vs Control,G4_vs_Control,TRIM43,up,,DUX4 target biomarker gene strongly upregulated in active FSHD biopsies
+C5,Results/Supplementary Table (DUX4 target signature),FSHD Group 4 vs Control,G4_vs_Control,ZSCAN4,up,,Canonical DUX4 target gene upregulated in FSHD muscle biopsies
+C6,Results/Supplementary Table (DUX4 target signature),All FSHD vs Control,FSHD_vs_Control,MBD3L2,up,,Canonical DUX4 target gene upregulated across FSHD biopsies

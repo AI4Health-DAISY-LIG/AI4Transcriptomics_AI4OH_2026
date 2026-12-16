@@ -1,0 +1,2 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C6,Results/Supplementary Table (DUX4 target signature),All FSHD vs Control,FSHD_vs_Control,MBD3L2,up,,Canonical DUX4 target gene upregulated across FSHD biopsies,True,6.536,0.0018807,True,up,True
