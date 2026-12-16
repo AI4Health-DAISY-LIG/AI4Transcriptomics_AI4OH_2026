@@ -31,7 +31,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 import config  # noqa: E402
-from scipy.stats import mannwhitneyu
+from scipy.stats import mannwhitneyu, spearmanr, false_discovery_control
 
 OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
@@ -83,9 +83,17 @@ def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
     for var in [config.SCORE_COL] + [v for v in config.PATHOLOGY_VARS if v != config.SCORE_COL]:
         other = pd.to_numeric(meta[var], errors="coerce")
         both = score.notna() & other.notna()
-        rows.append({"variable": var.replace("char:", ""), "n": int(both.sum()),
-                     "spearman": round(score[both].corr(other[both], method="spearman"), 3)})
+        # Calcul de la correlation et de la p-value
+        rho, pvalue = spearmanr(score[both], other[both])
+        rows.append({"variable": var.replace("char:", ""),"n": int(both.sum()),"spearman": round(rho, 3),"pvalue": pvalue})
     corr = pd.DataFrame(rows)
+
+    # Correction de Bonferroni
+    corr["p_bonferroni"] = (corr["pvalue"] * len(corr)).clip(upper=1)
+
+    # Correction de Benjamini-Hochberg
+    corr["p_bh"] = false_discovery_control(corr["pvalue"].values)
+
     corr.to_csv(OUT / "score_correlations.csv", index=False)
 
     fig, ax = plt.subplots(figsize=(5, 5))

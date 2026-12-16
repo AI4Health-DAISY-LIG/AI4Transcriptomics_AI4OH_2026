@@ -1,13 +1,13 @@
 [score] Spearman of my score with the deposited variables:
-    variable  n  spearman
-rnaseq.score 34     0.991
-        stir 34     0.603
-      active 32     0.679
-      inflam 32     0.671
-  path.score 32     0.585
- rnaseq.rank 34     0.953
-fat.fraction 34     0.278
-          t1 34     0.431
+    variable  n  spearman       pvalue  p_bonferroni         p_bh
+rnaseq.score 34     0.991 2.815903e-29  2.252723e-28 2.252723e-28
+        stir 34     0.603 1.607490e-04  1.285992e-03 2.571984e-04
+      active 32     0.679 1.970095e-05  1.576076e-04 5.253587e-05
+      inflam 32     0.671 2.669245e-05  2.135396e-04 5.338490e-05
+  path.score 32     0.585 4.346541e-04  3.477233e-03 5.795388e-04
+ rnaseq.rank 34     0.953 4.149213e-18  3.319370e-17 1.659685e-17
+fat.fraction 34     0.278 1.112193e-01  8.897544e-01 1.112193e-01
+          t1 34     0.431 1.088132e-02  8.705057e-02 1.243580e-02
 [score] my score by authors' group (0 = control): min, median, max
                  count   min  median    max
 deposited_group                            

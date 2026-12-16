@@ -27,7 +27,9 @@ I used a Mann-Whitney U test to compare the MRI-normal and STIR-positive groups.
 
 The paper gives several of its correlations a p-value. Count the correlations it
 reports, and say whether the authors corrected for that number.
-I counted 12 correlations with p-values in the main text. Supplementary Figure S7 also shows 36 correlations between 9 variables. I did not find any mention of a correction for multiple testing. some correlations may appear in both the main text and Figure S7, so I did not add the two numbers together. Without correction for multiple testing, the risk of false positives increases.
+I counted 12 correlations with p-values in the main text. Supplementary Figure S7 also shows 36 correlations between 9 variables. I did not find any mention of a correction for multiple testing. some correlations may appear in both the main text and Figure S7, so I did not add the two numbers together. Without correction for multiple testing, the risk of false positives increases
+
+To check the impact of multiple testing, I applied Bonferroni and Benjamini-Hochberg corrections to my eight correlations. Before correction, 7 correlations were significant. After Bonferroni correction, only 6 remained significant, compared to 7 with Benjamini-Hochberg. The correlation with T1 was no longer significant after Bonferroni correction (p = 0.087). This shows that the choice of correction can affect the interpretation of the results. However, the main correlations with STIR and pathology score remained significant with both methods.
 
 ## Differential expression
 
