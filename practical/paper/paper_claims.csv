@@ -1,1 +1,5 @@
 claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes
+P01,Figure 3,DUX4 biomarker expression,,TRIM43,up,,One of the four DUX4 biomarkers
+P02,Figure 3,DUX4 biomarker expression,,LEUTX,up,,One of the four DUX4 biomarkers
+P03,Figure 3,DUX4 biomarker expression,,PRAMEF2,up,,One of the four DUX4 biomarkers
+P04,Figure 3,DUX4 biomarker expression,,KHDC1L,up,,One of the four DUX4 biomarkers

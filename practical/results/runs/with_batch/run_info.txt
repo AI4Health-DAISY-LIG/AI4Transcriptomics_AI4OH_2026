@@ -1,0 +1,3 @@
+design: with_batch
+date: 2026-12-14 18:04
+commit: 2c74b62d1ab3bfb12166998899e1b097003f1549

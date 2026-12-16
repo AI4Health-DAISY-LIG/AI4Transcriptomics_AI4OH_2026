@@ -1,0 +1,33 @@
+[score] Spearman of my score with the deposited variables:
+    variable  n  spearman
+rnaseq.score 34     0.995
+        stir 34     0.573
+      active 32     0.692
+      inflam 32     0.665
+  path.score 32     0.574
+ rnaseq.rank 34     0.955
+fat.fraction 34     0.241
+          t1 34     0.398
+[score] my score by authors' group (0 = control): min, median, max
+                 count    min  median    max
+deposited_group                             
+0                    9  -0.51   -0.51   1.90
+1                   10  -0.51    0.56   1.67
+2                    5   2.58    4.68   5.23
+3                   13  10.00   15.83  21.43
+4                    6  24.63   27.96  32.28
+[FSHD_vs_Control] claimed genes: 4  found in my results: 4
+[FSHD_vs_Control] significant in my results (padj < 0.05): 4
+[FSHD_vs_Control] same direction as the paper: 4
+[G1_vs_Control] claimed genes: 4  found in my results: 4
+[G1_vs_Control] significant in my results (padj < 0.05): 0
+[G1_vs_Control] same direction as the paper: 2
+[G2_vs_Control] claimed genes: 4  found in my results: 4
+[G2_vs_Control] significant in my results (padj < 0.05): 1
+[G2_vs_Control] same direction as the paper: 3
+[G3_vs_Control] claimed genes: 4  found in my results: 4
+[G3_vs_Control] significant in my results (padj < 0.05): 4
+[G3_vs_Control] same direction as the paper: 4
+[G4_vs_Control] claimed genes: 4  found in my results: 4
+[G4_vs_Control] significant in my results (padj < 0.05): 4
+[G4_vs_Control] same direction as the paper: 4

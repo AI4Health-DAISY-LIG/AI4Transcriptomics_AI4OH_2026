@@ -47,7 +47,22 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+    import numpy as np
+
+    pos = counts[(counts > 0).all(axis=1)]
+    logpos = np.log(pos)
+    size = np.exp(logpos.sub(logpos.mean(axis=1), axis=0).median(axis=0))
+    logn = np.log2(counts / size + 1)
+
+
+    logn.index = logn.index.astype(str).str.split(".").str[0]
+    ids = gene_names.set_index("gene_name").loc[config.BIOMARKERS, "gene_id_noversion"]
+    sub = logn.loc[ids]
+
+
+    ctrl = meta.index[meta["condition"] == "Control"]
+    diff = sub.sub(sub[ctrl].mean(axis=1), axis=0)
+    return diff.sum(axis=0)
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:

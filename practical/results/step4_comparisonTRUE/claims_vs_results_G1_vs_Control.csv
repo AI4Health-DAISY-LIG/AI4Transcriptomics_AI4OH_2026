@@ -1,0 +1,5 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+P01,Figure 3,DUX4 biomarker expression,,TRIM43,up,,One of the four DUX4 biomarkers,True,0.796,0.74266,False,up,True
+P02,Figure 3,DUX4 biomarker expression,,LEUTX,up,,One of the four DUX4 biomarkers,True,-0.61,0.83935,False,down,False
+P03,Figure 3,DUX4 biomarker expression,,PRAMEF2,up,,One of the four DUX4 biomarkers,True,0.53,0.87171,False,up,True
+P04,Figure 3,DUX4 biomarker expression,,KHDC1L,up,,One of the four DUX4 biomarkers,True,-0.228,0.92929,False,down,False
