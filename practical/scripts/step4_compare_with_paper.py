@@ -25,6 +25,8 @@ from __future__ import annotations
 
 import matplotlib
 import pandas as pd
+import numpy as np
+from scipy.stats import mannwhitneyu
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -47,8 +49,18 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
 
+    ids = gene_names.set_index("gene_name").loc[config.BIOMARKERS, "gene_id"]
+    markers = counts.loc[ids]
+
+    cpm = markers.div(counts.sum(axis=0), axis=1) * 1e6
+    log_expression = np.log2(cpm + 1)
+
+    controls = meta.index[meta["condition"] == config.REFERENCE_LEVEL]
+    control_mean = log_expression[controls].mean(axis=1)
+    score = log_expression.sub(control_mean, axis=0).sum(axis=0)
+
+    return score
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
     table = pd.DataFrame({
@@ -121,6 +133,18 @@ def main() -> None:
     else:
         summary += compare_score(score.reindex(meta.index), meta)
 
+        fshd = meta["condition"] == "FSHD"
+        stir = pd.to_numeric(meta["char:stir"], errors="coerce")
+        t1 = pd.to_numeric(meta["char:t1"], errors="coerce")
+        normal = score[fshd & (stir == 0) & (t1 == 0)]
+        positive = score[fshd & (stir > 0)]
+        p = mannwhitneyu(
+            normal, positive,
+            alternative="two-sided",
+            method="asymptotic"
+        ).pvalue
+        summary.append(f"[MRI] Mann-Whitney two-sided: P={p:.6g}")
+        
     # Part B
     claims = pd.read_csv(config.ROOT / "paper" / "paper_claims.csv", dtype=str)
     claims = claims[claims["gene"].notna() & (claims["gene"].str.strip() != "")]
@@ -147,3 +171,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
