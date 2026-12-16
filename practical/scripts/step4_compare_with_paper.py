@@ -22,6 +22,7 @@ Run:  uv run python scripts/step4_compare_with_paper.py
 """
 
 from __future__ import annotations
+import numpy as np
 
 import matplotlib
 import pandas as pd
@@ -30,6 +31,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 import config  # noqa: E402
+from scipy.stats import mannwhitneyu, spearmanr, false_discovery_control
 
 OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
@@ -47,7 +49,26 @@ def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.Dat
     have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
     indexed like counts.columns.
     """
-    return None
+    
+    biomarkers = gene_names[gene_names["gene_name"].isin(config.BIOMARKERS)]
+    gene_ids = counts.index.astype(str).str.split(".").str[0]
+
+    # Normalize 
+    cpm = counts.div(counts.sum(axis=0), axis=1) * 1e6
+
+    # Select  biomarkers.
+    selected = cpm.loc[gene_ids.isin(biomarkers["gene_id_noversion"])].copy()
+
+    if len(selected) != len(config.BIOMARKERS):
+        raise ValueError("Check biomarker gene matching")
+
+    # Use log2 CPM as a provisional alternative to rlog.
+    expression = np.log2(selected + 1)
+    controls = meta.index[meta["condition"] == "Control"]
+    control_mean = expression[controls].mean(axis=1)
+    score = expression.sub(control_mean, axis=0).sum(axis=0)
+
+    return score
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
@@ -62,9 +83,17 @@ def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
     for var in [config.SCORE_COL] + [v for v in config.PATHOLOGY_VARS if v != config.SCORE_COL]:
         other = pd.to_numeric(meta[var], errors="coerce")
         both = score.notna() & other.notna()
-        rows.append({"variable": var.replace("char:", ""), "n": int(both.sum()),
-                     "spearman": round(score[both].corr(other[both], method="spearman"), 3)})
+        # Calcul de la correlation et de la p-value
+        rho, pvalue = spearmanr(score[both], other[both])
+        rows.append({"variable": var.replace("char:", ""),"n": int(both.sum()),"spearman": round(rho, 3),"pvalue": pvalue})
     corr = pd.DataFrame(rows)
+
+    # Correction de Bonferroni
+    corr["p_bonferroni"] = (corr["pvalue"] * len(corr)).clip(upper=1)
+
+    # Correction de Benjamini-Hochberg
+    corr["p_bh"] = false_discovery_control(corr["pvalue"].values)
+
     corr.to_csv(OUT / "score_correlations.csv", index=False)
 
     fig, ax = plt.subplots(figsize=(5, 5))
@@ -119,7 +148,27 @@ def main() -> None:
     if score is None:
         summary.append("[score] biomarker_score() is not written yet: part A skipped")
     else:
+       # Compar scor moyen en fonction de IRM
         summary += compare_score(score.reindex(meta.index), meta)
+        
+        normal = (meta["char:stir"] == 0) & (meta["char:t1"] == 0)
+        positive = meta["char:stir"] > 0
+        
+        summary.append(f"MRI-normal mean score: {score[normal].mean():.3f}")
+        summary.append(f"STIR-positive mean score: {score[positive].mean():.3f}")
+        
+        # Nb de biopsies STIR-positives expri les gene activ par DUX4
+        dux4 = meta["char:rnaseq.rank"] >= 2
+        total = positive.sum()
+        expressed = (positive & dux4).sum()
+        
+        summary.append(f"STIR-positive biopsies: {total}")
+        summary.append(f"Expressing DUX4 targets: {expressed}")
+        summary.append(f"Percentage: {100 * expressed / total:.1f}%")
+        
+        # Compar IRM group
+        stat, pvalue = mannwhitneyu(score[normal], score[positive], alternative="two-sided")
+        summary.append(f"MRI comparison p-value: {pvalue:.6f}")
 
     # Part B
     claims = pd.read_csv(config.ROOT / "paper" / "paper_claims.csv", dtype=str)
@@ -127,7 +176,9 @@ def main() -> None:
     if claims.empty:
         summary.append("[claims] paper/paper_claims.csv has no gene rows yet: part B skipped")
     symbol_to_id = dict(zip(gene_names["gene_name"], gene_names["gene_id_noversion"]))
-    for de_file in sorted((config.RESULTS / "step3_de").glob("de_*.csv")) if not claims.empty else []:
+    # changement chemin 
+    for de_file in sorted((config.RESULTS / "step3_de_with_batch").glob("de_*.csv")) if not claims.empty else []:
+    
         tag = de_file.stem.removeprefix("de_")
         mine = claims[claims["my_contrast"].fillna("").str.strip().isin(["", tag])]
         if mine.empty:

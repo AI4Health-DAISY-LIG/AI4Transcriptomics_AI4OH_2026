@@ -1,0 +1,6 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C102,Table S5,G1 vs Control,G1_vs_Control,COMP,up,4.267402,Extracellular matrix,True,7.37,7.1922e-07,True,up,True
+C103,Table S5,G1 vs Control,G1_vs_Control,TNC,up,3.353937,Extracellular matrix,True,2.64,0.0013707,True,up,True
+C104,Table S5,G1 vs Control,G1_vs_Control,COL19A1,up,2.453050,Extracellular matrix,True,2.621,0.057872,False,up,True
+C105,Table S5,G1 vs Control,G1_vs_Control,C1QB,up,2.029370,Complement pathway,True,1.699,0.045425,True,up,True
+C106,Table S5,G1 vs Control,G1_vs_Control,CCL18,up,4.128670,Immune response,True,4.109,0.010084,True,up,True

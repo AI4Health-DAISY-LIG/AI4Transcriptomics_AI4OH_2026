@@ -25,13 +25,17 @@ from pydeseq2.ds import DeseqStats  # noqa: E402
 
 import config  # noqa: E402
 
-OUT = config.RESULTS / "step3_de"
+
 ALPHA = 0.05
+ADJUST_FOR_BATCH = True
+
+OUT = config.RESULTS / (
+    "step3_de_with_batch" if ADJUST_FOR_BATCH else "step3_de"
+)
 
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
