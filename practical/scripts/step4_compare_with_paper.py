@@ -26,6 +26,7 @@ from __future__ import annotations
 import matplotlib
 import pandas as pd
 import numpy as np
+from scipy.stats import mannwhitneyu
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -132,6 +133,18 @@ def main() -> None:
     else:
         summary += compare_score(score.reindex(meta.index), meta)
 
+        fshd = meta["condition"] == "FSHD"
+        stir = pd.to_numeric(meta["char:stir"], errors="coerce")
+        t1 = pd.to_numeric(meta["char:t1"], errors="coerce")
+        normal = score[fshd & (stir == 0) & (t1 == 0)]
+        positive = score[fshd & (stir > 0)]
+        p = mannwhitneyu(
+            normal, positive,
+            alternative="two-sided",
+            method="asymptotic"
+        ).pvalue
+        summary.append(f"[MRI] Mann-Whitney two-sided: P={p:.6g}")
+        
     # Part B
     claims = pd.read_csv(config.ROOT / "paper" / "paper_claims.csv", dtype=str)
     claims = claims[claims["gene"].notna() & (claims["gene"].str.strip() != "")]
@@ -158,3 +171,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
