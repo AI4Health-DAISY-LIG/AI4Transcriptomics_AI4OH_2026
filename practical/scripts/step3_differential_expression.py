@@ -31,7 +31,7 @@ ALPHA = 0.05
 # TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
 # "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
 # before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
+ADJUST_FOR_BATCH = True
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
@@ -114,6 +114,11 @@ def main() -> None:
     # TODO(student): the groups below are the authors' own (rnaseq.rank on GEO). They were
     # built from DUX4 target genes. Say in your report what that does to a test of DUX4
     # target genes between a group and the controls.
+
+    #ma réponse
+    #The groups were defined using the expression of DUX4 biomarkers, 
+    #so finding differences in the expression of these same genes is expected. It is not an independent validation of these biomarkers.
+
     rank = pd.to_numeric(meta[config.GROUP_COL], errors="coerce")
     meta["group"] = ("G" + rank.astype("Int64").astype(str)).where(rank.notna())
     meta.loc[meta["condition"] == config.REFERENCE_LEVEL, "group"] = config.REFERENCE_LEVEL
