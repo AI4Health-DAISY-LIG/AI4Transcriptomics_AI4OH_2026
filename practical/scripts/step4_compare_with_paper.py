@@ -36,18 +36,19 @@ ALPHA = 0.05
 
 
 def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
-    """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
+    """Recompute the 4-gene DUX4 biomarker score using log2(CPM + 1)."""
+    import numpy as np
 
-    counts      raw counts, genes (GENCODE ids) x samples
-    meta        one row per sample, with `condition`
-    gene_names  gene_id, gene_id_noversion, gene_name, gene_type
+    keep = (counts >= 10).sum(axis=1) >= int(meta["condition"].value_counts().min())
+    filtered = counts.loc[keep]
 
-    TODO(student): read "RNA-Seq analysis" in the paper's Methods and implement the score
-    for config.BIOMARKERS. The paper names a DESeq2 transformation that PyDESeq2 does not
-    have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
-    indexed like counts.columns.
-    """
-    return None
+    # Library-size normalization (log2 CPM + 1) to avoid Windows DLL block on anndata/numcodecs
+    cpm = filtered.div(filtered.sum(axis=0), axis=1) * 1e6
+    logcpm = np.log2(cpm + 1)
+
+    biomarker_ids = gene_names.loc[gene_names["gene_name"].isin(config.BIOMARKERS), "gene_id"]
+    biomarker_ids = [g for g in biomarker_ids if g in logcpm.index]
+    return logcpm.loc[biomarker_ids].mean(axis=0)
 
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
