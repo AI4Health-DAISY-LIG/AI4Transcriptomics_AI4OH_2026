@@ -31,6 +31,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 import config  # noqa: E402
+from scipy.stats import mannwhitneyu
 
 OUT = config.RESULTS / "step4_comparison"
 ALPHA = 0.05
@@ -156,6 +157,10 @@ def main() -> None:
         summary.append(f"STIR-positive biopsies: {total}")
         summary.append(f"Expressing DUX4 targets: {expressed}")
         summary.append(f"Percentage: {100 * expressed / total:.1f}%")
+        
+        # Compar IRM group
+        stat, pvalue = mannwhitneyu(score[normal], score[positive], alternative="two-sided")
+        summary.append(f"MRI comparison p-value: {pvalue:.6f}")
 
     # Part B
     claims = pd.read_csv(config.ROOT / "paper" / "paper_claims.csv", dtype=str)

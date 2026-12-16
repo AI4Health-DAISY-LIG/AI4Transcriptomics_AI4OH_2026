@@ -40,11 +40,14 @@ def load_counts() -> tuple[pd.DataFrame, pd.DataFrame]:
     
     #Use GEO title because all 43 count column match The sample_id field does not match sample 01-0022-1.no sample needs to be excluded.
     key = "title"
+    # Verif que tous les échantillon correspond
+    if set(samples[key]) != set(counts.columns):
+        raise ValueError("Samples do not match")
+
+    # ordonner les colonnnes de counts comme les ligne de sample
     meta = samples.set_index(key).reindex(counts.columns)
-    missing = meta["condition"].isna()
-    if missing.any():
-        print(f"[warn] {missing.sum()} count column(s) dropped, no GEO record under that name: "
-              f"{list(counts.columns[missing])}")
+    print(f"Sample matching: {len(meta)} samples")
+
     return counts, meta
 
 

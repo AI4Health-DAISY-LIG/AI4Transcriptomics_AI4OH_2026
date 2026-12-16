@@ -11,7 +11,7 @@ evidence, so do not round up.
 |-----------|-----------|----------------|----------|
 | F1 | The dataset has a persistent identifier (GEO accession, DOI of the paper) | 2 | GEO accession: GSE115650. Paper DOI: 10.1093/hmg/ddy364 |
 | F2 | Sample metadata are rich: condition, donor, sex, age, tissue, batch are present for every sample | 1 | Age and sex are missing for all 9 control samples. See missing_values.csv |
-| F3 | The metadata point to the data files and the paper, and the paper points back to the accession | 1 | GEO provides links to the data files and the paper, but the Methods section mentions GSE115650|
+| F3 | The metadata point to the data files and the paper, and the paper points back to the accession | 1 | GEO provides links to the data files and the paper, but the RNA-Seq analysis section of the paper mentions GSExxxxx instead of GSE115650 |
 | F4 | The series is indexed and searchable (GEO search, PubMed link) | 2 | The dataset is available on GEO and linked to PubMed (PMID: 30312408) |
 | A1 | The files can be retrieved by a standard protocol (HTTPS or FTP) without a login | 2 | I downloaded the GEO files without creating an account or logging in |
 | A2 | The metadata stay available even if the files were withdrawn (GEO keeps the record) | 2 | According to the GEO FAQ, published accession records are kept even when the data are withdrawn |

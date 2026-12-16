@@ -23,6 +23,8 @@ I could not use the rlog transformation because it is not available in PyDESeq2.
 | Score against STIR rating (Spearman) | 0.610 | 0.603 | Yes, very similar values |
 | Score against pathology score (Spearman) | 0.630 | 0.585 | Yes, similar values |
 
+I used a Mann-Whitney U test to compare the MRI-normal and STIR-positive groups. The difference was statistically significant (p = 0.000484), which supports the same trend reported in the paper.
+
 The paper gives several of its correlations a p-value. Count the correlations it
 reports, and say whether the authors corrected for that number.
 I counted 12 correlations with p-values in the main text. Supplementary Figure S7 also shows 36 correlations between 9 variables. I did not find any mention of a correction for multiple testing. some correlations may appear in both the main text and Figure S7, so I did not add the two numbers together. Without correction for multiple testing, the risk of false positives increases.

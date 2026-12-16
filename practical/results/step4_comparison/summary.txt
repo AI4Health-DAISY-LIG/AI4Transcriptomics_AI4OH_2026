@@ -21,6 +21,7 @@ STIR-positive mean score: 3.667
 STIR-positive biopsies: 23
 Expressing DUX4 targets: 20
 Percentage: 87.0%
+MRI comparison p-value: 0.000484
 [G1_vs_Control] claimed genes: 5  found in my results: 5
 [G1_vs_Control] significant in my results (padj < 0.05): 4
 [G1_vs_Control] same direction as the paper: 5
