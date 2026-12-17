@@ -111,22 +111,13 @@ GitHub and is either met or not:
 | Wednesday 2 December | at least one Issue opened or answered on the course repository |
 | Friday 4 December | a first complete draft (code) in your pull request, so that peers can review it |
 | Wednesday 9 December | at least one review of a peer's pull request |
-| Wednesday 16 December | peer ratings submitted through the peer review form on UNESS |
+| Wednesday 16 December | final code in your pull request and report deposited on UNESS |
 
-**Help given and peer feedback (half of the collaboration grade).** With your
-final submission, you will privately rate each peer you actually worked with on
-two questions, from 1 to 4:
-
-- Did this person help you when you asked? (1 = never, despite being asked;
-  4 = always, and the help was useful)
-- Did this person contribute their own work? (1 = mostly relied on others;
-  4 = clearly did their own work and shared it)
-
-Ratings are averaged: being rated by many peers does not raise your grade, being
-genuinely helpful does. I will cross-check them against the issues, pull-request
-reviews and commit histories; ratings not supported by this trail will not be
-taken into account. Students whose trail shows substantial help to others will
-be credited for it even if they received few ratings.
+**Help given (half of the collaboration grade).** There is no peer rating form.
+I grade the help you gave from the trail on GitHub: your reviews of peers' pull
+requests, your answers in the Issues, and how useful they were. A review with
+specific comments that the author can act on counts more than an approval
+without comments.
 
 You will not be penalized if a peer you committed to never needed help. Doing
 nothing, or relying on others without contributing yourself, will lower this
