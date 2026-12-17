@@ -36,19 +36,38 @@ ALPHA = 0.05
 
 
 def biomarker_score(counts: pd.DataFrame, meta: pd.DataFrame, gene_names: pd.DataFrame) -> pd.Series | None:
-    """Your reproduction of the paper's FSHD score, one value per sample of `counts`.
+    """Substitute for DESeq2::rlog: DESeq2 median-of-ratios size factors + log2(norm + 1)."""
+    import numpy as np
 
-    counts      raw counts, genes (GENCODE ids) x samples
-    meta        one row per sample, with `condition`
-    gene_names  gene_id, gene_id_noversion, gene_name, gene_type
+    # 1. Estimate DESeq2 size factors using genes with strictly positive counts in all samples
+    pos = counts.loc[(counts > 0).all(axis=1)]
+    if pos.empty:
+        raise ValueError("No genes have strictly positive counts across all samples.")
+    log_pos = np.log(pos)
+    log_geo_mean = log_pos.mean(axis=1)
+    size_factors = np.exp(log_pos.sub(log_geo_mean, axis=0).median(axis=0))
 
-    TODO(student): read "RNA-Seq analysis" in the paper's Methods and implement the score
-    for config.BIOMARKERS. The paper names a DESeq2 transformation that PyDESeq2 does not
-    have: choose a substitute, and state it in worksheets/step4_comparison.md. Return a Series
-    indexed like counts.columns.
-    """
-    return None
+    # 2. Normalise raw counts and apply log2(x + 1)
+    log2_norm = np.log2(counts.div(size_factors, axis=1) + 1.0)
 
+    # 3. Map the four DUX4 biomarkers to GENCODE IDs present in counts
+    sub = gene_names[
+        gene_names["gene_name"].isin(config.BIOMARKERS) & gene_names["gene_id"].isin(counts.index)
+    ].drop_duplicates(subset=["gene_name"])
+    missing = sorted(set(config.BIOMARKERS) - set(sub["gene_name"]))
+    if missing:
+        raise ValueError(f"Biomarker gene(s) not found in counts: {missing}")
+
+    bio = log2_norm.loc[sub["gene_id"]]
+
+    # 4. Sum each biomarker's log2 difference from the Control mean
+    controls = meta.loc[counts.columns, "condition"] == config.REFERENCE_LEVEL
+    if not controls.any():
+        raise ValueError(f"No {config.REFERENCE_LEVEL} samples found in meta['condition'].")
+    control_mean = bio.loc[:, controls].mean(axis=1)
+    score = bio.sub(control_mean, axis=0).sum(axis=0)
+    score.name = "biomarker_score"
+    return score
 
 def compare_score(score: pd.Series, meta: pd.DataFrame) -> list[str]:
     table = pd.DataFrame({

@@ -1,0 +1,23 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C01,Fig. 1; p. 478,FSHD vs Control (Groups 2-4),,LEUTX,up,<0.1 RPKM in controls; elevated in FSHD,DUX4 target biomarker (4-gene panel); circular if tested in G1-G4,True,4.718,0.00058201,True,up,True
+C02,Fig. 1; p. 478,FSHD vs Control (Groups 2-4),,KHDC1L,up,<0.1 RPKM in controls; elevated in FSHD,DUX4 target biomarker (4-gene panel); circular if tested in G1-G4,True,6.272,5.3197e-10,True,up,True
+C03,Fig. 1; p. 478,FSHD vs Control (Groups 2-4),,PRAMEF2,up,<0.1 RPKM in controls; elevated in FSHD,DUX4 target biomarker (4-gene panel); circular if tested in G1-G4,True,7.158,5.104e-06,True,up,True
+C04,Fig. 1; p. 478,FSHD vs Control (Groups 2-4),,TRIM43,up,<0.1 RPKM in controls; elevated in FSHD,DUX4 target biomarker (4-gene panel); circular if tested in G1-G4,True,5.942,7.852e-06,True,up,True
+C05,Fig. 4; pp. 479-481,G1 outliers and G1-G4 vs Control,,C1QA,up,qualitative (log10 RPKM boxplot),Immune/complement gene; progressive elevation G1-G4,True,2.201,0.00011408,True,up,True
+C06,Fig. 4; pp. 479-481,G1 outliers and G1-G4 vs Control,,C1QB,up,qualitative (log10 RPKM boxplot),Immune/complement gene; progressive elevation G1-G4,True,2.544,9.7209e-05,True,up,True
+C07,Fig. 4; pp. 479-481,G1 outliers and G1-G4 vs Control,,C2,up,qualitative (log10 RPKM boxplot),Immune/complement gene; progressive elevation G1-G4,True,2.529,0.00029885,True,up,True
+C08,Fig. 4; pp. 479-481,G1 outliers and G1-G4 vs Control,,C3,up,qualitative (log10 RPKM boxplot),Immune/complement gene; progressive elevation G1-G4,True,1.947,0.00060108,True,up,True
+C09,Fig. 4; pp. 479-481,G1 outliers and G1-G4 vs Control,,C7,up,qualitative (log10 RPKM boxplot),Immune/complement gene; progressive elevation G1-G4,True,2.001,0.069423,False,up,True
+C10,Fig. 4; pp. 479-481,G1 outliers and G1-G4 vs Control,,CCL18,up,qualitative (log10 RPKM boxplot),Immune/inflammation gene; progressive elevation G1-G4,True,5.462,1.7821e-06,True,up,True
+C11,Fig. 4; pp. 479-481,G1 outliers and G1-G4 vs Control,,CD44,up,qualitative (log10 RPKM boxplot),Immune/inflammation gene; progressive elevation G1-G4,True,1.259,0.018732,True,up,True
+C12,Fig. 4; pp. 479-481,G1 outliers and G1-G4 vs Control,,CTLA4,up,qualitative (log10 RPKM boxplot),Immune/inflammation gene; progressive elevation G1-G4,True,3.362,0.00040407,True,up,True
+C13,Fig. 4; pp. 479-481,G1 outliers and G1-G4 vs Control,,TIMP1,up,qualitative (log10 RPKM boxplot),Immune/inflammation gene; progressive elevation G1-G4,True,1.888,0.00053717,True,up,True
+C14,Fig. 5; pp. 479-482,G1 outliers and G1-G4 vs Control,,CDKN1A,up,qualitative (log10 RPKM boxplot),ECM/other gene; progressive elevation G1-G4,True,3.684,1.4916e-11,True,up,True
+C15,Fig. 5; pp. 479-482,G1 outliers and G1-G4 vs Control,,CIDEC,up,qualitative (log10 RPKM boxplot),ECM/other gene; progressive elevation G1-G4,True,4.218,0.0016598,True,up,True
+C16,Fig. 5; pp. 479-482,G1 outliers and G1-G4 vs Control,,COL1A1,up,qualitative (log10 RPKM boxplot),ECM gene; progressive elevation G1-G4,True,1.826,0.022881,True,up,True
+C17,Fig. 5; pp. 479-482,G1 outliers and G1-G4 vs Control,,COL1A2,up,qualitative (log10 RPKM boxplot),ECM gene; progressive elevation G1-G4,True,1.264,0.05916,False,up,True
+C18,Fig. 5; pp. 479-482,G1 outliers and G1-G4 vs Control,,COL3A1,up,qualitative (log10 RPKM boxplot),ECM gene; progressive elevation G1-G4,True,1.185,0.082304,False,up,True
+C19,Fig. 5; pp. 479-482,G1 outliers and G1-G4 vs Control,,COMP,up,qualitative (log10 RPKM boxplot),ECM gene; progressive elevation G1-G4,True,6.283,1.7821e-06,True,up,True
+C20,Fig. 5; pp. 479-482,G1 outliers and G1-G4 vs Control,,PLA2G2A,up,qualitative (log10 RPKM boxplot),Inflammation/other gene; progressive elevation G1-G4,True,5.994,1.6449e-07,True,up,True
+C21,Fig. 5; pp. 479-482,G1 outliers and G1-G4 vs Control,,SAA1,up,qualitative (log10 RPKM boxplot),Inflammation/other gene; progressive elevation G1-G4,True,5.611,1.6372e-05,True,up,True
+C22,Fig. 5; pp. 479-482,G1 outliers and G1-G4 vs Control,,SFRP2,up,qualitative (log10 RPKM boxplot),ECM/other gene; progressive elevation G1-G4,True,3.236,0.0018573,True,up,True
