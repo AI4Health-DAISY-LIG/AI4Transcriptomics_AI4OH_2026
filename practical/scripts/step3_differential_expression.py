@@ -28,10 +28,12 @@ import config  # noqa: E402
 OUT = config.RESULTS / "step3_de"
 ALPHA = 0.05
 
-# TODO(student): the design. False fits "~ <factor>" and ignores the batch; True fits
-# "~ batch + <factor>". Look at results/step1_audit/crosstab_batch.csv and at your PCA
-# before you decide, run both, and report what changes.
-ADJUST_FOR_BATCH = False
+# Primary design: adjust for sequencing batch ("~ batch + <factor>") because Step 1
+# showed unbalanced batch assignment (Batches I and II have zero controls) and Step 2
+# showed batch-linked library depth differences (Batch III median 71.8M vs Batch IV 28.0M).
+# We also run the unadjusted design ("~ <factor>") below to quantify sensitivity and write
+# results/step3_de/design_comparison.csv.
+ADJUST_FOR_BATCH = True
 
 
 def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
@@ -69,15 +71,23 @@ def plots(res: pd.DataFrame, sig: pd.DataFrame, tag: str) -> None:
     plt.close(fig)
 
 
-def run(x: pd.DataFrame, meta: pd.DataFrame, factor: str, names: pd.Series | None) -> list[str]:
+def run(
+    x: pd.DataFrame,
+    meta: pd.DataFrame,
+    factor: str,
+    names: pd.Series | None,
+    adjust_for_batch: bool = ADJUST_FOR_BATCH,
+    save_outputs: bool = True,
+) -> tuple[list[str], dict[str, pd.DataFrame]]:
     """Fit one model for `factor` and test each of its levels against the controls."""
     meta = meta[meta[factor].notna()]
     x = x.loc[meta.index]
-    design = f"~ batch + {factor}" if ADJUST_FOR_BATCH else f"~ {factor}"
+    design = f"~ batch + {factor}" if adjust_for_batch else f"~ {factor}"
     dds = DeseqDataSet(counts=x, metadata=meta[[factor, "batch"]], design=design, quiet=True)
     dds.deseq2()
     lines = [f"design: {design}",
              "samples per level: " + ", ".join(f"{k}={v}" for k, v in meta[factor].value_counts().sort_index().items())]
+    results: dict[str, pd.DataFrame] = {}
     for level in sorted(set(meta[factor]) - {config.REFERENCE_LEVEL}):
         tag = f"{level}_vs_{config.REFERENCE_LEVEL}"
         stats = DeseqStats(dds, contrast=[factor, level, config.REFERENCE_LEVEL], alpha=ALPHA, quiet=True)
@@ -86,13 +96,43 @@ def run(x: pd.DataFrame, meta: pd.DataFrame, factor: str, names: pd.Series | Non
         if names is not None:
             res.insert(0, "gene_name", names.reindex(res.index))
         res = res.sort_values("padj")
-        res.to_csv(OUT / f"de_{tag}.csv", float_format="%.5g")
+        results[tag] = res
         sig = res[res["padj"] < ALPHA]
         n_up = int((sig["log2FoldChange"] > 0).sum())
         lines.append(f"[{tag}] genes tested: {len(res)}  padj < {ALPHA}: {len(sig)}  "
                      f"up: {n_up}  down: {len(sig) - n_up}")
-        plots(res, sig, tag)
-    return lines
+        if save_outputs:
+            res.to_csv(OUT / f"de_{tag}.csv", float_format="%.5g")
+            plots(res, sig, tag)
+    return lines, results
+
+
+def compare_designs(
+    primary: dict[str, pd.DataFrame],
+    alternative: dict[str, pd.DataFrame],
+    primary_is_batch: bool,
+) -> pd.DataFrame:
+    """Compare significant gene calls and LFC rank agreement with vs. without batch."""
+    rows = []
+    for tag in primary:
+        with_b = primary[tag] if primary_is_batch else alternative[tag]
+        no_b = alternative[tag] if primary_is_batch else primary[tag]
+        sig_with = set(with_b.index[with_b["padj"] < ALPHA])
+        sig_no = set(no_b.index[no_b["padj"] < ALPHA])
+        common = with_b.index.intersection(no_b.index)
+        lfc_r = with_b.loc[common, "log2FoldChange"].corr(
+            no_b.loc[common, "log2FoldChange"], method="spearman"
+        )
+        rows.append({
+            "contrast": tag,
+            "sig_no_batch": len(sig_no),
+            "sig_with_batch": len(sig_with),
+            "sig_both": len(sig_no & sig_with),
+            "sig_no_batch_only": len(sig_no - sig_with),
+            "sig_with_batch_only": len(sig_with - sig_no),
+            "lfc_spearman": round(float(lfc_r), 4),
+        })
+    return pd.DataFrame(rows)
 
 
 def main() -> None:
@@ -109,21 +149,29 @@ def main() -> None:
     meta["condition"] = meta["condition"].astype(str)
     meta["batch"] = meta["char:batch"].astype(str)
 
-    # The paper does not test all FSHD biopsies against the controls. It splits them into
-    # four groups by biomarker expression and tests each group against the controls.
-    # TODO(student): the groups below are the authors' own (rnaseq.rank on GEO). They were
-    # built from DUX4 target genes. Say in your report what that does to a test of DUX4
-    # target genes between a group and the controls.
+    # The paper splits FSHD biopsies into four groups by DUX4 biomarker expression
+    # (rnaseq.rank on GEO) and tests each group against controls. Note the double-dipping
+    # circularity when testing DUX4 target genes on groups defined by those same genes.
     rank = pd.to_numeric(meta[config.GROUP_COL], errors="coerce")
     meta["group"] = ("G" + rank.astype("Int64").astype(str)).where(rank.notna())
     meta.loc[meta["condition"] == config.REFERENCE_LEVEL, "group"] = config.REFERENCE_LEVEL
 
     summary = [f"samples: {x.shape[0]}  genes: {x.shape[1]}", ""]
-    summary += run(x, meta, "condition", names) + [""]
-    summary += run(x, meta, "group", names)
+    lines_cond, res_cond = run(x, meta, "condition", names, adjust_for_batch=ADJUST_FOR_BATCH, save_outputs=True)
+    lines_grp, res_grp = run(x, meta, "group", names, adjust_for_batch=ADJUST_FOR_BATCH, save_outputs=True)
+    summary += lines_cond + [""] + lines_grp + [""]
+
+    # Sensitivity check: run the complementary design (without batch) without overwriting primary outputs.
+    _, alt_cond = run(x, meta, "condition", names, adjust_for_batch=not ADJUST_FOR_BATCH, save_outputs=False)
+    _, alt_grp = run(x, meta, "group", names, adjust_for_batch=not ADJUST_FOR_BATCH, save_outputs=False)
+    comp = compare_designs({**res_cond, **res_grp}, {**alt_cond, **alt_grp}, ADJUST_FOR_BATCH)
+    comp.to_csv(OUT / "design_comparison.csv", index=False)
+    summary += ["[sensitivity] comparison of ~ <factor> vs. ~ batch + <factor> (padj < 0.05):",
+                comp.to_string(index=False)]
+
     (OUT / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
     print("\n".join(summary))
-    print("\nNext: fill worksheets/step3_de.md. Run a second design before you conclude")
+    print("\nNext: fill worksheets/step3_de.md.")
 
 
 if __name__ == "__main__":

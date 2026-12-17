@@ -1,0 +1,69 @@
+{
+  "generated_utc": "2026-12-15T22:54:02Z",
+  "python": "3.12.16",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "packages": {
+    "pydeseq2": "0.5.4",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "raw_inputs": {
+    "GSE115650_all.soft.txt": {
+      "exists": true,
+      "bytes": 13528356,
+      "sha256": "ce952c984745a82895aad3261ad1b008e933858c530df65d4c17b3b83740380b",
+      "expected_sha256": "ce952c984745a82895aad3261ad1b008e933858c530df65d4c17b3b83740380b",
+      "matches_expected": true
+    },
+    "GSE115650_biopsy_genecounts.csv.gz": {
+      "exists": true,
+      "bytes": 1691573,
+      "sha256": "9e26abec8fe55c78013e6ae2e6627fc9324da4b564545489baad4e64461cc08f",
+      "expected_sha256": "9e26abec8fe55c78013e6ae2e6627fc9324da4b564545489baad4e64461cc08f",
+      "matches_expected": true
+    },
+    "gencode.v24.annotation.gtf.gz": {
+      "exists": true,
+      "bytes": 38708036,
+      "sha256": "147e62909c2cdd622433edae71796367b5774aa17f676174242801a79220093d",
+      "expected_sha256": "147e62909c2cdd622433edae71796367b5774aa17f676174242801a79220093d",
+      "matches_expected": true
+    }
+  },
+  "checks": {
+    "raw_inputs_sha256_verified": true,
+    "all_43_samples_retained": true,
+    "counts_metadata_exact_order_match": true,
+    "gsm3186680_rescued": true,
+    "all_4_biomarkers_retained": true,
+    "all_key_outputs_present": true,
+    "biomarker_score_spearman_ge_0_99": true
+  },
+  "all_checks_passed": true,
+  "key_output_sha256": {
+    "step1_audit/sample_table.csv": "26f898a0628a247c824bc1deb97beeb2a668b3df665705b877bc4ee60e8571dd",
+    "step1_audit/counts_header_check.txt": "8cdd830860546a69cdeee3fc65d72aaed10131f5b40c0d548c4abe9f01060f5e",
+    "step1_audit/crosstab_batch.csv": "88e0672682f02f20b31de9650e94a2c7e218e45f586fb34b4977eeb60aabee84",
+    "step1_audit/missing_values.csv": "a5d28c4baad5291d6486102cf64ce1ff8c2cc5f631f34d2ad8e582ea5328efe5",
+    "step2_qc/gene_filter.txt": "edd3316fe6a8052bb9691607b6376c350ebdac7a34643dfe24be9569335a1dfd",
+    "step2_qc/pca_scores.csv": "58a7b156e5fcc8d94df26cf4dabc027da881970d7a53edd2a8e6eceae8d73fd9",
+    "step2_qc/pca_variance.csv": "f18d130bb85710e1131afd37fd59e69c7b4fab175c3131a366ee54d5ad981a63",
+    "step2_qc/pca_ntop_sensitivity.csv": "801bd1030e9a68126ce7ad483b9ab190c47561538ebef750f7651fbcc6c8df4f",
+    "step3_de/summary.txt": "506fe7bd3b92435dc7c903bc365b6bcf77e1251a8bf62e9cae56fee53387699c",
+    "step3_de/design_comparison.csv": "69dc547302caf10a4bd870e686ba12cc18464a932bf99287dfd6c65ae7f37ed8",
+    "step3_de/de_FSHD_vs_Control.csv": "b46825c9217d93c3c8b0c37f1a0a487d7e77cce848fe1669a858c41df6fd3bcd",
+    "step3_de/de_G1_vs_Control.csv": "1dc936c207010de1ef30b4207c6a7bc1c1dda36ae36c441a288d91ce048fcdfd",
+    "step3_de/de_G2_vs_Control.csv": "c99817090f54d460248c99b9d7c61d95a1711f3f371501aed9b515c270602d09",
+    "step3_de/de_G3_vs_Control.csv": "48f410782c093f28b92a21117786c302dd2bdd882a622d7c60d4fdb4c2df801d",
+    "step3_de/de_G4_vs_Control.csv": "2cc3f8a65ff900e4e37b6782348ad9bbe05751d3386ae80cd54ac31c33ad9404",
+    "step4_comparison/summary.txt": "c3cbb603d092e809bbc1ed06079ca99ce3286863d542ca8d8996044dfbd03b23",
+    "step4_comparison/biomarker_score.csv": "76fb65e10262c4cfd212ff5c7c71de0a71761a8487594fcb369208fca78ebf27",
+    "step4_comparison/score_correlations.csv": "64e42abd91cb337b6a3b3323b7023783832c8b3a7c6780f83e4e91c1ab164a02",
+    "step4_comparison/claims_vs_results_FSHD_vs_Control.csv": "b12a3fc144f4cd59c41c67b8cb1761085f8ab6377c0988d84a75d328d5824263",
+    "step4_comparison/claims_vs_results_G3_vs_Control.csv": "f80dcda1c81af14cefa328f72b9dad74e0d26f1ead347ab5d9781463d2d450a4",
+    "step4_comparison/claims_vs_results_G4_vs_Control.csv": "88f59f48235f6e8f585ccc62961618d0c942d05495f8f24c8b38cd15bd071bfe"
+  }
+}

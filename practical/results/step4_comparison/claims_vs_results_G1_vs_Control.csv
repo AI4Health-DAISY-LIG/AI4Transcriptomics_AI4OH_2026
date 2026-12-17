@@ -1,0 +1,9 @@
+claim_id,figure_or_table,comparison,my_contrast,gene,direction_in_paper,value_in_paper,notes,found_in_my_results,my_log2FC,my_padj,my_significant,my_direction,direction_agrees
+C33,Fig 4,Complement/immune genes elevated in G1 vs Control,G1_vs_Control,C1QA,up,,Checked specifically in G1 vs Control,True,1.414,0.056652,False,up,True
+C34,Fig 4,Complement/immune genes elevated in G1 vs Control,G1_vs_Control,C3,up,,Checked specifically in G1 vs Control,True,1.008,0.16936,False,up,True
+C35,Fig 4,Complement/immune genes elevated in G1 vs Control,G1_vs_Control,TIMP1,up,,Checked specifically in G1 vs Control,True,1.788,0.012477,True,up,True
+C36,Fig 5,ECM genes elevated in G1 vs Control,G1_vs_Control,CDKN1A,up,,Checked specifically in G1 vs Control,True,2.329,0.0038264,True,up,True
+C37,Fig 5,ECM genes elevated in G1 vs Control,G1_vs_Control,COL1A1,up,,Checked specifically in G1 vs Control,True,2.03,0.033436,True,up,True
+C38,Fig 5,ECM genes elevated in G1 vs Control,G1_vs_Control,SFRP2,up,,Checked specifically in G1 vs Control,True,3.785,0.0054811,True,up,True
+C39,Results (Table S4),Myogenic genes decreased in G1 vs Control,G1_vs_Control,MYF5,down,,Checked specifically in G1 vs Control,True,-0.434,0.59747,False,down,True
+C40,Results (Table S4),Myogenic genes decreased in G1 vs Control,G1_vs_Control,MYOD1,down,,Checked specifically in G1 vs Control,True,0.057,0.96101,False,up,False
